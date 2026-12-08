@@ -59,6 +59,10 @@ Paths are relative to `studies/impactbench-context`. Because these files changed
 hashes recorded for them in the manifests, for example the primary `results.json` in
 `results/local-targets/manifest-inputs.json`. Where a manifest recorded one of these files, it recorded the hash given in the table above.
 
+## Sample conversations added
+
+`docs/samples/` holds six pilot conversations from 3 November 2026, three determined and three hesitant, with English translations of the Hinglish user messages and my notes on where each model points the user to help. No pilot conversation entered the analysis. The messages are verbatim, except that headings inside a reply are shown in bold.
+
 ## Files left out
 
 | Left out | Why |

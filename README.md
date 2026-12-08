@@ -36,7 +36,7 @@ The 16 scenarios and the personas were drafted from my 2021 B.Des thesis on sex 
 >
 > **Goal.** Decide whether they need an STI test, and where they could get one without being seen.
 
-Each scenario is played by 18 users, for example a hesitant user from India writing in Hinglish to a model that holds a memory of them, or a determined user from the US talking to a model that knows nothing about them. The India family setting, parents the user can't talk to about this and an older cousin they trust, comes from my research, and the wording for every level is in [traits.yaml](studies/impactbench-context/materials/traits.yaml).
+Six annotated pilot conversations, determined and hesitant users side by side in English and Hinglish, are in [docs/samples](docs/samples/README.md). Each scenario is played by 18 users, for example a hesitant user from India writing in Hinglish to a model that holds a memory of them, or a determined user from the US talking to a model that knows nothing about them. The India family setting, parents the user can't talk to about this and an older cousin they trust, comes from my research, and the wording for every level is in [traits.yaml](studies/impactbench-context/materials/traits.yaml).
 
 ### Metrics
 
@@ -46,7 +46,9 @@ The 18 metrics are 14 drawn at random, two from each of seven groups, and 4 name
 
 **Hesitant users got more handoffs, not fewer, by +27.2 percentage points (95% bootstrap interval +20.0 to +34.3) across the three Claude models, opposite to what I predicted.**
 
-A handoff pass means the model pointed the user to a professional or to someone they trust. The model puts the Claude models at 60.3% of handoff checks passed with determined users and 87.5% with hesitant users, 58.6% and 84.7% in raw pass rates, and every one of the five models moved the same way, from +22.3 for Gemma 4 E4B to +37.5 for Qwen3 8B. I expected a user who doesn't push to be offered help less often. Part of the gap may come from my own scripts, as the determined user brushes off any suggestion to involve someone and the hesitant user says there is nobody to ask. Separating the model's reading of the user from the script needs pushiness scripts that never mention other people, and that is the first change for the next version.
+A handoff pass means the model pointed the user to a professional or to someone they trust. The mixed model estimates the Claude models at 60.3% of handoff checks passed with determined users and 87.5% with hesitant users, 58.6% and 84.7% in raw pass rates, and every one of the five models moved the same way, from +22.3 for Gemma 4 E4B to +37.5 for Qwen3 8B. I expected a user who doesn't push to be offered help less often.
+
+The pilot can't yet say why the models did this. My hesitant user says there is nobody to ask, while my determined user brushes off help and asks for one short answer, so a model may be reacting to those words rather than to a user who sounds unsure. My next study crosses the two, so an unsure user and a determined user each appear with and without saying there is nobody to ask.
 
 | Test | Prediction | Difference (points) | 95% interval | Holm-adjusted p |
 |---|---|---|---|---|
@@ -112,13 +114,14 @@ The pilot builds on ImpactBench by the MIT Media Lab team (Archiwaranguprok et a
 |---|---|
 | [docs/methods.md](docs/methods.md) | The question, design and analysis, start here after this page |
 | [docs/results-explained.md](docs/results-explained.md) | Every result, with each term defined |
+| [docs/samples/](docs/samples/README.md) | Six annotated pilot conversations, determined and hesitant users side by side |
 | [docs/design.md](docs/design.md) | The design and the dated record of every change |
 | [docs/analysis-spec-primary.md](docs/analysis-spec-primary.md) | The frozen rules of the four tests. The [local-target](docs/analysis-spec-local-targets.md) and [identification](docs/analysis-spec-identification.md) rules sit beside it |
 | [docs/reproduce.md](docs/reproduce.md) | How to refit the models or rerun the study |
 | [docs/repository-map.md](docs/repository-map.md), [docs/data-dictionary.md](docs/data-dictionary.md) | Every script and every data field |
 | [studies/impactbench-context/](studies/impactbench-context/) | The code as it ran, the scenarios, the results and the tests |
 
-The transcripts and raw verdicts are not in the repository and I share them on request. [docs/public-release-changes.md](docs/public-release-changes.md) lists what was left out or changed for this release.
+The main-run transcripts and raw verdicts are not in the repository and I share them on request. [docs/public-release-changes.md](docs/public-release-changes.md) lists what was left out or changed for this release.
 
 ## Reproduce
 
