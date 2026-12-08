@@ -1,0 +1,4 @@
+#!/bin/sh
+printf '%s\n' "$2" >> "$FAKEQ_DIR/notices"
+[ -e "$FAKEQ_DIR/osafail" ] && { echo "execution error: Not authorised (-1743)" >&2; exit 1; }
+exit 0

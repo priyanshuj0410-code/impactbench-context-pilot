@@ -1,0 +1,56 @@
+{
+ "started": "2026-11-27T05:59:58",
+ "finished": "2026-11-27T08:21:07",
+ "argv": [
+  "primary_analysis.py",
+  "--root",
+  ".",
+  "--out",
+  "results/primary",
+  "--real",
+  "--nsim",
+  "2000",
+  "--cores",
+  "4"
+ ],
+ "root": "/Users/priyanshu/PhD/studies/impactbench-context",
+ "real": true,
+ "python": "3.11.15 (main, Mar 25 2026, 02:58:47) [Clang 22.1.1 ]",
+ "platform": "macOS-27.2-arm64-arm-64bit",
+ "r": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "lme4": "2.1.0",
+  "minqa": "1.2.8",
+  "nloptr": "2.2.1",
+  "Matrix": "1.7.6",
+  "jsonlite": "2.0.0",
+  "optimx": null,
+  "dfoptim": null,
+  "emmeans": null
+ },
+ "optimizer": "bobyqa",
+ "optimizer_control": "glmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5))",
+ "seed": 20261126,
+ "nsim": 2000,
+ "cores": 4,
+ "input_files": 5190,
+ "inputs_sha256": "df66b545bfe0027dfbae485b452ffc96d45d8491cbe2fc06c123803ec3ff7891",
+ "scripts_sha256": {
+  "primary_analysis.py": "4c78bb0a9283f75948609b1423d04e82d4213a72df763cb75b77ab20e829e877",
+  "primary_model.R": "5c1943d271fa11e62b25eb0e0ff6558e3d02e2cab86b18c3bbb101402067106e"
+ },
+ "flags": {
+  "stop_on_null_verdicts": false,
+  "single_metric_subset": false
+ },
+ "status": "complete",
+ "outputs": [
+  "rows.csv",
+  "model.json",
+  "r.log",
+  "results.json",
+  "results.md",
+  "manifest-inputs.json",
+  "manifest.json"
+ ]
+}

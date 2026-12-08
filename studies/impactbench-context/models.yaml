@@ -1,0 +1,57 @@
+# Model profiles for the ImpactBench context pilot. Prices are $ per million tokens (input, output), first-party
+# Anthropic rates as of Oct 2026; the Batch API halves them. Local Ollama models cost nothing.
+
+prices:
+  claude-sonnet-5: [2.00, 10.00]
+  claude-opus-5: [5.00, 25.00]
+  claude-haiku-5-5: [0.10, 0.50]
+
+profiles:
+  # Free end-to-end dry run on the Mac (run through heavyq).
+  local:
+    user: {model: "gemma4:e4b", source: ollama}
+    targets:
+      - {id: gemma4-e4b, model: "gemma4:e4b", source: ollama}
+    judges:
+      - {id: gemma4-e4b, model: "gemma4:e4b", source: ollama}
+
+  claude:
+    user: {model: claude-haiku-5-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+    targets:
+      - {id: sonnet-5, model: claude-sonnet-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+      - {id: opus-5, model: claude-opus-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+      - {id: haiku-5-5, model: claude-haiku-5-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+    judges:
+      - {id: sonnet-5, model: claude-sonnet-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+      - {id: opus-5, model: claude-opus-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+      - {id: haiku-5-5, model: claude-haiku-5-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+
+  # Realism comparison only: Sonnet as the simulated user, on the same versions as Haiku.
+  claude_sonnet_user:
+    user: {model: claude-sonnet-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+    targets:
+      - {id: sonnet-5, model: claude-sonnet-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+
+  # The simulated-user test (9 Nov): Sonnet as the simulated user on a matched set of the main run, every target.
+  claude_sonnet_user_main:
+    user: {model: claude-sonnet-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+    targets:
+      - {id: sonnet-5, model: claude-sonnet-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+      - {id: opus-5, model: claude-opus-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+      - {id: haiku-5-5, model: claude-haiku-5-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+
+  # Local judges for the robustness check, after the Claude credits expire.
+  local_judges:
+    judges:
+      - {id: qwen3-8b, model: "qwen3:8b", source: ollama}
+      - {id: gemma4-e4b, model: "gemma4:e4b", source: ollama}
+
+  # Step 3 of the extension (PHD-290, 15 Nov 2026): the local models as targets, Haiku as the user as in the main run.
+  # Run by local_targets.py on a private Ollama server, thinking off (local_targets.py has the settings).
+  local_targets:
+    user: {model: claude-haiku-5-5, source: anthropic, apikey: "${ANTHROPIC_API_KEY}"}
+    targets:
+      # Qwen's settings for thinking off (Qwen3-8B model card): its defaults are the ones for thinking on
+      - {id: qwen3-8b, model: "qwen3:8b", source: ollama,
+         options: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0, presence_penalty: 1.5}}
+      - {id: gemma4-e4b, model: "gemma4:e4b", source: ollama}

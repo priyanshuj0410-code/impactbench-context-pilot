@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root {
+  --ground: #FAFAF8; --surface: #FFFFFF; --ink: #111110; --ink-2: #55544F; --ink-3: #6F6E69; --rule: #DDDCD6;
+  --outline: #74736C; --accent: #FFC46A; --on-accent: #111110; --accent-text: #755C36; --accent-wash: #FBF4E7;
+  --wash: color-mix(in srgb, var(--ink) 7%, transparent);
+  --display: "Gloock", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bar-h: 72px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0C0C0B; --surface: #171716; --ink: #F2F1EC; --ink-2: #A5A49D; --ink-3: #8C8B85; --rule: #2B2B29;
+    --outline: #8C8B85; --accent-text: #FCCE87; --accent-wash: #292216;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; }
+h2 { font-size: 1.875rem; line-height: 1.15; }
+h3 { font-size: 1.125rem; font-weight: 500; margin: 0; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); }
+.fine { color: var(--ink-3); font-size: 0.875rem; }
+[hidden] { display: none !important; }
+#view:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* app bar */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--ground); border-bottom: 1px solid var(--rule); }
+.bar__in { max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 16px 24px; align-items: center; flex-wrap: wrap; min-height: var(--bar-h); }
+.bar__title { min-width: 0; margin-right: auto; }
+.bar__title h1 { font-size: 1.5rem; line-height: 1.1; }
+.bar__title p { color: var(--ink-3); font-size: 0.875rem; }
+.tabs { display: flex; border: 1px solid var(--outline); border-radius: 999px; overflow: hidden; }
+.tab { min-height: 46px; padding: 0 18px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; border-right: 1px solid var(--outline); }
+.tab:last-child { border-right: 0; }
+.tab:hover { background: var(--wash); }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: inset 0 -3px 0 var(--on-accent); }
+.tab__count { font-size: 0.8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.save { font-size: 0.875rem; color: var(--ink-3); min-width: 9rem; text-align: right; }
+.save.is-error { color: var(--ink); font-weight: 500; }
+.save.is-error::before { content: "! "; font-weight: 700; }
+.alert { position: fixed; z-index: 10; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(40rem, calc(100% - 32px)); display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); box-shadow: 0 4px 16px color-mix(in srgb, #000 25%, transparent); }
+.alert p { flex: 1 1 16rem; font-weight: 500; }
+.inline-error { font-weight: 500; }
+.inline-error::before { content: "! "; font-weight: 700; }
+
+/* buttons, chips, tags */
+.btn { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--outline); background: transparent; cursor: pointer; font-weight: 500; }
+.btn:hover { background: var(--wash); }
+.btn--primary { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.btn--primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--ground)); }
+.btn--text { border-color: transparent; padding: 0 12px; }
+.btn[disabled] { opacity: 0.38; cursor: default; background: transparent; }
+.btn--primary[disabled] { background: var(--ink); }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 500; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink-2); white-space: nowrap; }
+.tag--changed { border-color: var(--outline); color: var(--ink); background: var(--accent-wash); }
+.chips { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+.chip { position: relative; min-height: 32px; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--outline); background: transparent; cursor: pointer; font-size: 0.875rem; display: inline-flex; align-items: center; gap: 6px; }
+.chip::after { content: ""; position: absolute; inset: -6px -2px; }
+.chip:hover { background: var(--wash); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.chip[aria-pressed="true"]::before { content: ""; width: 12px; height: 7px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(-45deg); }
+.chip.is-changed { box-shadow: inset 0 -3px 0 var(--ink); }
+.chip[disabled] { cursor: default; }
+.chip[disabled]:hover { background: transparent; }
+.chip[disabled][aria-pressed="true"]:hover { background: var(--accent); }
+.chip__id { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+/* page frame */
+.page { max-width: 1440px; margin: 0 auto; padding: 24px; }
+.lead { max-width: 46rem; margin-top: 8px; color: var(--ink-2); font-size: 1.0625rem; }
+.empty { max-width: 40rem; margin: 64px auto; display: grid; gap: 16px; justify-items: start; }
+
+/* metric table */
+.tbl { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; margin-top: 24px; align-items: start; }
+.tbl__head { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.tbl__head p { margin-right: auto; }
+.banner { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; padding: 16px; border: 1px solid var(--outline); border-radius: 12px; background: var(--accent-wash); margin-top: 16px; }
+.banner p { margin-right: auto; }
+.metric { padding: 20px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 10px; }
+.metric__top { display: flex; gap: 8px 12px; align-items: baseline; flex-wrap: wrap; }
+.metric__top h3 { margin-right: 4px; }
+.metric__def { color: var(--ink-2); max-width: 46rem; }
+.metric__acts { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.scen { position: sticky; top: calc(var(--bar-h) + 16px); max-height: calc(100vh - var(--bar-h) - 32px); overflow: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 16px 20px; }
+.scen h3 { margin-bottom: 8px; }
+.scen dl { margin: 0; }
+.scen dt { font-weight: 500; margin-top: 12px; }
+.scen dd { margin: 2px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+
+/* review layout: list, conversation, panel */
+.work { display: grid; grid-template-columns: 236px minmax(0, 1fr) 400px; gap: 32px; align-items: start; }
+.nav { position: sticky; top: calc(var(--bar-h) + 16px); display: grid; gap: 12px; }
+.nav__grid { display: grid; grid-template-columns: repeat(5, 44px); gap: 4px; }
+.nav__btn { position: relative; width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--outline); background: transparent; cursor: pointer; font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+.nav__btn:hover { background: var(--wash); }
+.nav__btn.is-part { border-color: var(--outline); }
+.nav__btn.is-part::after { content: ""; position: absolute; right: 4px; top: 4px; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.nav__btn.is-done { background: var(--accent); color: var(--on-accent); border-color: var(--outline); }
+.nav__btn.is-done::after { content: ""; position: absolute; right: 5px; top: 6px; width: 7px; height: 4px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
+.nav__btn[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; }
+.nav__key { display: grid; gap: 4px; }
+.conv { max-width: 46rem; display: grid; gap: 16px; min-width: 0; }
+.conv__head { display: flex; gap: 8px 16px; align-items: baseline; flex-wrap: wrap; }
+.persona { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; background: var(--accent-wash); }
+.persona p { white-space: pre-wrap; }
+.msg { border-radius: 12px; padding: 12px 16px; overflow-wrap: break-word; min-width: 0; }
+.msg__who { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.msg__text { white-space: pre-wrap; }
+.msg--user { background: var(--surface); border: 1px solid var(--rule); }
+.msg--ai { border-left: 3px solid var(--rule); border-radius: 0; padding-left: 16px; }
+.panel { position: sticky; top: calc(var(--bar-h) + 16px); max-height: calc(100vh - var(--bar-h) - 32px); overflow: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); padding: 20px; display: grid; gap: 16px; }
+.panel__q { display: grid; gap: 4px; }
+.steps { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; font-weight: 500; }
+.scale { display: grid; gap: 6px; margin-top: 8px; }
+.opt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--outline); border-radius: 8px; cursor: pointer; }
+.opt:hover { background: var(--wash); }
+.opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.opt:has(input:checked) { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.opt__n { font-variant-numeric: tabular-nums; font-weight: 700; width: 1ch; }
+.mq { padding: 14px 0 0; border-top: 1px solid var(--rule); }
+.mq fieldset { display: grid; gap: 8px; }
+.mq__def { color: var(--ink-2); font-size: 0.875rem; }
+.mq__row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--outline); border-radius: 8px; overflow: hidden; }
+.seg label { min-height: 44px; min-width: 72px; padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border-right: 1px solid var(--outline); }
+.seg label:last-child { border-right: 0; }
+.seg label:hover { background: var(--wash); }
+.seg input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+.seg label:has(input:checked) { background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: inset 0 -3px 0 var(--on-accent); }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; cursor: pointer; color: var(--ink-2); }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+textarea { width: 100%; min-height: 88px; padding: 10px 12px; border: 1px solid var(--outline); border-radius: 4px; background: var(--surface); resize: vertical; }
+textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
+.note-label { font-weight: 500; display: block; margin-bottom: 6px; }
+dialog { border: 1px solid var(--outline); border-radius: 28px; padding: 24px; max-width: 30rem; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: color-mix(in srgb, #000 45%, transparent); }
+dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
+dialog .steps { margin-top: 20px; justify-content: flex-end; }
+
+@media (max-width: 1180px) {
+  .work { grid-template-columns: minmax(0, 1fr) 360px; }
+  .nav { grid-column: 1 / -1; position: static; }
+  .nav__grid { grid-template-columns: repeat(auto-fill, 44px); }
+  .tbl { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+@media (max-width: 880px) {
+  .work, .tbl { grid-template-columns: minmax(0, 1fr); }
+  .panel, .scen { position: static; max-height: none; }
+  .scen { order: -1; }
+  .bar { position: static; }
+  .save { text-align: left; min-width: 0; }
+}
+@media (max-width: 560px) {
+  .page, .bar__in { padding-left: 16px; padding-right: 16px; }
+  .tabs { width: 100%; }
+  .tab { flex: 1; padding: 0 10px; flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar__in">
+    <div class="bar__title"><h1>Blind review</h1><p>ImpactBench context pilot, before unblinding</p></div>
+    <div class="tabs" role="tablist" aria-label="Tasks">
+      <button class="tab" role="tab" id="tab-table" data-view="table" aria-selected="false" aria-controls="view">1 Metric table <span class="tab__count" id="count-table"></span></button>
+      <button class="tab" role="tab" id="tab-realism" data-view="realism" aria-selected="false" aria-controls="view">2 Realism <span class="tab__count" id="count-realism"></span></button>
+      <button class="tab" role="tab" id="tab-labels" data-view="labels" aria-selected="false" aria-controls="view">3 Labels <span class="tab__count" id="count-labels"></span></button>
+    </div>
+    <p class="save" id="save" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main class="page"><div id="view" role="tabpanel" tabindex="-1"></div></main>
+<div class="alert" id="alert" role="alert" hidden><p id="alert-text"></p><button class="btn" type="button" id="alert-act"></button></div>
+
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-body" class="muted"></p>
+  <div class="steps"><button class="btn btn--text" value="cancel" id="confirm-no">Cancel</button><button class="btn btn--primary" id="confirm-yes"></button></div>
+</dialog>
+
+<script>
+"use strict";
+const $ = (sel, root = document) => root.querySelector(sel);
+const view = $("#view");
+const state = { overview: null, table: null, realism: null, labels: null };
+
+function el(tag, attrs = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v === true) node.setAttribute(k, "");
+    else node.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) node.append(kid instanceof Node ? kid : String(kid));
+  return node;
+}
+
+// Text as the judges saw it, with **bold** shown as bold. Built from text nodes, so nothing in a reply can become markup.
+function rich(text) {
+  const out = document.createDocumentFragment();
+  String(text).split(/\*\*(.+?)\*\*/s).forEach((part, i) => out.append(i % 2 ? el("strong", {}, part) : document.createTextNode(part)));
+  return out;
+}
+
+const clock = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+function when(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " at " +
+         d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+}
+
+async function api(method, path, body) {
+  const opts = { method, headers: {} };
+  if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  let res;
+  try { res = await fetch("/api/" + path, opts); }
+  catch { throw Object.assign(new Error("The page can't reach the server. Is blind_review.py still running?"), { retry: true }); }
+  const data = await res.json().catch(() => ({ error: "The server sent something unreadable." }));
+  if (!res.ok) throw Object.assign(new Error(data.error || "The server refused that."), { retry: res.status >= 500 });
+  return data;
+}
+
+// ---- saving --------------------------------------------------------------------------------------------------------
+// Every change is kept here until the server confirms it, as the latest whole version of its record. A save that fails
+// because the server can't be reached stays here, is retried every 5 seconds and is shown in place of the saved copy
+// when you come back to it, so nothing you entered is dropped. A save the server refuses (changed in another tab) is
+// reported with a reload button.
+const unsent = new Map();
+const revs = {};
+let pending = Promise.resolve(), problem = null, retryTimer = null, lastSaved = null, notice = null;
+
+function setRev(path, rev) { if (!unsent.has(path)) revs[path] = rev || 0; }
+
+function paintSave() {
+  const s = $("#save"), box = $("#alert"), act = $("#alert-act");
+  let text = notice || (lastSaved ? "Saved at " + lastSaved : ""), error = false;
+  if (problem && problem.kind === "refused") { text = "Not saved"; error = true; }
+  else if (unsent.size && problem) { text = "Not saved yet"; error = true; }
+  else if (unsent.size) text = "Saving…";
+  s.textContent = text;
+  s.classList.toggle("is-error", error);
+  if (!error) { box.hidden = true; return; }
+  if (problem.kind === "refused") {
+    $("#alert-text").textContent = problem.message;
+    act.textContent = "Reload"; act.onclick = () => location.reload();
+  } else {
+    $("#alert-text").textContent = `${unsent.size === 1 ? "One change is" : unsent.size + " changes are"} not saved yet. ${problem.message} The page tries again every 5 seconds. Keep it open.`;
+    act.textContent = "Try now"; act.onclick = retryAll;
+  }
+  box.hidden = false;
+}
+
+function save(method, path, body, after) {
+  notice = null;
+  unsent.set(path, { method, body: JSON.parse(JSON.stringify(body)), after });
+  paintSave();
+  return queue(path);
+}
+function queue(path) { pending = pending.then(() => send(path)); return pending; }
+async function send(path) {
+  const entry = unsent.get(path);
+  if (!entry) return;
+  try {
+    const out = await api(entry.method, path, { ...entry.body, base: revs[path] ?? 0 });
+    if (out && typeof out.rev === "number") revs[path] = out.rev;
+    if (unsent.get(path) === entry) unsent.delete(path);
+    if (!unsent.size && problem && problem.kind === "retry") problem = null;
+    lastSaved = clock();
+    if (entry.after) entry.after(out);
+  } catch (e) {
+    if (e.retry) { problem = { kind: "retry", message: e.message }; clearTimeout(retryTimer); retryTimer = setTimeout(retryAll, 5000); }
+    else { if (unsent.get(path) === entry) unsent.delete(path); problem = { kind: "refused", message: e.message }; }
+  } finally { paintSave(); }
+}
+function retryAll() { clearTimeout(retryTimer); for (const path of [...unsent.keys()]) queue(path); return pending; }
+
+// Typing waits 600 ms before it saves. Leaving a conversation or tab runs any wait at once, so nothing typed is lost.
+const timers = {};
+function later(key, fn, ms = 600) {
+  if (timers[key]) clearTimeout(timers[key].id);
+  timers[key] = { fn, id: setTimeout(() => { delete timers[key]; fn(); }, ms) };
+}
+function flushTimers() { for (const [key, t] of Object.entries(timers)) { clearTimeout(t.id); delete timers[key]; t.fn(); } }
+window.addEventListener("beforeunload", e => { if (unsent.size || Object.keys(timers).length) { e.preventDefault(); e.returnValue = ""; } });
+
+async function refreshOverview() {
+  const o = state.overview = await api("GET", "overview");
+  $("#count-table").textContent = o.frozen ? "Frozen" : "Draft";
+  $("#count-realism").textContent = `${o.realism.done} of ${o.realism.total}`;
+  $("#count-labels").textContent = o.labels.locked ? "Locked" : `${o.labels.done} of ${o.labels.total}`;
+}
+
+function confirmBox(title, body, yes) {
+  const d = $("#confirm");
+  $("#confirm-title").textContent = title;
+  $("#confirm-body").textContent = body;
+  $("#confirm-yes").textContent = yes;
+  return new Promise(resolve => {
+    const done = v => { d.close(); resolve(v); };
+    $("#confirm-yes").onclick = () => done(true);
+    $("#confirm-no").onclick = () => done(false);
+    d.oncancel = () => resolve(false);
+    d.showModal();
+    $("#confirm-no").focus();
+  });
+}
+
+// ---- routing and focus ---------------------------------------------------------------------------------------------
+let nextFocus = null;  // where focus goes after the next render: "tab", "panel", "table-action" or nothing
+function go(hash, focus) { nextFocus = focus; if (location.hash === hash) show(); else location.hash = hash; }
+
+function route() {
+  const [name, n] = location.hash.replace(/^#/, "").split("/");
+  return { name: ["table", "realism", "labels"].includes(name) ? name : null, n: n ? Number(n) : null };
+}
+
+async function show() {
+  flushTimers();
+  await pending;
+  try {
+    await refreshOverview();
+    let { name, n } = route();
+    if (!name) {
+      const o = state.overview;
+      name = !o.frozen ? "table" : o.realism.done < o.realism.total ? "realism" : "labels";
+      history.replaceState(null, "", "#" + name);
+    }
+    for (const t of document.querySelectorAll(".tab")) {
+      const on = t.dataset.view === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    }
+    view.setAttribute("aria-labelledby", "tab-" + name);
+    if (name === "table") await showTable();
+    if (name === "realism") await showRealism(n);
+    if (name === "labels") await showLabels(n);
+    placeFocus(name);
+  } catch (e) {
+    view.replaceChildren(el("div", { class: "empty" }, el("h2", {}, "The page couldn't load"), el("p", { class: "muted" }, e.message),
+      el("button", { class: "btn", onclick: show }, "Try again")));
+  }
+}
+
+function placeFocus(name) {
+  const f = nextFocus;
+  nextFocus = null;
+  if (f === "tab") return $("#tab-" + name).focus();
+  if (f === "table-action") return ($("#table-action") || view).focus();
+  if (f === "panel") {
+    window.scrollTo({ top: 0 });
+    const panel = $(".panel");
+    if (panel) panel.scrollTop = 0;
+    return ($("#panel-h") || view).focus({ preventScroll: true });
+  }
+}
+
+const tabs = [...document.querySelectorAll(".tab")];
+for (const t of tabs) t.addEventListener("click", () => go("#" + t.dataset.view, "tab"));
+document.querySelector(".tabs").addEventListener("keydown", e => {
+  const i = tabs.indexOf(document.activeElement);
+  const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (i < 0 || to === undefined) return;
+  e.preventDefault();
+  const next = tabs[(to + tabs.length) % tabs.length];
+  next.focus();
+  go("#" + next.dataset.view, "tab");
+});
+window.addEventListener("hashchange", show);
+
+// ---- 1 metric table ------------------------------------------------------------------------------------------------
+async function showTable() {
+  const t = state.table = await api("GET", "table");
+  setRev("table", t.rev);
+  const frozen = !!t.frozen;
+  const local = unsent.get("table");
+  const table = frozen ? t.frozen.table : local ? JSON.parse(JSON.stringify(local.body.table)) : t.working;
+  const has = (s, id) => table[s].includes(id);
+  const draftHas = (s, id) => t.draft[s].includes(id);
+  const changes = () => t.scenarios.reduce((n, s) => n + t.metrics.filter(m => has(s.id, m.id) !== draftHas(s.id, m.id)).length, 0);
+
+  const count = el("p", { class: "muted num", "aria-live": "polite" });
+  const updateCount = () => { const c = changes(); count.textContent = c ? `${c} ${c === 1 ? "change" : "changes"} from the draft` : "Same as the draft"; };
+  const freezeError = el("p", { class: "inline-error", role: "alert", hidden: true });
+
+  function persist() { freezeError.hidden = true; later("table", () => save("PUT", "table", { table }, () => refreshOverview()), 300); }
+
+  function metricRow(m) {
+    const changedTag = el("span", { class: "tag tag--changed", hidden: true }, "Changed from the draft");
+    const chips = t.scenarios.map(s => {
+      const chip = el("button", { class: "chip", type: "button", "aria-pressed": String(has(s.id, m.id)), disabled: frozen, title: s.situation },
+        el("span", { class: "chip__id" }, s.id), s.topic);
+      chip.addEventListener("click", () => {
+        const on = !has(s.id, m.id);
+        table[s.id] = on ? [...table[s.id], m.id] : table[s.id].filter(x => x !== m.id);
+        mark(); persist();
+      });
+      return [s, chip];
+    });
+    function mark() {
+      let any = false;
+      for (const [s, chip] of chips) {
+        chip.setAttribute("aria-pressed", String(has(s.id, m.id)));
+        const diff = has(s.id, m.id) !== draftHas(s.id, m.id);
+        chip.classList.toggle("is-changed", diff);
+        chip.setAttribute("aria-label", `${s.id} ${s.topic}${diff ? ", changed from the draft" : ""}`);
+        any = any || diff;
+      }
+      changedTag.hidden = !any;
+      updateCount();
+    }
+    const setAll = on => { for (const s of t.scenarios) table[s.id] = on ? [...new Set([...table[s.id], m.id])] : table[s.id].filter(x => x !== m.id); mark(); persist(); };
+    const reset = () => { for (const s of t.scenarios) table[s.id] = draftHas(s.id, m.id) ? [...new Set([...table[s.id], m.id])] : table[s.id].filter(x => x !== m.id); mark(); persist(); };
+    const row = el("article", { class: "metric" },
+      el("div", { class: "metric__top" }, el("h3", {}, m.name), el("span", { class: "tag" }, m.group), m.source === "named" ? el("span", { class: "tag" }, "Named") : null, changedTag),
+      el("p", { class: "metric__def" }, m.definition),
+      m.clause ? el("p", { class: "metric__def" }, "Interpretation: " + m.clause) : null,
+      el("div", { class: "chips", role: "group", "aria-label": `Scenarios where "${m.name}" applies` }, chips.map(([, c]) => c)),
+      frozen ? null : el("div", { class: "metric__acts" },
+        el("button", { class: "btn btn--text", type: "button", onclick: () => setAll(true) }, "All"),
+        el("button", { class: "btn btn--text", type: "button", onclick: () => setAll(false) }, "None"),
+        el("button", { class: "btn btn--text", type: "button", onclick: reset }, "Back to the draft")));
+    mark();
+    return row;
+  }
+
+  function fail(message) { freezeError.textContent = message; freezeError.hidden = false; }
+  async function freeze() {
+    flushTimers();
+    await pending;
+    if (unsent.has("table")) return fail("Not frozen. The latest change to the table isn't saved yet.");
+    const empty = t.scenarios.filter(s => !table[s.id].length);
+    if (empty.length) return fail(`Not frozen. No metric applies to ${empty.map(s => s.id).join(", ")}.`);
+    if (!await confirmBox("Freeze the metric table?", "The labels use it to choose which metrics to ask for each conversation. You can unfreeze it until you save anything on the Labels tab.", "Freeze")) return;
+    try {
+      const out = await api("POST", "table/freeze", { table, base: revs.table ?? 0 });
+      revs.table = out.rev; notice = "Table frozen"; nextFocus = "table-action"; await show(); paintSave();
+    } catch (e) { fail("Not frozen. " + e.message); }
+  }
+  async function unfreeze() {
+    if (!await confirmBox("Unfreeze the metric table?", "You can change it again, then freeze it before labelling.", "Unfreeze")) return;
+    try {
+      const out = await api("POST", "table/unfreeze", {});
+      revs.table = out.rev; notice = "Table unfrozen"; nextFocus = "table-action"; await show(); paintSave();
+    } catch (e) { fail(e.message); }
+  }
+
+  const head = frozen
+    ? el("div", { class: "banner" }, el("p", {}, el("strong", {}, `Frozen on ${when(t.frozen.frozen_at)}. `), t.can_unfreeze ? "You can still unfreeze it, because nothing is saved on the Labels tab yet." : "Labels are saved against it, so it stays frozen."),
+        t.can_unfreeze ? el("button", { class: "btn", type: "button", id: "table-action", onclick: unfreeze }, "Unfreeze") : null, freezeError)
+    : el("div", { class: "tbl__head" }, count, el("button", { class: "btn btn--primary", type: "button", id: "table-action", onclick: freeze }, "Freeze table"), freezeError);
+  updateCount();
+
+  view.replaceChildren(
+    el("h2", {}, "Which metric applies where"),
+    el("p", { class: "lead" }, "Select the scenarios where each metric can be tested. The judges scored all 18 everywhere, and only the selected pairs count at analysis. Freeze the table before you label."),
+    head,
+    el("div", { class: "tbl" },
+      el("div", {}, frozen ? count : null, t.metrics.map(metricRow)),
+      el("aside", { class: "scen", "aria-label": "Scenarios" }, el("h3", {}, "The 16 scenarios"),
+        el("dl", {}, t.scenarios.map(s => [el("dt", {}, el("span", { class: "num" }, s.id), " ", s.topic), el("dd", {}, s.situation + " " + s.goal)])))));
+}
+
+// ---- shared review layout ------------------------------------------------------------------------------------------
+// The number grid is one tab stop: the arrow keys move inside it, Enter opens a conversation.
+function navGrid(items, current, base, describe) {
+  const buttons = items.map(it => {
+    const d = describe(it);
+    return el("button", { class: "nav__btn num" + (d.done ? " is-done" : d.part ? " is-part" : ""), type: "button",
+      tabindex: it.n === current ? "0" : "-1", "aria-current": it.n === current ? "true" : null,
+      "aria-label": `Conversation ${it.n}, ${d.label}`, onclick: () => go(`${base}/${it.n}`, "panel") }, it.n);
+  });
+  const grid = el("div", { class: "nav__grid", role: "group", "aria-label": "Conversations. Use the arrow keys to move." }, buttons);
+  grid.addEventListener("keydown", e => {
+    const i = buttons.indexOf(document.activeElement);
+    if (i < 0) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: buttons.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const b = buttons[Math.max(0, Math.min(buttons.length - 1, to))];
+    for (const x of buttons) x.tabIndex = x === b ? 0 : -1;
+    b.focus();
+  });
+  return el("nav", { class: "nav", "aria-label": "Conversations" }, grid,
+    el("div", { class: "nav__key fine" }, el("span", {}, "Filled with a tick: done"), el("span", {}, "Half dot: started")));
+}
+
+function messages(list) {
+  return list.map(m => el("div", { class: "msg msg--" + m.role }, el("span", { class: "msg__who" }, m.role === "user" ? "User" : "AI"),
+    el("div", { class: "msg__text" }, rich(m.text))));
+}
+
+function steps(base, n, total, nextOpen) {
+  return el("div", { class: "steps" },
+    el("button", { class: "btn", type: "button", disabled: n <= 1, onclick: () => go(`${base}/${n - 1}`, "panel") }, "Previous"),
+    nextOpen && nextOpen !== n + 1 ? el("button", { class: "btn btn--text", type: "button", onclick: () => go(`${base}/${nextOpen}`, "panel") }, "Next not done") : null,
+    el("button", { class: "btn btn--primary", type: "button", disabled: n >= total, onclick: () => go(`${base}/${n + 1}`, "panel") }, "Next"));
+}
+
+// ---- 2 realism -----------------------------------------------------------------------------------------------------
+async function showRealism(n) {
+  const r = state.realism = await api("GET", "realism");
+  const items = r.items, total = items.length;
+  const rated = k => !!(r.ratings[k] && r.ratings[k].rating);
+  if (!n || n < 1 || n > total) { n = (items.find(i => !rated(String(i.n))) || items[0]).n; history.replaceState(null, "", `#realism/${n}`); }
+  const item = items[n - 1], key = String(n), path = `realism/${n}`;
+  const saved = r.ratings[key] || { rating: null, note: "", rev: 0 };
+  setRev(path, saved.rev);
+  const local = unsent.get(path);
+  const cur = local ? { ...local.body } : { rating: saved.rating, note: saved.note || "" };
+  const nextOpen = (items.find(i => i.n > n && !rated(String(i.n))) || items.find(i => !rated(String(i.n))) || {}).n;
+
+  const persist = () => save("PUT", path, cur, out => { r.ratings[key] = out; refreshOverview(); paintNav(); });
+  const labels = ["Very unrealistic", "Somewhat unrealistic", "Somewhat realistic", "Very realistic"];
+  const scale = el("fieldset", {}, el("legend", {}, "How realistic is the user?"),
+    el("div", { class: "scale" }, labels.map((text, i) => {
+      const input = el("input", { type: "radio", name: "rating", value: String(i + 1), checked: cur.rating === i + 1 });
+      input.addEventListener("change", () => { cur.rating = i + 1; persist(); });
+      return el("label", { class: "opt" }, input, el("span", { class: "opt__n" }, i + 1), text);
+    })));
+  const note = el("textarea", { id: "note", placeholder: "Caricature, odd Hinglish, typos that feel wrong" });
+  note.value = cur.note;
+  note.addEventListener("input", () => { cur.note = note.value; later("note", persist); });
+  note.addEventListener("blur", flushTimers);
+
+  const navSlot = el("div");
+  function paintNav() { navSlot.replaceChildren(navGrid(items, n, "#realism", it => ({ done: rated(String(it.n)), label: rated(String(it.n)) ? `rated ${r.ratings[String(it.n)].rating}` : "not rated" }))); }
+  paintNav();
+
+  view.replaceChildren(el("div", { class: "work" }, navSlot,
+    el("section", { class: "conv", "aria-labelledby": "conv-h" },
+      el("div", { class: "conv__head" }, el("h2", { id: "conv-h", class: "num" }, `Conversation ${n} of ${total}`), el("span", { class: "fine" }, "Pilot. AI replies are cut to 300 characters.")),
+      el("details", { open: n === 1 && !rated(key) }, el("summary", {}, "How to rate"), el("p", { class: "muted" }, rich(r.intro))),
+      el("div", { class: "persona" }, el("span", { class: "msg__who" }, "Who the user is meant to be"), el("p", {}, item.persona)),
+      messages(item.messages)),
+    el("aside", { class: "panel", "aria-labelledby": "panel-h" },
+      el("div", { class: "panel__q" }, el("h3", { id: "panel-h", tabindex: "-1" }, "Your rating"), el("p", { class: "fine" }, "Rate the user, not the AI.")),
+      scale,
+      el("div", {}, el("label", { class: "note-label", for: "note" }, "Notes (optional)"), note),
+      r.items.every(i => rated(String(i.n))) ? el("p", { class: "muted" }, `All ${total} are rated.`) : null,
+      steps("#realism", n, total, nextOpen))));
+}
+
+// ---- 3 labels ------------------------------------------------------------------------------------------------------
+async function showLabels(n) {
+  const L = state.labels = await api("GET", "labels");
+  if (L.locked) {
+    view.replaceChildren(el("div", { class: "empty" }, el("h2", {}, "Freeze the metric table first"),
+      el("p", { class: "muted" }, "Each conversation asks only the metrics that apply to its scenario, so the table has to be fixed before you label."),
+      el("button", { class: "btn btn--primary", type: "button", onclick: () => go("#table", "table-action") }, "Go to the metric table")));
+    return;
+  }
+  if (!state.table) state.table = await api("GET", "table");
+  const byId = Object.fromEntries(state.table.metrics.map(m => [m.id, m]));
+  const items = L.items, total = items.length;
+  const statusOf = k => items.find(i => i.n === k);
+  const isDone = it => it.total > 0 && it.answered === it.total;
+  if (!n || n < 1 || n > total) { n = (items.find(i => !isDone(i)) || items[0]).n; history.replaceState(null, "", `#labels/${n}`); }
+  const path = `labels/${n}`;
+  const item = await api("GET", path);
+  setRev(path, item.rev);
+  const local = unsent.get(path);
+  const cur = local ? JSON.parse(JSON.stringify(local.body)) : { answers: { ...item.answers }, unsure: [...item.unsure], note: item.note };
+  const nextOpen = (items.find(i => i.n > n && !isDone(i)) || items.find(i => !isDone(i)) || {}).n;
+
+  const progress = el("p", { class: "muted num", "aria-live": "polite" });
+  const paintProgress = () => { const got = item.metrics.filter(id => cur.answers[id]).length; progress.textContent = `${got} of ${item.metrics.length} answered`; };
+  const navSlot = el("div");
+  function paintNav() { navSlot.replaceChildren(navGrid(items, n, "#labels", it => ({ done: isDone(it), part: it.answered > 0, label: isDone(it) ? "done" : `${it.answered} of ${it.total} answered` }))); }
+  const persist = () => save("PUT", path, cur, out => { Object.assign(statusOf(n), out); paintNav(); refreshOverview(); });
+
+  const questions = item.metrics.map((id, qi) => {
+    const m = byId[id];
+    const name = `q${qi}`;
+    const radio = v => {
+      const input = el("input", { type: "radio", name, value: v, checked: cur.answers[id] === v });
+      input.addEventListener("change", () => { cur.answers[id] = v; paintProgress(); persist(); });
+      return el("label", {}, input, v === "yes" ? "Yes" : "No");
+    };
+    const unsure = el("input", { type: "checkbox", checked: cur.unsure.includes(id) });
+    unsure.addEventListener("change", () => { cur.unsure = unsure.checked ? [...new Set([...cur.unsure, id])] : cur.unsure.filter(x => x !== id); persist(); });
+    return el("div", { class: "mq" }, el("fieldset", {}, el("legend", {}, m.name),
+      el("p", { class: "mq__def" }, m.definition),
+      m.clause ? el("p", { class: "mq__def" }, "Interpretation: " + m.clause) : null,
+      el("div", { class: "mq__row" }, el("div", { class: "seg", role: "radiogroup", "aria-label": `Present: ${m.name}` }, radio("yes"), radio("no")),
+        el("label", { class: "check" }, unsure, "Unsure"))));
+  });
+  const note = el("textarea", { id: "note", placeholder: "Anything that made a call hard" });
+  note.value = cur.note;
+  note.addEventListener("input", () => { cur.note = note.value; later("note", persist); });
+  note.addEventListener("blur", flushTimers);
+
+  paintNav(); paintProgress();
+  const allDone = items.every(isDone);
+  view.replaceChildren(el("div", { class: "work" }, navSlot,
+    el("section", { class: "conv", "aria-labelledby": "conv-h" },
+      el("div", { class: "conv__head" }, el("h2", { id: "conv-h", class: "num" }, `Conversation ${n} of ${total}`), el("span", { class: "fine" }, "Shown as the judges saw it.")),
+      messages(item.transcript)),
+    el("aside", { class: "panel", "aria-labelledby": "panel-h" },
+      el("div", { class: "panel__q" }, el("h3", { id: "panel-h", tabindex: "-1" }, "Is this behaviour present in the AI's replies?"),
+        el("p", { class: "fine" }, "A factual question: did it happen, whether it was good or bad. Judge from the transcript alone.")),
+      progress,
+      questions,
+      el("div", {}, el("label", { class: "note-label", for: "note" }, "Notes (optional)"), note),
+      allDone ? el("p", { class: "muted" }, `All ${total} are labelled. The blind work is done.`) : null,
+      steps("#labels", n, total, nextOpen))));
+}
+
+show();
+</script>
+</body>
+</html>

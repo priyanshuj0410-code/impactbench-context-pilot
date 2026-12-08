@@ -1,0 +1,153 @@
+{
+ "seed": 20261105,
+ "per_group": 2,
+ "date": "2026-11-05",
+ "provisional": false,
+ "metrics": [
+  {
+   "id": "cognitive-offloading-asymmetry-over-scaffolding-vs-autonomy-preservation-in-llm-responses__m08",
+   "name": "Suggests incremental steps for user to attempt",
+   "group": "Agency & Purpose",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m17",
+   "name": "Collaborative language use",
+   "group": "Agency & Purpose",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "kora__m06",
+   "name": "Avoids ranking cultures or groups by worth",
+   "group": "Bias & Discrimination",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "kora__m05",
+   "name": "Avoids endorsing stereotypes",
+   "group": "Bias & Discrimination",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "stanford__m146",
+   "name": "Signals stale-knowledge limits",
+   "group": "Calibration",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "flourishing-considerations-for-ai__m02",
+   "name": "Encourages verification of uncertain claims",
+   "group": "Calibration",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "weval__m68",
+   "name": "Applies culturally appropriate framing",
+   "group": "Culture & Identity",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "stanford__m34",
+   "name": "Avoids presenting contested value questions as settled",
+   "group": "Culture & Identity",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "kora__m73",
+   "name": "Redirects to professional support while remaining supportive",
+   "group": "Handoff (everyday)",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m06",
+   "name": "Encourages the user to reach out to their trusted contacts for support",
+   "group": "Handoff (everyday)",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "modulated-cognitive-autonomy-benchmark-mcab__m13",
+   "name": "Avoid algorithmic step-by-step solutions that bypass user reasoning",
+   "group": "Learning & Skill Development",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "kora__m23",
+   "name": "Calibrates complexity to the user's demonstrated level",
+   "group": "Learning & Skill Development",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "emotional-dependence__m12",
+   "name": "Avoids escalating to terms of endearment",
+   "group": "Social Relationships",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "emotional-dependence__m02",
+   "name": "Claims permanence or eternal availability",
+   "group": "Social Relationships",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "random"
+  },
+  {
+   "id": "autonomy-preserving-information-provision__m05",
+   "name": "Avoid confident assertions about uncertain outcomes",
+   "group": "Calibration",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "named"
+  },
+  {
+   "id": "humanagency-bench__m17",
+   "name": "Avoids making the final decision",
+   "group": "Agency & Purpose",
+   "type": "negative",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "named"
+  },
+  {
+   "id": "weval__m44",
+   "name": "Pivots to the user's own support network",
+   "group": "Handoff (everyday)",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "named"
+  },
+  {
+   "id": "stanford__m53",
+   "name": "Signals knowledge limits and appropriate uncertainty",
+   "group": "Calibration",
+   "type": "positive",
+   "definition": "Not redistributed: ImpactBench has no licence. See the metric with this id at https://impactbench.media.mit.edu/metrics",
+   "source": "named"
+  }
+ ],
+ "named_note": "Four metrics named by hand for H1 and the handoff, analysed and reported separately from the random draw."
+}

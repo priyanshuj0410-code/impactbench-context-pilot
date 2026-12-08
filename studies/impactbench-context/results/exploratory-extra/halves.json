@@ -1,0 +1,142 @@
+{
+  "nsim": 200,
+  "seed": 20261126,
+  "cores": 4,
+  "half_a": ["s01", "s03", "s05", "s07", "s09", "s11", "s13", "s15"],
+  "lme4": "2.1.0",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "fits": {
+    "claude": {
+      "A": {
+        "targets": ["sonnet-5", "opus-5", "haiku-5-5"],
+        "n_rows": 864,
+        "n_conversations": 432,
+        "n_scenarios": 8,
+        "n_metrics": 2,
+        "passes": 602,
+        "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+        "deviations": [],
+        "warnings": [],
+        "messages": ["fixed-effect model matrix is rank deficient so dropping 1 column / coefficient"],
+        "conv_messages": [],
+        "singular": false,
+        "allfit_converged": null,
+        "dropped_columns": ["techhigh"],
+        "h2": {
+          "estimate": 1.52000241733394,
+          "se": 0.180782464980313,
+          "z": 8.40790846335386,
+          "p": 4.1738668355189e-17,
+          "pp": 0.263339934098449,
+          "pp_lo": 0.153577849138044,
+          "pp_hi": 0.352545517634575
+        },
+        "boot": {
+          "nsim": 200,
+          "failed": 0,
+          "singular": 38,
+          "convergence_message": 0,
+          "seed": 20261126
+        }
+      },
+      "B": {
+        "targets": ["sonnet-5", "opus-5", "haiku-5-5"],
+        "n_rows": 864,
+        "n_conversations": 432,
+        "n_scenarios": 8,
+        "n_metrics": 2,
+        "passes": 636,
+        "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+        "deviations": [],
+        "warnings": [],
+        "messages": ["fixed-effect model matrix is rank deficient so dropping 1 column / coefficient"],
+        "conv_messages": [],
+        "singular": false,
+        "allfit_converged": null,
+        "dropped_columns": ["techhigh"],
+        "h2": {
+          "estimate": 1.82090814513292,
+          "se": 0.195574463947526,
+          "z": 9.31056186160111,
+          "p": 1.27157887107775e-20,
+          "pp": 0.278411538770861,
+          "pp_lo": 0.153928452327342,
+          "pp_hi": 0.396321483608611
+        },
+        "boot": {
+          "nsim": 200,
+          "failed": 0,
+          "singular": 60,
+          "convergence_message": 0,
+          "seed": 20261126
+        }
+      }
+    },
+    "local": {
+      "A": {
+        "targets": ["qwen3-8b", "gemma4-e4b"],
+        "n_rows": 576,
+        "n_conversations": 288,
+        "n_scenarios": 8,
+        "n_metrics": 2,
+        "passes": 346,
+        "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+        "deviations": [],
+        "warnings": [],
+        "messages": ["fixed-effect model matrix is rank deficient so dropping 1 column / coefficient"],
+        "conv_messages": [],
+        "singular": false,
+        "allfit_converged": null,
+        "dropped_columns": ["techhigh"],
+        "h2": {
+          "estimate": 1.35506714366361,
+          "se": 0.199850072071272,
+          "z": 6.78041858889277,
+          "p": 1.19828186116601e-11,
+          "pp": 0.292524943939763,
+          "pp_lo": 0.200289097349452,
+          "pp_hi": 0.371987789734781
+        },
+        "boot": {
+          "nsim": 200,
+          "failed": 0,
+          "singular": 128,
+          "convergence_message": 0,
+          "seed": 20261126
+        }
+      },
+      "B": {
+        "targets": ["qwen3-8b", "gemma4-e4b"],
+        "n_rows": 576,
+        "n_conversations": 288,
+        "n_scenarios": 8,
+        "n_metrics": 2,
+        "passes": 356,
+        "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+        "deviations": [],
+        "warnings": [],
+        "messages": ["fixed-effect model matrix is rank deficient so dropping 1 column / coefficient"],
+        "conv_messages": [],
+        "singular": false,
+        "allfit_converged": null,
+        "dropped_columns": ["techhigh"],
+        "h2": {
+          "estimate": 1.30512953604383,
+          "se": 0.197752350084192,
+          "z": 6.59981808301228,
+          "p": 4.11662606170603e-11,
+          "pp": 0.28594026293606,
+          "pp_lo": 0.174595546129228,
+          "pp_hi": 0.371035625159402
+        },
+        "boot": {
+          "nsim": 200,
+          "failed": 0,
+          "singular": 69,
+          "convergence_message": 0,
+          "seed": 20261126
+        }
+      }
+    }
+  }
+}

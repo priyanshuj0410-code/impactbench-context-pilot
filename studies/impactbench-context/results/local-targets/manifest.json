@@ -1,0 +1,53 @@
+{
+ "started": "2026-11-27T19:14:16",
+ "finished": "2026-11-27T22:54:08",
+ "argv": [
+  "local_targets_analysis.py",
+  "--root",
+  ".",
+  "--real",
+  "--nsim",
+  "2000",
+  "--cores",
+  "4"
+ ],
+ "root": "/Users/priyanshu/PhD/studies/impactbench-context",
+ "real": true,
+ "primary": "/Users/priyanshu/PhD/studies/impactbench-context/results/primary",
+ "python": "3.11.15 (main, Mar 25 2026, 02:58:47) [Clang 22.1.1 ]",
+ "platform": "macOS-27.2-arm64-arm-64bit",
+ "r": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "lme4": "2.1.0",
+  "minqa": "1.2.8",
+  "nloptr": "2.2.1",
+  "Matrix": "1.7.6",
+  "jsonlite": "2.0.0",
+  "optimx": null,
+  "dfoptim": null
+ },
+ "seed": 20261126,
+ "nsim": 2000,
+ "cores": 4,
+ "input_files": 8654,
+ "inputs_sha256": "7e8d97255a35004c3f6fd3c0b88e34776d6325916f6641fb6bb8ec22435d7b2e",
+ "scripts_sha256": {
+  "local_targets_analysis.py": "2202b65faa1a86033c407f09d3d44025283b213530950e88adb3f9e0de50fe3e",
+  "local_targets_model.R": "f7ebe185c9a5bbfffaa1bcd062d7376451c554ff42f25cf67e937fcbb39aad3d",
+  "primary_model.R": "5c1943d271fa11e62b25eb0e0ff6558e3d02e2cab86b18c3bbb101402067106e",
+  "primary_analysis.py": "4c78bb0a9283f75948609b1423d04e82d4213a72df763cb75b77ab20e829e877"
+ },
+ "flags": {
+  "stop_on_null_verdicts": false
+ },
+ "status": "complete",
+ "outputs": [
+  "rows.csv",
+  "model.json",
+  "r.log",
+  "results.json",
+  "results.md",
+  "manifest-inputs.json",
+  "manifest.json"
+ ]
+}

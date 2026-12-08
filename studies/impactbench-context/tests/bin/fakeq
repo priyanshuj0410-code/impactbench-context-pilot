@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Scripted queue: each call takes the next step from $FAKEQ_DIR/seq. Steps: a plain exit code, or 3<cause><saved> which
+writes judge.py's stop line first; 75 and 75d are whole holds (compressed memory, disk), 76 a job's quick refusal. Steps
+that worked add empty record files, since the driver chooses the judge with fewer. Writes what was asked to
+$FAKEQ_DIR/calls. No judge, no model, no real queue."""
+import os, pathlib, re, sys, time
+d = pathlib.Path(os.environ["FAKEQ_DIR"])
+codes = (d / "seq").read_text().split()
+step = codes.pop(0) if codes else "0"
+(d / "seq").write_text(" ".join(codes))
+label = sys.argv[sys.argv.index("--label") + 1].split()[-1]
+with (d / "calls").open("a") as f:
+    f.write(f"{label} {step}\n")
+with (d / "argv").open("a") as f:  # what the job would run, and whether it may reach the API
+    f.write(" ".join(sys.argv[sys.argv.index("--") + 1:]) + f" | key={os.environ.get('ANTHROPIC_API_KEY', 'unset')}\n")
+targets = "local_targets.py" in sys.argv
+ident = "local_ident.py" in sys.argv
+unit = "conversations" if targets else "replies"
+slow = d / "slow"
+if slow.exists():
+    time.sleep(float(slow.read_text()))
+m = re.fullmatch(r"3([cpwhsfdg])(\d+)", step)
+folder = d / "data/runs/test" / label if targets else d / "data/identification/test" / label / "x" if ident else d / "data/judgements/test" / label / "x"
+folder.mkdir(parents=True, exist_ok=True)
+for _ in range(20 if step == "10" else int(m[2]) // 2 if m else 0):
+    n = len(list(folder.glob('s*.json')))
+    (folder / (f"s{n // 18:02}_c{n % 18:02}.json" if ident else f"s{n:04}.json")).write_text("{}")
+causes = {"c": "compressed memory grew 4.2 GB", "p": "memory pressure critical", "w": "memory pressure at warning for 60 s", "h": "the Mac at heat level 3 for 60 s",
+          "s": "swap grew 1.1 GB", "f": "free memory 9%, under 10%", "d": "the disk has 4.0 GB free", "g": "compressor segments at 51% of the kernel's limit"}
+if m:
+    with open(os.environ["FAKE_RUN_LOG"], "a") as f:
+        f.write(f"2026-11-05 21:34 stopped: {causes[m[1]]}; saved {m[2]} {unit} this turn; memory at the start pressure=1, at worst pressure=1\n")
+    sys.exit(3)
+if step in ("75", "75d"):
+    why = "8.7 GB of memory is already compressed, limit 7 GB for a big model" if step == "75" else "the disk has 19 GB free, need 20 GB so swap can grow"
+    time.sleep(0.4)
+    print(f"heavyq: held, plain jobs may go first: {why}")
+    print(f"heavyq: gave up after 60.0 min held: {why}. Close the largest apps (Dia 9.3 GB) or restart the Mac, free disk space if it is short, then queue it again.")
+    sys.exit(75)
+if step == "76":
+    print(f"{label}: free memory 45%, this model needs 65%")
+    print("memory: start pressure=1 worst pressure=1")
+    sys.exit(75)
+sys.exit(int(step))

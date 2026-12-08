@@ -1,0 +1,8 @@
+check fit on the Claude rows done
+pooled local fits done
+per-target fit done: sonnet-5 
+per-target fit done: opus-5 
+per-target fit done: haiku-5-5 
+per-target fit done: qwen3-8b 
+per-target fit done: gemma4-e4b 
+model.json written

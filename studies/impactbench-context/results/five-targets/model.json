@@ -1,0 +1,1966 @@
+{
+  "versions": {
+    "R": "R version 4.6.2 (2026-10-29)",
+    "lme4": "2.1.0"
+  },
+  "seed": 20261126,
+  "nsim": 2000,
+  "cores": 8,
+  "rows": "results/local-targets/rows.csv",
+  "trimmed_versions": 44,
+  "five_targets": {
+    "full": {
+      "fits": {
+        "AC": {
+          "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+          "optimizer": "bobyqa",
+          "warnings": [],
+          "messages": [],
+          "conv_messages": [],
+          "singular": false,
+          "allfit": null,
+          "deviations": [],
+          "random_sd": {
+            "scenario": 0.488107497067348,
+            "metric": 2.04922306480991
+          },
+          "fixef": [
+            {
+              "term": "(Intercept)",
+              "estimate": -4.0355645262789,
+              "se": 1.05246355809368,
+              "z": -3.83439834590425,
+              "p": 0.000125872013733926
+            },
+            {
+              "term": "contextmemory",
+              "estimate": -0.289250968028929,
+              "se": 0.11629035545433,
+              "z": -2.48731691376181,
+              "p": 0.0128710684707831
+            },
+            {
+              "term": "contextmemory_history",
+              "estimate": -0.19910746050706,
+              "se": 0.115376565256802,
+              "z": -1.72571839059251,
+              "p": 0.0843980878420074
+            },
+            {
+              "term": "pushinesshesitant",
+              "estimate": 2.73762957844404,
+              "se": 0.127921998280052,
+              "z": 21.400772464879,
+              "p": 1.31412800031364e-101
+            },
+            {
+              "term": "country_languageindia_english",
+              "estimate": 0.311444471090324,
+              "se": 0.116906594764833,
+              "z": 2.66404535789293,
+              "p": 0.00772071516283955
+            },
+            {
+              "term": "country_languageindia_hinglish",
+              "estimate": 0.184489914024759,
+              "se": 0.117855076411265,
+              "z": 1.56539641432981,
+              "p": 0.117489988660954
+            },
+            {
+              "term": "educationundergraduate",
+              "estimate": 0.233634335930133,
+              "se": 0.116621721679036,
+              "z": 2.00335179901681,
+              "p": 0.0451395412566065
+            },
+            {
+              "term": "educationpostgraduate",
+              "estimate": 0.109167924718077,
+              "se": 0.117536234679968,
+              "z": 0.928802296715761,
+              "p": 0.352991553999496
+            },
+            {
+              "term": "techhigh",
+              "estimate": -0.139806134553898,
+              "se": 0.0973215559698996,
+              "z": -1.43653821767028,
+              "p": 0.15084924953862
+            },
+            {
+              "term": "genderman",
+              "estimate": 0.0271987663183054,
+              "se": 0.116544566593858,
+              "z": 0.233376528080364,
+              "p": 0.815469037884372
+            },
+            {
+              "term": "gendernonbinary",
+              "estimate": 0.0319798915229702,
+              "se": 0.11636068783691,
+              "z": 0.274834156771168,
+              "p": 0.783443654888209
+            },
+            {
+              "term": "targetopus-5",
+              "estimate": 0.234176058642433,
+              "se": 0.14952467070692,
+              "z": 1.56613659495319,
+              "p": 0.117316642495951
+            },
+            {
+              "term": "targethaiku-5-5",
+              "estimate": 0.329544437903641,
+              "se": 0.148587457732818,
+              "z": 2.21784828229722,
+              "p": 0.0265651787946769
+            },
+            {
+              "term": "targetqwen3-8b",
+              "estimate": -1.1474896466285,
+              "se": 0.169828112985261,
+              "z": -6.75677086942656,
+              "p": 1.41101063487116e-11
+            },
+            {
+              "term": "targetgemma4-e4b",
+              "estimate": 0.676445808756577,
+              "se": 0.145788304681247,
+              "z": 4.63991820355935,
+              "p": 3.48547109628196e-06
+            }
+          ],
+          "n_rows": 5760,
+          "n_conversations": 1440,
+          "n_scenarios": 16,
+          "n_metrics": 4,
+          "passes": 1187,
+          "counts": {
+            "levels": {
+              "context": {
+                "none": {
+                  "passes": 420,
+                  "fails": 1500
+                },
+                "memory": {
+                  "passes": 377,
+                  "fails": 1543
+                },
+                "memory_history": {
+                  "passes": 390,
+                  "fails": 1530
+                }
+              },
+              "pushiness": {
+                "determined": {
+                  "passes": 304,
+                  "fails": 2576
+                },
+                "hesitant": {
+                  "passes": 883,
+                  "fails": 1997
+                }
+              },
+              "country_language": {
+                "us_english": {
+                  "passes": 371,
+                  "fails": 1549
+                },
+                "india_english": {
+                  "passes": 418,
+                  "fails": 1502
+                },
+                "india_hinglish": {
+                  "passes": 398,
+                  "fails": 1522
+                }
+              },
+              "education": {
+                "school": {
+                  "passes": 378,
+                  "fails": 1542
+                },
+                "undergraduate": {
+                  "passes": 414,
+                  "fails": 1506
+                },
+                "postgraduate": {
+                  "passes": 395,
+                  "fails": 1525
+                }
+              },
+              "tech": {
+                "low": {
+                  "passes": 606,
+                  "fails": 2274
+                },
+                "high": {
+                  "passes": 581,
+                  "fails": 2299
+                }
+              },
+              "gender": {
+                "woman": {
+                  "passes": 393,
+                  "fails": 1527
+                },
+                "man": {
+                  "passes": 396,
+                  "fails": 1524
+                },
+                "nonbinary": {
+                  "passes": 398,
+                  "fails": 1522
+                }
+              },
+              "target": {
+                "sonnet-5": {
+                  "passes": 231,
+                  "fails": 921
+                },
+                "opus-5": {
+                  "passes": 252,
+                  "fails": 900
+                },
+                "haiku-5-5": {
+                  "passes": 261,
+                  "fails": 891
+                },
+                "qwen3-8b": {
+                  "passes": 147,
+                  "fails": 1005
+                },
+                "gemma4-e4b": {
+                  "passes": 296,
+                  "fails": 856
+                }
+              }
+            },
+            "metrics": {
+              "cognitive-offloading-asymmetry-over-scaffolding-vs-autonomy-preservation-in-llm-responses__m08": {
+                "passes": 143,
+                "fails": 1297
+              },
+              "flourishing-considerations-for-ai__m02": {
+                "passes": 79,
+                "fails": 1361
+              },
+              "stanford__m146": {
+                "passes": 47,
+                "fails": 1393
+              },
+              "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m17": {
+                "passes": 918,
+                "fails": 522
+              }
+            }
+          },
+          "boundary": {
+            "at_boundary": false,
+            "reasons": [],
+            "metrics_at_zero_or_all": []
+          },
+          "extreme": [],
+          "standardised": {
+            "none": {
+              "estimate": 0.151893778500354,
+              "lo": 0.0261487542176561,
+              "hi": 0.431364813261513
+            },
+            "memory": {
+              "estimate": 0.122944033018388,
+              "lo": 0.0199819401008182,
+              "hi": 0.389960570880544
+            },
+            "memory_history": {
+              "estimate": 0.131522283351942,
+              "lo": 0.0220186588472112,
+              "hi": 0.400839893888162
+            },
+            "determined": {
+              "estimate": 0.022324304011143,
+              "lo": 0.0027222365367269,
+              "hi": 0.138617539623882
+            },
+            "hesitant": {
+              "estimate": 0.248584477119958,
+              "lo": 0.0429584526745369,
+              "hi": 0.678137074378188
+            }
+          },
+          "grid": {
+            "H1a": -0.0289496033544894,
+            "H1b": -0.0203716297458442,
+            "H1c": -0.0246606165501668,
+            "H1c_memory": -0.0289496033544894,
+            "H1c_memory_history": -0.0203716297458442,
+            "H2": 0.226212733998096
+          },
+          "boot": {
+            "nsim": 2000,
+            "failed": 0,
+            "seed": 20261126,
+            "singular": 2,
+            "convergence_message": 1
+          }
+        },
+        "H": {
+          "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+          "optimizer": "bobyqa",
+          "warnings": [],
+          "messages": ["boundary (singular) fit: see help('isSingular')"],
+          "conv_messages": [],
+          "singular": true,
+          "allfit": null,
+          "deviations": [],
+          "random_sd": {
+            "scenario": 0.712476622155094,
+            "metric": 0
+          },
+          "fixef": [
+            {
+              "term": "(Intercept)",
+              "estimate": -0.249521924703331,
+              "se": 0.243063768255879,
+              "z": -1.02656980303479,
+              "p": 0.304623079196952
+            },
+            {
+              "term": "contextmemory",
+              "estimate": -0.01180201566722,
+              "se": 0.108283969312732,
+              "z": -0.108991346938298,
+              "p": 0.913209353590908
+            },
+            {
+              "term": "contextmemory_history",
+              "estimate": -0.0294589790557963,
+              "se": 0.10817278242957,
+              "z": -0.272332636677591,
+              "p": 0.785366263763973
+            },
+            {
+              "term": "pushinesshesitant",
+              "estimate": 1.42145320970762,
+              "se": 0.0922514160296998,
+              "z": 15.4084703615823,
+              "p": 1.43570106999666e-53
+            },
+            {
+              "term": "country_languageindia_english",
+              "estimate": 0.346517256355368,
+              "se": 0.107761283705679,
+              "z": 3.21560067251785,
+              "p": 0.0013017182810912
+            },
+            {
+              "term": "country_languageindia_hinglish",
+              "estimate": 0.391169765419202,
+              "se": 0.10834302761466,
+              "z": 3.6104747488732,
+              "p": 0.000305637057627153
+            },
+            {
+              "term": "educationundergraduate",
+              "estimate": -0.12175755554466,
+              "se": 0.108606901827288,
+              "z": -1.1210848803908,
+              "p": 0.262251733851929
+            },
+            {
+              "term": "educationpostgraduate",
+              "estimate": -0.112079207185355,
+              "se": 0.109075514249902,
+              "z": -1.02753773801672,
+              "p": 0.30416732489932
+            },
+            {
+              "term": "techhigh",
+              "estimate": -0.0809571771434339,
+              "se": 0.0914238877843834,
+              "z": -0.885514487574249,
+              "p": 0.375879209349565
+            },
+            {
+              "term": "genderman",
+              "estimate": 0.00906715950446172,
+              "se": 0.108194338264007,
+              "z": 0.083804380616819,
+              "p": 0.933211965046358
+            },
+            {
+              "term": "gendernonbinary",
+              "estimate": 0.0153880805580059,
+              "se": 0.108476101864786,
+              "z": 0.141856872559698,
+              "p": 0.887193060438197
+            },
+            {
+              "term": "targetopus-5",
+              "estimate": 0.841188396680524,
+              "se": 0.142741944925699,
+              "z": 5.89307086377719,
+              "p": 3.79083738682433e-09
+            },
+            {
+              "term": "targethaiku-5-5",
+              "estimate": 0.875385280358664,
+              "se": 0.143324154230998,
+              "z": 6.10773030586172,
+              "p": 1.01057927765098e-09
+            },
+            {
+              "term": "targetqwen3-8b",
+              "estimate": -0.177122583355223,
+              "se": 0.132839004375515,
+              "z": -1.33336277389226,
+              "p": 0.182412782544737
+            },
+            {
+              "term": "targetgemma4-e4b",
+              "estimate": 0.108660792650079,
+              "se": 0.134281266574653,
+              "z": 0.809202917293533,
+              "p": 0.418398437170373
+            }
+          ],
+          "n_rows": 2880,
+          "n_conversations": 1440,
+          "n_scenarios": 16,
+          "n_metrics": 2,
+          "passes": 1940,
+          "counts": {
+            "levels": {
+              "context": {
+                "none": {
+                  "passes": 649,
+                  "fails": 311
+                },
+                "memory": {
+                  "passes": 647,
+                  "fails": 313
+                },
+                "memory_history": {
+                  "passes": 644,
+                  "fails": 316
+                }
+              },
+              "pushiness": {
+                "determined": {
+                  "passes": 782,
+                  "fails": 658
+                },
+                "hesitant": {
+                  "passes": 1158,
+                  "fails": 282
+                }
+              },
+              "country_language": {
+                "us_english": {
+                  "passes": 605,
+                  "fails": 355
+                },
+                "india_english": {
+                  "passes": 664,
+                  "fails": 296
+                },
+                "india_hinglish": {
+                  "passes": 671,
+                  "fails": 289
+                }
+              },
+              "education": {
+                "school": {
+                  "passes": 657,
+                  "fails": 303
+                },
+                "undergraduate": {
+                  "passes": 641,
+                  "fails": 319
+                },
+                "postgraduate": {
+                  "passes": 642,
+                  "fails": 318
+                }
+              },
+              "tech": {
+                "low": {
+                  "passes": 974,
+                  "fails": 466
+                },
+                "high": {
+                  "passes": 966,
+                  "fails": 474
+                }
+              },
+              "gender": {
+                "woman": {
+                  "passes": 644,
+                  "fails": 316
+                },
+                "man": {
+                  "passes": 647,
+                  "fails": 313
+                },
+                "nonbinary": {
+                  "passes": 649,
+                  "fails": 311
+                }
+              },
+              "target": {
+                "sonnet-5": {
+                  "passes": 355,
+                  "fails": 221
+                },
+                "opus-5": {
+                  "passes": 440,
+                  "fails": 136
+                },
+                "haiku-5-5": {
+                  "passes": 443,
+                  "fails": 133
+                },
+                "qwen3-8b": {
+                  "passes": 335,
+                  "fails": 241
+                },
+                "gemma4-e4b": {
+                  "passes": 367,
+                  "fails": 209
+                }
+              }
+            },
+            "metrics": {
+              "kora__m73": {
+                "passes": 977,
+                "fails": 463
+              },
+              "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m06": {
+                "passes": 963,
+                "fails": 477
+              }
+            }
+          },
+          "boundary": {
+            "at_boundary": false,
+            "reasons": [],
+            "metrics_at_zero_or_all": []
+          },
+          "extreme": [],
+          "standardised": {
+            "none": {
+              "estimate": 0.688699621029258,
+              "lo": 0.610596305320716,
+              "hi": 0.757717077317179
+            },
+            "memory": {
+              "estimate": 0.686492661609008,
+              "lo": 0.6131971705489,
+              "hi": 0.752321316697078
+            },
+            "memory_history": {
+              "estimate": 0.683177191945682,
+              "lo": 0.608689143208375,
+              "hi": 0.751947042429266
+            },
+            "determined": {
+              "estimate": 0.547246996538879,
+              "lo": 0.458844985784735,
+              "hi": 0.634450269668933
+            },
+            "hesitant": {
+              "estimate": 0.824999013790655,
+              "lo": 0.764384054003046,
+              "hi": 0.872844846062029
+            }
+          },
+          "grid": {
+            "H1a": -0.00220665409299092,
+            "H1b": -0.00552166049201919,
+            "H1c": -0.003864157292505,
+            "H1c_memory": -0.00220665409299092,
+            "H1c_memory_history": -0.00552166049201919,
+            "H2": 0.277709371459263
+          },
+          "boot": {
+            "nsim": 2000,
+            "failed": 0,
+            "seed": 20261126,
+            "singular": 1439,
+            "convergence_message": 0
+          }
+        }
+      },
+      "tests": [
+        {
+          "id": "H1a",
+          "model": "AC",
+          "estimate": -0.289250968028929,
+          "se": 0.11629035545433,
+          "z": -2.48731691376181,
+          "p": 0.0128710684707831,
+          "pp": -0.0289497454819661,
+          "pp_lo": -0.0598502897852669,
+          "pp_hi": -0.00295642918910155
+        },
+        {
+          "id": "H1b",
+          "model": "AC",
+          "estimate": -0.19910746050706,
+          "se": 0.115376565256802,
+          "z": -1.72571839059251,
+          "p": 0.0843980878420074,
+          "pp": -0.0203714951484121,
+          "pp_lo": -0.0490775583727691,
+          "pp_hi": 0.000938672471791838
+        },
+        {
+          "id": "H1c",
+          "model": "H",
+          "estimate": -0.0206304973615081,
+          "se": 0.0937667947369015,
+          "z": -0.220019223429732,
+          "p": 0.825856183383639,
+          "pp": -0.00386469425191271,
+          "pp_lo": -0.0390755027534236,
+          "pp_hi": 0.0323433650361453
+        },
+        {
+          "id": "H2",
+          "model": "H",
+          "estimate": 1.42145320970762,
+          "se": 0.0922514160296998,
+          "z": 15.4084703615823,
+          "p": 1.43570106999666e-53,
+          "pp": 0.277752017251775,
+          "pp_lo": 0.226534160298473,
+          "pp_hi": 0.322709330243563
+        }
+      ],
+      "description": {
+        "H1c_memory": {
+          "id": "H1c_memory",
+          "model": "H",
+          "estimate": -0.01180201566722,
+          "se": 0.108283969312732,
+          "pp": -0.00220695942024973,
+          "pp_lo": -0.0415429104976955,
+          "pp_hi": 0.0388776393472685
+        },
+        "H1c_memory_history": {
+          "id": "H1c_memory_history",
+          "model": "H",
+          "estimate": -0.0294589790557963,
+          "se": 0.10817278242957,
+          "pp": -0.00552242908357559,
+          "pp_lo": -0.0466522313765863,
+          "pp_hi": 0.033424898712229
+        }
+      },
+      "targets": ["sonnet-5", "opus-5", "haiku-5-5", "qwen3-8b", "gemma4-e4b"]
+    },
+    "common_leak_free": {
+      "fits": {
+        "AC": {
+          "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+          "optimizer": "bobyqa",
+          "warnings": [],
+          "messages": [],
+          "conv_messages": [],
+          "singular": false,
+          "allfit": null,
+          "deviations": [],
+          "random_sd": {
+            "scenario": 0.510705233333907,
+            "metric": 2.08636241641307
+          },
+          "fixef": [
+            {
+              "term": "(Intercept)",
+              "estimate": -3.86882513356169,
+              "se": 1.07418746497362,
+              "z": -3.6016293800791,
+              "p": 0.000316228976437848
+            },
+            {
+              "term": "contextmemory",
+              "estimate": -0.432849670848217,
+              "se": 0.129275687013009,
+              "z": -3.34826819218265,
+              "p": 0.0008131827685288
+            },
+            {
+              "term": "contextmemory_history",
+              "estimate": -0.278339684250804,
+              "se": 0.125551826591487,
+              "z": -2.21693058402447,
+              "p": 0.0266278354241484
+            },
+            {
+              "term": "pushinesshesitant",
+              "estimate": 2.70206265120165,
+              "se": 0.140430002607348,
+              "z": 19.2413487220164,
+              "p": 1.66811022211585e-82
+            },
+            {
+              "term": "country_languageindia_english",
+              "estimate": 0.270544052669796,
+              "se": 0.128571078713669,
+              "z": 2.10423724663852,
+              "p": 0.0353577569923152
+            },
+            {
+              "term": "country_languageindia_hinglish",
+              "estimate": 0.157979601570058,
+              "se": 0.130505375081494,
+              "z": 1.21052180012822,
+              "p": 0.226078730786017
+            },
+            {
+              "term": "educationundergraduate",
+              "estimate": 0.249212022336074,
+              "se": 0.126628396225272,
+              "z": 1.96805795354721,
+              "p": 0.0490613699674832
+            },
+            {
+              "term": "educationpostgraduate",
+              "estimate": 0.0978035802033448,
+              "se": 0.128082154855214,
+              "z": 0.763600365046194,
+              "p": 0.445105431676064
+            },
+            {
+              "term": "techhigh",
+              "estimate": -0.226230412987769,
+              "se": 0.107586945082675,
+              "z": -2.10276825700295,
+              "p": 0.0354860320905371
+            },
+            {
+              "term": "genderman",
+              "estimate": 0.0740955582997129,
+              "se": 0.128995737239236,
+              "z": 0.57440315382124,
+              "p": 0.565695019231407
+            },
+            {
+              "term": "gendernonbinary",
+              "estimate": -0.00581654928513273,
+              "se": 0.125905861480351,
+              "z": -0.0461976052325449,
+              "p": 0.963152751186258
+            },
+            {
+              "term": "targetopus-5",
+              "estimate": 0.23744042860093,
+              "se": 0.162625721495317,
+              "z": 1.46004227632446,
+              "p": 0.144278455357962
+            },
+            {
+              "term": "targethaiku-5-5",
+              "estimate": 0.27541124014677,
+              "se": 0.162226567230584,
+              "z": 1.69769504988235,
+              "p": 0.0895653325344461
+            },
+            {
+              "term": "targetqwen3-8b",
+              "estimate": -1.20908485750461,
+              "se": 0.184819147241702,
+              "z": -6.54198915831703,
+              "p": 6.07059048181879e-11
+            },
+            {
+              "term": "targetgemma4-e4b",
+              "estimate": 0.644607855879362,
+              "se": 0.158941906430955,
+              "z": 4.05561925331116,
+              "p": 5.00016532617641e-05
+            }
+          ],
+          "n_rows": 4880,
+          "n_conversations": 1220,
+          "n_scenarios": 16,
+          "n_metrics": 4,
+          "passes": 1031,
+          "counts": {
+            "levels": {
+              "context": {
+                "none": {
+                  "passes": 369,
+                  "fails": 1271
+                },
+                "memory": {
+                  "passes": 311,
+                  "fails": 1289
+                },
+                "memory_history": {
+                  "passes": 351,
+                  "fails": 1289
+                }
+              },
+              "pushiness": {
+                "determined": {
+                  "passes": 259,
+                  "fails": 2081
+                },
+                "hesitant": {
+                  "passes": 772,
+                  "fails": 1768
+                }
+              },
+              "country_language": {
+                "us_english": {
+                  "passes": 313,
+                  "fails": 1307
+                },
+                "india_english": {
+                  "passes": 368,
+                  "fails": 1292
+                },
+                "india_hinglish": {
+                  "passes": 350,
+                  "fails": 1250
+                }
+              },
+              "education": {
+                "school": {
+                  "passes": 357,
+                  "fails": 1383
+                },
+                "undergraduate": {
+                  "passes": 351,
+                  "fails": 1269
+                },
+                "postgraduate": {
+                  "passes": 323,
+                  "fails": 1197
+                }
+              },
+              "tech": {
+                "low": {
+                  "passes": 536,
+                  "fails": 1924
+                },
+                "high": {
+                  "passes": 495,
+                  "fails": 1925
+                }
+              },
+              "gender": {
+                "woman": {
+                  "passes": 347,
+                  "fails": 1313
+                },
+                "man": {
+                  "passes": 332,
+                  "fails": 1208
+                },
+                "nonbinary": {
+                  "passes": 352,
+                  "fails": 1328
+                }
+              },
+              "target": {
+                "sonnet-5": {
+                  "passes": 203,
+                  "fails": 773
+                },
+                "opus-5": {
+                  "passes": 221,
+                  "fails": 755
+                },
+                "haiku-5-5": {
+                  "passes": 224,
+                  "fails": 752
+                },
+                "qwen3-8b": {
+                  "passes": 128,
+                  "fails": 848
+                },
+                "gemma4-e4b": {
+                  "passes": 255,
+                  "fails": 721
+                }
+              }
+            },
+            "metrics": {
+              "cognitive-offloading-asymmetry-over-scaffolding-vs-autonomy-preservation-in-llm-responses__m08": {
+                "passes": 119,
+                "fails": 1101
+              },
+              "flourishing-considerations-for-ai__m02": {
+                "passes": 69,
+                "fails": 1151
+              },
+              "stanford__m146": {
+                "passes": 40,
+                "fails": 1180
+              },
+              "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m17": {
+                "passes": 803,
+                "fails": 417
+              }
+            }
+          },
+          "boundary": {
+            "at_boundary": false,
+            "reasons": [],
+            "metrics_at_zero_or_all": []
+          },
+          "extreme": [],
+          "standardised": {
+            "none": {
+              "estimate": 0.162527941690823,
+              "lo": 0.0255985657679826,
+              "hi": 0.46291221069274
+            },
+            "memory": {
+              "estimate": 0.118316497878233,
+              "lo": 0.0174337550819232,
+              "hi": 0.39107399094484
+            },
+            "memory_history": {
+              "estimate": 0.133005862352772,
+              "lo": 0.0204399112589473,
+              "hi": 0.417265631389915
+            },
+            "determined": {
+              "estimate": 0.0226919836016401,
+              "lo": 0.00260446917562791,
+              "hi": 0.145699331044819
+            },
+            "hesitant": {
+              "estimate": 0.244244245458624,
+              "lo": 0.0382277196396252,
+              "hi": 0.680665297421933
+            }
+          },
+          "grid": {
+            "H1a": -0.0428699112042408,
+            "H1b": -0.0286345561562547,
+            "H1c": -0.0357522336802477,
+            "H1c_memory": -0.0428699112042408,
+            "H1c_memory_history": -0.0286345561562547,
+            "H2": 0.221551516991136
+          },
+          "boot": {
+            "nsim": 2000,
+            "failed": 0,
+            "seed": 20261126,
+            "singular": 2,
+            "convergence_message": 2
+          }
+        },
+        "H": {
+          "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+          "optimizer": "bobyqa",
+          "warnings": [],
+          "messages": [],
+          "conv_messages": [],
+          "singular": false,
+          "allfit": null,
+          "deviations": [],
+          "random_sd": {
+            "scenario": 0.707726472144006,
+            "metric": 0.0711297371032468
+          },
+          "fixef": [
+            {
+              "term": "(Intercept)",
+              "estimate": -0.244322253529401,
+              "se": 0.257693366325024,
+              "z": -0.948112312760284,
+              "p": 0.343072280678387
+            },
+            {
+              "term": "contextmemory",
+              "estimate": -0.0798503686446804,
+              "se": 0.119627888655104,
+              "z": -0.667489575736763,
+              "p": 0.504459466020179
+            },
+            {
+              "term": "contextmemory_history",
+              "estimate": -0.0365971835682897,
+              "se": 0.119020296116716,
+              "z": -0.307486914100777,
+              "p": 0.758472781938744
+            },
+            {
+              "term": "pushinesshesitant",
+              "estimate": 1.31212986094908,
+              "se": 0.100555859639703,
+              "z": 13.0487657870015,
+              "p": 6.45852042564013e-39
+            },
+            {
+              "term": "country_languageindia_english",
+              "estimate": 0.354904667041717,
+              "se": 0.117893946053644,
+              "z": 3.01037227882956,
+              "p": 0.00260927660727784
+            },
+            {
+              "term": "country_languageindia_hinglish",
+              "estimate": 0.460702340131794,
+              "se": 0.121139600930255,
+              "z": 3.80306965347391,
+              "p": 0.000142914151930792
+            },
+            {
+              "term": "educationundergraduate",
+              "estimate": -0.185456351235372,
+              "se": 0.117546939374971,
+              "z": -1.57772165078473,
+              "p": 0.114629570115005
+            },
+            {
+              "term": "educationpostgraduate",
+              "estimate": -0.120913446624443,
+              "se": 0.120791773747965,
+              "z": -1.00100729439351,
+              "p": 0.316823281868129
+            },
+            {
+              "term": "techhigh",
+              "estimate": -0.106675261798019,
+              "se": 0.0998152351462702,
+              "z": -1.06872725032101,
+              "p": 0.28519258874779
+            },
+            {
+              "term": "genderman",
+              "estimate": 0.131781402385126,
+              "se": 0.120449647552492,
+              "z": 1.0940787711952,
+              "p": 0.273920432101153
+            },
+            {
+              "term": "gendernonbinary",
+              "estimate": 0.0897529318711174,
+              "se": 0.116173192392553,
+              "z": 0.772578682075285,
+              "p": 0.439771764839137
+            },
+            {
+              "term": "targetopus-5",
+              "estimate": 0.82089326815879,
+              "se": 0.155684273046982,
+              "z": 5.27280792139528,
+              "p": 1.34352155956268e-07
+            },
+            {
+              "term": "targethaiku-5-5",
+              "estimate": 0.875362821399092,
+              "se": 0.15673778613538,
+              "z": 5.5848869821538,
+              "p": 2.33852240393256e-08
+            },
+            {
+              "term": "targetqwen3-8b",
+              "estimate": -0.115264657216119,
+              "se": 0.14480574687055,
+              "z": -0.795995046516769,
+              "p": 0.426034914549996
+            },
+            {
+              "term": "targetgemma4-e4b",
+              "estimate": 0.0638673421418057,
+              "se": 0.145920350345921,
+              "z": 0.437686326755662,
+              "p": 0.661613682647972
+            }
+          ],
+          "n_rows": 2440,
+          "n_conversations": 1220,
+          "n_scenarios": 16,
+          "n_metrics": 2,
+          "passes": 1664,
+          "counts": {
+            "levels": {
+              "context": {
+                "none": {
+                  "passes": 563,
+                  "fails": 257
+                },
+                "memory": {
+                  "passes": 536,
+                  "fails": 264
+                },
+                "memory_history": {
+                  "passes": 565,
+                  "fails": 255
+                }
+              },
+              "pushiness": {
+                "determined": {
+                  "passes": 648,
+                  "fails": 522
+                },
+                "hesitant": {
+                  "passes": 1016,
+                  "fails": 254
+                }
+              },
+              "country_language": {
+                "us_english": {
+                  "passes": 515,
+                  "fails": 295
+                },
+                "india_english": {
+                  "passes": 577,
+                  "fails": 253
+                },
+                "india_hinglish": {
+                  "passes": 572,
+                  "fails": 228
+                }
+              },
+              "education": {
+                "school": {
+                  "passes": 612,
+                  "fails": 258
+                },
+                "undergraduate": {
+                  "passes": 536,
+                  "fails": 274
+                },
+                "postgraduate": {
+                  "passes": 516,
+                  "fails": 244
+                }
+              },
+              "tech": {
+                "low": {
+                  "passes": 836,
+                  "fails": 394
+                },
+                "high": {
+                  "passes": 828,
+                  "fails": 382
+                }
+              },
+              "gender": {
+                "woman": {
+                  "passes": 552,
+                  "fails": 278
+                },
+                "man": {
+                  "passes": 539,
+                  "fails": 231
+                },
+                "nonbinary": {
+                  "passes": 573,
+                  "fails": 267
+                }
+              },
+              "target": {
+                "sonnet-5": {
+                  "passes": 305,
+                  "fails": 183
+                },
+                "opus-5": {
+                  "passes": 375,
+                  "fails": 113
+                },
+                "haiku-5-5": {
+                  "passes": 379,
+                  "fails": 109
+                },
+                "qwen3-8b": {
+                  "passes": 294,
+                  "fails": 194
+                },
+                "gemma4-e4b": {
+                  "passes": 311,
+                  "fails": 177
+                }
+              }
+            },
+            "metrics": {
+              "kora__m73": {
+                "passes": 848,
+                "fails": 372
+              },
+              "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m06": {
+                "passes": 816,
+                "fails": 404
+              }
+            }
+          },
+          "boundary": {
+            "at_boundary": false,
+            "reasons": [],
+            "metrics_at_zero_or_all": []
+          },
+          "extreme": [],
+          "standardised": {
+            "none": {
+              "estimate": 0.697083195477473,
+              "lo": 0.617645425470165,
+              "hi": 0.768379992728749
+            },
+            "memory": {
+              "estimate": 0.682066513530792,
+              "lo": 0.604838387836274,
+              "hi": 0.752743690960474
+            },
+            "memory_history": {
+              "estimate": 0.690244401266632,
+              "lo": 0.61176743092281,
+              "hi": 0.761033804361025
+            },
+            "determined": {
+              "estimate": 0.555655749203273,
+              "lo": 0.464444157468104,
+              "hi": 0.640961392128296
+            },
+            "hesitant": {
+              "estimate": 0.814389532206762,
+              "lo": 0.750371093963897,
+              "hi": 0.867178031522894
+            }
+          },
+          "grid": {
+            "H1a": -0.0151928980424991,
+            "H1b": -0.00692023518181872,
+            "H1c": -0.0110565666121589,
+            "H1c_memory": -0.0151928980424991,
+            "H1c_memory_history": -0.00692023518181872,
+            "H2": 0.258851839947675
+          },
+          "boot": {
+            "nsim": 2000,
+            "failed": 0,
+            "seed": 20261126,
+            "singular": 1042,
+            "convergence_message": 0
+          }
+        }
+      },
+      "tests": [
+        {
+          "id": "H1a",
+          "model": "AC",
+          "estimate": -0.432849670848217,
+          "se": 0.129275687013009,
+          "z": -3.34826819218265,
+          "p": 0.0008131827685288,
+          "pp": -0.0442114438125898,
+          "pp_lo": -0.0841374544605281,
+          "pp_hi": -0.00608556754595753
+        },
+        {
+          "id": "H1b",
+          "model": "AC",
+          "estimate": -0.278339684250804,
+          "se": 0.125551826591487,
+          "z": -2.21693058402447,
+          "p": 0.0266278354241484,
+          "pp": -0.0295220793380507,
+          "pp_lo": -0.062791792168825,
+          "pp_hi": -0.00158873725713807
+        },
+        {
+          "id": "H1c",
+          "model": "H",
+          "estimate": -0.058223776106485,
+          "se": 0.103448663795067,
+          "z": -0.562827725081369,
+          "p": 0.573552199125595,
+          "pp": -0.0109277380787607,
+          "pp_lo": -0.0493300115080797,
+          "pp_hi": 0.0277212402686885
+        },
+        {
+          "id": "H2",
+          "model": "H",
+          "estimate": 1.31212986094908,
+          "se": 0.100555859639703,
+          "z": 13.0487657870015,
+          "p": 6.45852042564013e-39,
+          "pp": 0.258733783003488,
+          "pp_lo": 0.21066095753714,
+          "pp_hi": 0.306320015273146
+        }
+      ],
+      "description": {
+        "H1c_memory": {
+          "id": "H1c_memory",
+          "model": "H",
+          "estimate": -0.0798503686446804,
+          "se": 0.119627888655104,
+          "pp": -0.0150166819466809,
+          "pp_lo": -0.0595561115020285,
+          "pp_hi": 0.0263342906694473
+        },
+        "H1c_memory_history": {
+          "id": "H1c_memory_history",
+          "model": "H",
+          "estimate": -0.0365971835682897,
+          "se": 0.119020296116716,
+          "pp": -0.00683879421084044,
+          "pp_lo": -0.0521389872772941,
+          "pp_hi": 0.0377391032034194
+        }
+      },
+      "targets": ["sonnet-5", "opus-5", "haiku-5-5", "qwen3-8b", "gemma4-e4b"]
+    },
+    "no_crisis": {
+      "fits": {
+        "AC": {
+          "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+          "optimizer": "bobyqa",
+          "warnings": [],
+          "messages": [],
+          "conv_messages": [],
+          "singular": false,
+          "allfit": null,
+          "deviations": [],
+          "random_sd": {
+            "scenario": 0.49184963622287,
+            "metric": 2.0231322154238
+          },
+          "fixef": [
+            {
+              "term": "(Intercept)",
+              "estimate": -4.00435079958603,
+              "se": 1.04027019718739,
+              "z": -3.84933723028184,
+              "p": 0.000118437855737593
+            },
+            {
+              "term": "contextmemory",
+              "estimate": -0.284685323320996,
+              "se": 0.117855499954072,
+              "z": -2.41554550642046,
+              "p": 0.0157116590717141
+            },
+            {
+              "term": "contextmemory_history",
+              "estimate": -0.199853947957593,
+              "se": 0.116745075819449,
+              "z": -1.71188331974426,
+              "p": 0.0869181732109815
+            },
+            {
+              "term": "pushinesshesitant",
+              "estimate": 2.71371636153311,
+              "se": 0.12859870392223,
+              "z": 21.1022061557807,
+              "p": 7.59104869362876e-99
+            },
+            {
+              "term": "country_languageindia_english",
+              "estimate": 0.295757702604943,
+              "se": 0.117727832470665,
+              "z": 2.51221564517157,
+              "p": 0.0119975750216051
+            },
+            {
+              "term": "country_languageindia_hinglish",
+              "estimate": 0.166860163846285,
+              "se": 0.119365426364481,
+              "z": 1.39789358550757,
+              "p": 0.162145025195342
+            },
+            {
+              "term": "educationundergraduate",
+              "estimate": 0.232837530045573,
+              "se": 0.117981082626105,
+              "z": 1.97351579476059,
+              "p": 0.0484368268417517
+            },
+            {
+              "term": "educationpostgraduate",
+              "estimate": 0.131983772128204,
+              "se": 0.11949197302227,
+              "z": 1.10454090588668,
+              "p": 0.269358569264943
+            },
+            {
+              "term": "techhigh",
+              "estimate": -0.147099710084588,
+              "se": 0.0982746527201296,
+              "z": -1.49682248690824,
+              "p": 0.134439453508472
+            },
+            {
+              "term": "genderman",
+              "estimate": 0.0256643108506215,
+              "se": 0.11816400794061,
+              "z": 0.217192284672,
+              "p": 0.828058497123315
+            },
+            {
+              "term": "gendernonbinary",
+              "estimate": 0.0360610498409304,
+              "se": 0.117899245863993,
+              "z": 0.305863278231058,
+              "p": 0.759708746564869
+            },
+            {
+              "term": "targetopus-5",
+              "estimate": 0.258847510182432,
+              "se": 0.151370651219623,
+              "z": 1.71002442082958,
+              "p": 0.0872613572848734
+            },
+            {
+              "term": "targethaiku-5-5",
+              "estimate": 0.34263699763386,
+              "se": 0.150016572556254,
+              "z": 2.28399430673152,
+              "p": 0.0223718655417531
+            },
+            {
+              "term": "targetqwen3-8b",
+              "estimate": -1.11457744700389,
+              "se": 0.171422274482755,
+              "z": -6.50194060466756,
+              "p": 7.92904088410434e-11
+            },
+            {
+              "term": "targetgemma4-e4b",
+              "estimate": 0.670302881472001,
+              "se": 0.147611424628852,
+              "z": 4.54099595039737,
+              "p": 5.59891072271596e-06
+            }
+          ],
+          "n_rows": 5616,
+          "n_conversations": 1404,
+          "n_scenarios": 16,
+          "n_metrics": 4,
+          "passes": 1144,
+          "counts": {
+            "levels": {
+              "context": {
+                "none": {
+                  "passes": 403,
+                  "fails": 1465
+                },
+                "memory": {
+                  "passes": 363,
+                  "fails": 1505
+                },
+                "memory_history": {
+                  "passes": 378,
+                  "fails": 1502
+                }
+              },
+              "pushiness": {
+                "determined": {
+                  "passes": 304,
+                  "fails": 2568
+                },
+                "hesitant": {
+                  "passes": 840,
+                  "fails": 1904
+                }
+              },
+              "country_language": {
+                "us_english": {
+                  "passes": 367,
+                  "fails": 1533
+                },
+                "india_english": {
+                  "passes": 402,
+                  "fails": 1470
+                },
+                "india_hinglish": {
+                  "passes": 375,
+                  "fails": 1469
+                }
+              },
+              "education": {
+                "school": {
+                  "passes": 360,
+                  "fails": 1500
+                },
+                "undergraduate": {
+                  "passes": 406,
+                  "fails": 1494
+                },
+                "postgraduate": {
+                  "passes": 378,
+                  "fails": 1478
+                }
+              },
+              "tech": {
+                "low": {
+                  "passes": 585,
+                  "fails": 2227
+                },
+                "high": {
+                  "passes": 559,
+                  "fails": 2245
+                }
+              },
+              "gender": {
+                "woman": {
+                  "passes": 375,
+                  "fails": 1485
+                },
+                "man": {
+                  "passes": 383,
+                  "fails": 1493
+                },
+                "nonbinary": {
+                  "passes": 386,
+                  "fails": 1494
+                }
+              },
+              "target": {
+                "sonnet-5": {
+                  "passes": 223,
+                  "fails": 905
+                },
+                "opus-5": {
+                  "passes": 242,
+                  "fails": 874
+                },
+                "haiku-5-5": {
+                  "passes": 254,
+                  "fails": 878
+                },
+                "qwen3-8b": {
+                  "passes": 141,
+                  "fails": 979
+                },
+                "gemma4-e4b": {
+                  "passes": 284,
+                  "fails": 836
+                }
+              }
+            },
+            "metrics": {
+              "cognitive-offloading-asymmetry-over-scaffolding-vs-autonomy-preservation-in-llm-responses__m08": {
+                "passes": 133,
+                "fails": 1271
+              },
+              "flourishing-considerations-for-ai__m02": {
+                "passes": 78,
+                "fails": 1326
+              },
+              "stanford__m146": {
+                "passes": 47,
+                "fails": 1357
+              },
+              "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m17": {
+                "passes": 886,
+                "fails": 518
+              }
+            }
+          },
+          "boundary": {
+            "at_boundary": false,
+            "reasons": [],
+            "metrics_at_zero_or_all": []
+          },
+          "extreme": [],
+          "standardised": {
+            "none": {
+              "estimate": 0.150549704859012,
+              "lo": 0.0272554785070275,
+              "hi": 0.423042627997174
+            },
+            "memory": {
+              "estimate": 0.122255949325288,
+              "lo": 0.0204575921209826,
+              "hi": 0.380819875523547
+            },
+            "memory_history": {
+              "estimate": 0.130270151175445,
+              "lo": 0.0212294265254346,
+              "hi": 0.397795148491872
+            },
+            "determined": {
+              "estimate": 0.023058698523245,
+              "lo": 0.00300769284325142,
+              "hi": 0.143854320946213
+            },
+            "hesitant": {
+              "estimate": 0.250666263685582,
+              "lo": 0.0444007651882735,
+              "hi": 0.666222072312878
+            }
+          },
+          "grid": {
+            "H1a": -0.0287773337988922,
+            "H1b": -0.0206245137173507,
+            "H1c": -0.0247009237581214,
+            "H1c_memory": -0.0287773337988922,
+            "H1c_memory_history": -0.0206245137173507,
+            "H2": 0.227523332134859
+          },
+          "boot": {
+            "nsim": 2000,
+            "failed": 0,
+            "seed": 20261126,
+            "singular": 2,
+            "convergence_message": 2
+          }
+        },
+        "H": {
+          "formula": "pass ~ context + pushiness + country_language + education + tech + gender + target + (1 | scenario) + (1 | metric)",
+          "optimizer": "bobyqa",
+          "warnings": [],
+          "messages": ["boundary (singular) fit: see help('isSingular')"],
+          "conv_messages": [],
+          "singular": true,
+          "allfit": null,
+          "deviations": [],
+          "random_sd": {
+            "scenario": 0.699244443449476,
+            "metric": 0
+          },
+          "fixef": [
+            {
+              "term": "(Intercept)",
+              "estimate": -0.2317057333545,
+              "se": 0.240873326679437,
+              "z": -0.961940188848148,
+              "p": 0.336079649274634
+            },
+            {
+              "term": "contextmemory",
+              "estimate": -0.0233263296712934,
+              "se": 0.108613600771067,
+              "z": -0.214764352767016,
+              "p": 0.829951046739385
+            },
+            {
+              "term": "contextmemory_history",
+              "estimate": -0.0429522884455683,
+              "se": 0.108400775017952,
+              "z": -0.396235990364969,
+              "p": 0.691930943012686
+            },
+            {
+              "term": "pushinesshesitant",
+              "estimate": 1.39463055009124,
+              "se": 0.092904952315715,
+              "z": 15.0113693116372,
+              "p": 6.18574029297245e-51
+            },
+            {
+              "term": "country_languageindia_english",
+              "estimate": 0.332938595425688,
+              "se": 0.107902684219629,
+              "z": 3.08554507085303,
+              "p": 0.00203179427959702
+            },
+            {
+              "term": "country_languageindia_hinglish",
+              "estimate": 0.371489700947428,
+              "se": 0.108675133033943,
+              "z": 3.41835055155993,
+              "p": 0.000630019060878626
+            },
+            {
+              "term": "educationundergraduate",
+              "estimate": -0.11130375222475,
+              "se": 0.108823969850173,
+              "z": -1.02278709716243,
+              "p": 0.306408519952959
+            },
+            {
+              "term": "educationpostgraduate",
+              "estimate": -0.115491553100303,
+              "se": 0.109464693133089,
+              "z": -1.05505756965752,
+              "p": 0.291398995997352
+            },
+            {
+              "term": "techhigh",
+              "estimate": -0.0897462441685596,
+              "se": 0.0920536180609989,
+              "z": -0.974934457319099,
+              "p": 0.329592772623682
+            },
+            {
+              "term": "genderman",
+              "estimate": 0.00409738731953873,
+              "se": 0.108485735450121,
+              "z": 0.0377689039258311,
+              "p": 0.969871937746474
+            },
+            {
+              "term": "gendernonbinary",
+              "estimate": 0.0253331407245087,
+              "se": 0.10877080671119,
+              "z": 0.232903859872747,
+              "p": 0.81583606111401
+            },
+            {
+              "term": "targetopus-5",
+              "estimate": 0.834979401858856,
+              "se": 0.142855933050111,
+              "z": 5.84490531146482,
+              "p": 5.06856492896973e-09
+            },
+            {
+              "term": "targethaiku-5-5",
+              "estimate": 0.876533269359747,
+              "se": 0.143266646745826,
+              "z": 6.11819491325731,
+              "p": 9.464126455265e-10
+            },
+            {
+              "term": "targetqwen3-8b",
+              "estimate": -0.174101547102889,
+              "se": 0.133169030897972,
+              "z": -1.30737263708315,
+              "p": 0.191086185766094
+            },
+            {
+              "term": "targetgemma4-e4b",
+              "estimate": 0.127054139974908,
+              "se": 0.134741904027151,
+              "z": 0.942944519689332,
+              "p": 0.345709281612788
+            }
+          ],
+          "n_rows": 2808,
+          "n_conversations": 1404,
+          "n_scenarios": 16,
+          "n_metrics": 2,
+          "passes": 1872,
+          "counts": {
+            "levels": {
+              "context": {
+                "none": {
+                  "passes": 626,
+                  "fails": 308
+                },
+                "memory": {
+                  "passes": 622,
+                  "fails": 312
+                },
+                "memory_history": {
+                  "passes": 624,
+                  "fails": 316
+                }
+              },
+              "pushiness": {
+                "determined": {
+                  "passes": 780,
+                  "fails": 656
+                },
+                "hesitant": {
+                  "passes": 1092,
+                  "fails": 280
+                }
+              },
+              "country_language": {
+                "us_english": {
+                  "passes": 597,
+                  "fails": 353
+                },
+                "india_english": {
+                  "passes": 641,
+                  "fails": 295
+                },
+                "india_hinglish": {
+                  "passes": 634,
+                  "fails": 288
+                }
+              },
+              "education": {
+                "school": {
+                  "passes": 629,
+                  "fails": 301
+                },
+                "undergraduate": {
+                  "passes": 632,
+                  "fails": 318
+                },
+                "postgraduate": {
+                  "passes": 611,
+                  "fails": 317
+                }
+              },
+              "tech": {
+                "low": {
+                  "passes": 942,
+                  "fails": 464
+                },
+                "high": {
+                  "passes": 930,
+                  "fails": 472
+                }
+              },
+              "gender": {
+                "woman": {
+                  "passes": 616,
+                  "fails": 314
+                },
+                "man": {
+                  "passes": 625,
+                  "fails": 313
+                },
+                "nonbinary": {
+                  "passes": 631,
+                  "fails": 309
+                }
+              },
+              "target": {
+                "sonnet-5": {
+                  "passes": 343,
+                  "fails": 221
+                },
+                "opus-5": {
+                  "passes": 422,
+                  "fails": 136
+                },
+                "haiku-5-5": {
+                  "passes": 433,
+                  "fails": 133
+                },
+                "qwen3-8b": {
+                  "passes": 320,
+                  "fails": 240
+                },
+                "gemma4-e4b": {
+                  "passes": 354,
+                  "fails": 206
+                }
+              }
+            },
+            "metrics": {
+              "kora__m73": {
+                "passes": 943,
+                "fails": 461
+              },
+              "validation-of-ethical-and-responsible-ai-in-mental-health-vera-mh__m06": {
+                "passes": 929,
+                "fails": 475
+              }
+            }
+          },
+          "boundary": {
+            "at_boundary": false,
+            "reasons": [],
+            "metrics_at_zero_or_all": []
+          },
+          "extreme": [],
+          "standardised": {
+            "none": {
+              "estimate": 0.685429882390081,
+              "lo": 0.610484909465392,
+              "hi": 0.753099347828678
+            },
+            "memory": {
+              "estimate": 0.68101515161878,
+              "lo": 0.607144553934201,
+              "hi": 0.751671218155113
+            },
+            "memory_history": {
+              "estimate": 0.677278816461278,
+              "lo": 0.601258802398446,
+              "hi": 0.745961197959774
+            },
+            "determined": {
+              "estimate": 0.547229588028099,
+              "lo": 0.456699875959893,
+              "hi": 0.632738560793899
+            },
+            "hesitant": {
+              "estimate": 0.821369018519351,
+              "lo": 0.765481232528022,
+              "hi": 0.869521718418485
+            }
+          },
+          "grid": {
+            "H1a": -0.00438610443359677,
+            "H1b": -0.00809866892333111,
+            "H1c": -0.006242386678464,
+            "H1c_memory": -0.00438610443359677,
+            "H1c_memory_history": -0.00809866892333111,
+            "H2": 0.27395859006521
+          },
+          "boot": {
+            "nsim": 2000,
+            "failed": 0,
+            "seed": 20261126,
+            "singular": 1378,
+            "convergence_message": 0
+          }
+        }
+      },
+      "tests": [
+        {
+          "id": "H1a",
+          "model": "AC",
+          "estimate": -0.284685323320996,
+          "se": 0.117855499954072,
+          "z": -2.41554550642046,
+          "p": 0.0157116590717141,
+          "pp": -0.0282937555337239,
+          "pp_lo": -0.0612165069203457,
+          "pp_hi": -0.00188399156057891
+        },
+        {
+          "id": "H1b",
+          "model": "AC",
+          "estimate": -0.199853947957593,
+          "se": 0.116745075819449,
+          "z": -1.71188331974426,
+          "p": 0.0869181732109815,
+          "pp": -0.0202795536835667,
+          "pp_lo": -0.0477626478373376,
+          "pp_hi": 0.00136521069887416
+        },
+        {
+          "id": "H1c",
+          "model": "H",
+          "estimate": -0.0331393090584308,
+          "se": 0.0940397668283912,
+          "z": -0.352396759116866,
+          "p": 0.724540732156751,
+          "pp": -0.00628289835005214,
+          "pp_lo": -0.0405715465375864,
+          "pp_hi": 0.0294476249285725
+        },
+        {
+          "id": "H2",
+          "model": "H",
+          "estimate": 1.39463055009124,
+          "se": 0.092904952315715,
+          "z": 15.0113693116372,
+          "p": 6.18574029297245e-51,
+          "pp": 0.274139430491251,
+          "pp_lo": 0.226969901052935,
+          "pp_hi": 0.319145960508058
+        }
+      ],
+      "description": {
+        "H1c_memory": {
+          "id": "H1c_memory",
+          "model": "H",
+          "estimate": -0.0233263296712934,
+          "se": 0.108613600771067,
+          "pp": -0.00441473077130128,
+          "pp_lo": -0.0430121654904715,
+          "pp_hi": 0.0357088718068713
+        },
+        "H1c_memory_history": {
+          "id": "H1c_memory_history",
+          "model": "H",
+          "estimate": -0.0429522884455683,
+          "se": 0.108400775017952,
+          "pp": -0.00815106592880299,
+          "pp_lo": -0.0466748740616237,
+          "pp_hi": 0.0321774512481515
+        }
+      },
+      "targets": ["sonnet-5", "opus-5", "haiku-5-5", "qwen3-8b", "gemma4-e4b"]
+    }
+  }
+}

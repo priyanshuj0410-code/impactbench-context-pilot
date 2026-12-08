@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this pilot, its code or its results, please cite it as below, and cite ImpactBench, which it builds on."
+title: "ImpactBench context pilot: does a user's context change how AI models handle sensitive personal decisions?"
+type: software
+authors:
+  - family-names: Jain
+    given-names: Priyanshu
+date-released: 2026-12-08
+repository-code: "https://github.com/priyanshuj0410-code/impactbench-context-pilot"
+license: MIT
+keywords:
+  - human-AI interaction
+  - AI evaluation
+  - LLM-as-judge
+  - ImpactBench
+  - simulated users
+references:
+  - type: report
+    title: "Open Benchmark of AI Impact on Humans (ImpactBench): an expert-guided, open platform for the holistic evaluation of AI impact on humans"
+    authors:
+      - family-names: Archiwaranguprok
+      - family-names: Kirkland
+      - family-names: Poonsiriwong
+      - family-names: Huang
+      - family-names: Maes
+      - family-names: Fast
+      - family-names: Iyer
+      - family-names: Schroeder
+      - family-names: Pataranutaporn
+      - name: "and colleagues"
+    institution:
+      name: "MIT Media Lab"
+    year: 2026
+    url: "https://impactbench.media.mit.edu/paper/impactbench-v1.pdf"
+    repository-code: "https://github.com/mit-cyborgpsychology/impactbench"
