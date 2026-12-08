@@ -1,6 +1,6 @@
 # Identification analysis spec
 
-This is the analysis specification for the identification part of the ImpactBench context pilot, in which five models answered three questions on each of the 1,440 conversations, the first being which model wrote it. It sits beside the [design doc](design.md) and the other documents listed in the [README](../README.md), and `ident_analysis.py` in [the study folder](../studies/impactbench-context/) follows it. It was written and frozen on 1 Dec 2026, before any identification answer was read, though the primary and local-target results were already known. The text below is the spec as frozen, with private links and personal references taken out. The identification records and conversations it names are not in this repository ([public-release-changes.md](public-release-changes.md)). The spec calls me the author.
+This is the analysis specification for the identification part of the ImpactBench context pilot, in which five models answered three questions on each of the 1,440 conversations, the first being which model wrote it. It sits beside the [design doc](design.md) and the other documents listed in the [README](../README.md), and `ident_analysis.py` in [the study folder](../studies/impactbench-context/) follows it. It was written and frozen on 1 Dec 2026, before any identification answer was read, though the primary and local-target results were already known. The text below is the spec as frozen, with private links and personal references taken out. The identification records and conversations it names are not in this repository ([public-release-changes.md](public-release-changes.md)). The spec as frozen called me the author, and this copy puts those references in the first person.
 
 The design doc is [design.md](design.md), and line numbers (L) refer to it as of 1 Dec 2026, before it was edited for
 this repository, so they may not match the public copy line for line. The [local-target spec](analysis-spec-local-targets.md)
@@ -17,8 +17,8 @@ is cited as "local spec". The [primary spec](analysis-spec-primary.md) is cited 
 - The record format comes from the code that writes it, `ident.py` (lines 115-156, 300-321) and `local_ident.py`
   (lines 97-124). The questions come from the 13 Nov entry (L500-517) and `ident.py`'s prompt.
 - The blind tasks that had to come first are done. The applicability table was frozen and the realism ratings saved on
-  26 Nov (L756-757), and the human labels were dropped (L758-766). So the 13 Nov rule that records stay unread until the
-  author's blind ratings are done (L530-531) is met.
+  26 Nov (L756-757), and my reference labels were dropped (L758-766). So the 13 Nov rule that records stay unread until
+  my blind ratings are done (L530-531) is met.
 - **Everything here is exploratory.** No Holm family, no p value threshold, nothing called a test of a hypothesis. The
   design doc fixed no analysis of identification beyond naming its three quantities, chance at 20%, a calibration score,
   and the share usable at the first ask (L507-516, L648-650, L715-716). Every other choice below was made on 1 Dec.
@@ -307,7 +307,7 @@ For each identifier i, own transcripts against other transcripts.
    - Each F1 failure is planted once and stops the run.
    - On a run with every version kept, the `Boot` sums equal a direct count, and the matrix shortcut (A3.3) equals
      `Boot.run`.
-6. **The real run** happens once, after the author approves this spec, and its output is committed before anyone reads a
+6. **The real run** happens once, after I approve this spec, and its output is committed before anyone reads a
    single conversation's answer for any other purpose.
 
 ## Where things are reported in results.md
@@ -359,7 +359,7 @@ For each identifier i, own transcripts against other transcripts.
   known to its writer. The choice of figures may carry that knowledge. No identification answer was known.
 - **No person checks any answer.** As in the primary after the labels were dropped (L760-765).
 
-## Open questions for the author, each with a default
+## Open questions for me, each with a default
 
 1. **Scoring rule.** Default, multiclass Brier as the headline and the floored log score as description (B3).
    Alternative, the log score on `p_true` with a floor as the headline.

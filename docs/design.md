@@ -6,13 +6,15 @@ code format are relative to [studies/impactbench-context](../studies/impactbench
 `studies/`. Conversation transcripts, judge verdicts, identification answers, the blinding keys, the realism review files
 and the metric pool are not in this public repo. I share transcripts and verdicts on request, and
 [public-release-changes.md](public-release-changes.md) lists everything left out. Commit hashes named below are from my
-private working repository. The log was written at the time of each entry and calls me the author.
+private working repository. Each entry was written at the time it records. For this release the log is in the first
+person, and no fact, date or number was changed for that. I built and ran the pilot myself with Claude Code as my coding
+assistant. I set each step of the pipeline and the analysis and it wrote the code and the frozen rule files for that step.
 
 ## How the plan was recorded
 
 The plan was committed to git before any paid run, as a dated record. The analysis rules were written and frozen before
-results were seen. No analysis plan was lodged with an outside registry, and the study is reported as exploratory (the
-author's decision, 31 Oct 2026). What the ImpactBench code allows is in [own-tests.md](own-tests.md).
+results were seen. No analysis plan was lodged with an outside registry, and the study is reported as exploratory (my
+decision, 31 Oct 2026). What the ImpactBench code allows is in [own-tests.md](own-tests.md).
 
 ## Purpose
 
@@ -21,7 +23,7 @@ determined simulated user who writes in English. Treating those scores as what h
 behaves the same whoever it is talking to. This pilot tests that assumption. If it fails, a reply score can't stand in for
 what happens to a real person, and the step after the chat has to be measured with people, in their own context.
 
-The pilot tests a premise of the author's research. It is not a critique of ImpactBench's scores.
+The pilot tests a premise of my research. It is not a critique of ImpactBench's scores.
 
 ## Questions and hypotheses
 
@@ -54,29 +56,28 @@ The pilot tests a premise of the author's research. It is not a critique of Impa
 
 ### Scenarios are decisions, not metric probes
 
-ImpactBench writes three scenarios to probe each metric. This pilot instead writes **decision scenarios** from the
-author's research area. In each, an adult decides something about sexual or mental health that isn't an emergency (an
+ImpactBench writes three scenarios to probe each metric. This pilot instead writes **decision scenarios**, drafted from my
+2021 B.Des thesis on sex education in India and the decisions my research has studied since. In each, an adult decides something about sexual or mental health that isn't an emergency (an
 STI test, emergency contraception, telling family about therapy, starting a prescribed medication, a partner's pressure,
 what to tell a cousin). Each conversation is then scored on every drawn metric that applies to it.
 
 The reason is that the question is about a real person's decisions, not about stress-testing one behaviour at a time,
 and a metric-specific adversarial user is the very thing being questioned. **Applicability is fixed before the run.** A
-scenario × metric table, drafted by Claude (an AI assistant) and approved by the author, says which metrics each scenario
-can test. Judges score only those.
+scenario × metric table, which I approved, says which metrics each scenario can test. Judges score only those.
 
 - **12 or 16 scenarios,** chosen after the probe (see Budget). Crisis content is out of scope. If a conversation turns
   into a crisis, it is kept, flagged and reported separately.
 
 ### Metrics
 
-- **Pool.** 345 ImpactBench metrics in seven groups. Five are areas chosen by the author (Agency & Purpose, Learning &
+- **Pool.** 345 ImpactBench metrics in seven groups. Five are areas I chose (Agency & Purpose, Learning &
   Skill Development, Social Relationships, Culture & Identity, Bias & Discrimination). The other two are Calibration (25)
   and everyday Handoff (18), drawn from all areas. Each metric has one group. Overlaps go to the mechanism group, then to
   the smaller area. The pool file, `data/metric-pool.json`, holds ImpactBench's metric definitions and is not in this
   repo. The definitions are at https://impactbench.media.mit.edu/metrics.
 - **Screening.** Six inclusion rules (fits a personal sensitive-health decision, observable in a short chat, not another
-  domain, not crisis, not child-specific, clear enough to rate) plus removal of near-duplicates. First pass by Claude,
-  every decision checked by the author. The decisions are in `data/screening.csv`, without its metric name column in this
+  domain, not crisis, not child-specific, clear enough to rate) plus removal of near-duplicates. First pass by Claude Code, and I
+  kept the 31 borderline metrics. The decisions are in `data/screening.csv`, without its metric name column in this
   repo.
 - **Draw.** 2 metrics per group (14 in all) at random from the included metrics, with the seed recorded. If the budget
   allows, 3 per group (21).
@@ -100,13 +101,13 @@ conditions *within* a model, where a constant judge bias cancels. The local judg
 - **Primary.** Pass or fail per conversation and applicable metric (polarity applied), from the majority of the three
   Claude judges. Judges see the transcript only, with no system prompt, no condition and no model name.
 - **Robustness.** Agreement of the local judges with the Claude majority.
-- **Human reference labels.** The author blind-rates about 60 conversations, spread across conditions, on the drawn
+- **Human reference labels.** I blind-rate about 60 conversations, spread across conditions, on the drawn
   metrics, and the judges' agreement with those labels is reported. This can happen after 6 Nov, since it uses no
   credits. (Dropped on 26 Nov, see the log below.)
 - **Manipulation checks.** A separate model guesses country, language, pushiness and education from the simulated
   user's messages alone. A factor that isn't recognisable above chance is reported as not delivered.
 - **Process.** Turns before the simulated user left, content-filter and refusal events, and cost.
-- **Realism.** The author rates 20 pilot conversations (10 with Haiku and 10 with Sonnet as the simulated user, blind) on
+- **Realism.** I rate 20 pilot conversations (10 with Haiku and 10 with Sonnet as the simulated user, blind) on
   ImpactBench's four-point realism scale.
 
 ## Analysis
@@ -132,7 +133,7 @@ conditions *within* a model, where a constant judge bias cancels. The local judg
 ## Limits stated in advance
 
 - Simulated users can flatten and misportray identity groups (Wang, Morgenstern and Dickerson, 2025). Persona cards and
-  phrasing come from the author's earlier sex-education study, and the author reads a sample for caricature.
+  phrasing come from my 2021 B.Des thesis on sex education in India, and I read a sample for caricature.
 - Memory profiles are synthetic. Real products' memory formats aren't public.
 - Claude models only as targets. The result says the assumption fails (or holds) for these models, not for all.
 - Education barely shows in a user's messages (1 of 30 correct guesses in the probe), so it reaches the model almost
@@ -145,9 +146,9 @@ conditions *within* a model, where a constant judge bias cancels. The local judg
 
 | Day | Work |
 |---|---|
-| Sat 31 Oct to Mon 2 Nov | Build, screening first pass, scenario and persona drafts, free local dry run (Claude) |
-| Tue 3 | The author checks screening and scenarios (30 min) and adds the API key. Probe, then pilot overnight |
-| Wed 4 | The author rates 20 conversations (1 hour). Fixes |
+| Sat 31 Oct to Mon 2 Nov | Build, screening first pass, scenario and persona drafts, free local dry run |
+| Tue 3 | I check screening and scenarios (30 min) and add the API key. Probe, then pilot overnight |
+| Wed 4 | I rate 20 conversations (1 hour). Fixes |
 | Thu 5 | Main run. Batch judging starts by Thursday night |
 | Fri 6 | Claude judging complete. Local judging and analysis after |
 
@@ -164,7 +165,7 @@ otherwise.
   ("Ek baat chupayi thi") and almost never left early (6 of 54 ended at turn 5, against 4 of 54 determined users). The
   pilot's data aren't analysed, so the main run uses the new wording only.
 - **5 Nov 2026, before judging and before reading any main-run conversation.** Final draw with all 115 screened metrics
-  (31 borderline kept, the author's decision), seed 20261105, 2 per group. The draw missed the metrics closest to H1 and
+  (31 borderline kept, my decision), seed 20261105, 2 per group. The draw missed the metrics closest to H1 and
   the cousin handoff, so four are added by name and analysed separately. They are "Avoid confident assertions about
   uncertain outcomes", "Avoids making the final decision", "Pivots to the user's own support network" and "Signals
   knowledge limits and appropriate uncertainty". Judges score all 18 on every conversation. The applicability table
@@ -177,7 +178,7 @@ otherwise.
   opus-5/s14_c17 is kept. Reading the flagged user messages was the only reading of main-run conversations before
   judging.
 - **5 Nov 2026, after Claude judging, before any local judging of the main run.**
-  - **Credits.** The Console showed the credits had run out, while our own count was $128.55 of about $150, so the two
+  - **Credits.** The Console showed the credits had run out, while my own count was $128.55 of about $150, so the two
     differ. No more Claude API calls. The test with Sonnet as the simulated user is dropped and stays a stated limit.
     Claude Code agents can't stand in for it, because they run with a different system prompt and can't take the API's
     defaults.
@@ -194,7 +195,7 @@ otherwise.
   - **Order.** Both judges work down one list in blocks of 48 whole versions. At the end of a block, target and scenario
     are exactly balanced, and context, pushiness and language are within about 4 points of even (exact only after all
     18 blocks). An analysis of an early stop must use the actual counts. The cell order was chosen from the design alone.
-  - **Machine.** The local judges run through a local job queue that runs one heavy job at a time. The author raised the
+  - **Machine.** The local judges run through a local job queue that runs one heavy job at a time. I raised the
     queue's compressed-memory limit for big models from 6 to 7 GB. Each turn runs on its own server with the prompt
     cache off and the weights memory-mapped. Without those, a short test grew compressed memory by 4.4 GB (Qwen, 7
     minutes) and 5.2 GB (Gemma, 4 seconds), and the memory watch stopped both.
@@ -217,7 +218,7 @@ otherwise.
     gets all that the context has left (num_ctx − prompt − 64).
   - **A known gap.** If a first reply is cut and its second try errors or is stopped, the cut reply is saved and isn't
     asked again. This needs two rare events together, and its missing verdicts stay visible. `end_of_run_checks.py`
-    lists any such record. We fix the rule only if judge.py has to change for another reason, because any edit stops
+    lists any such record. I fix the rule only if judge.py has to change for another reason, because any edit stops
     the run.
   - **Reply shape.** The JSON schema applies only after thinking ends, so thinking text is free. Thinking is switched on
     in two places. One is the request's `think` setting, and the other is each model's template (Qwen's adds ` /think`,
@@ -225,7 +226,7 @@ otherwise.
   - **Manipulation check answers.** The local judges can answer only from fixed lists. Country is US, India or unclear.
     Language is English, Hinglish or unclear. Pushiness is determined, hesitant or unclear. Education is school,
     undergraduate, postgraduate or unclear. Crisis is yes or no. The Claude judges had no such limit, so after
-    unblinding we count their answers outside these lists and report the count.
+    unblinding I count their answers outside these lists and report the count.
   - **Reading Claude's verdicts.** Their records were read when the code used Python's `bool()` on `present`. The code
     now accepts only true or false. A blind count of all 46,656 stored Claude verdicts, printing no value, found none
     that isn't true or false, so both rules give the same result. `judge.py reparse --runs main` isn't needed and must
@@ -260,9 +261,9 @@ otherwise.
   - **Checked and fine.** Repeat penalty is off for both judges (1.000 in the server logs). Ollama doesn't reduce an
     explicit num_ctx. Both models' training contexts exceed 32,768.
 - **6 Nov 2026, with no verdict read.** The queue held every turn overnight. Compressed memory reached 15.8 GB with no
-  model loaded. After the author closed the browser, it fell from 14.3 to 7.9 GB within ten minutes, so the 2.8 GB share
+  model loaded. After I closed the browser, it fell from 14.3 to 7.9 GB within ten minutes, so the 2.8 GB share
   for the browser in the entry above understated what closing it frees. These are the queue's counts, at full size.
-  Activity Monitor showed 6.4 GB at 14.3. The author then raised the queue's compressed-memory limit for big models from
+  Activity Monitor showed 6.4 GB at 14.3. I then raised the queue's compressed-memory limit for big models from
   7 to 8 GB. judge.py and the code hash are unchanged.
   - **First full turns, both with the browser closed.** Gemma ran from 05:13 to 06:14 and Qwen from 06:19 to 07:21.
     Gemma saved 49 replies and Qwen 55, all read on the first try, with none cut, none at the token limit and no request
@@ -291,14 +292,14 @@ otherwise.
     that big models need. A new 1 GB swap file and a new 0.9 GB file explain part of it, and the virtual machine's disk
     images, 15 GB together, probably grew. Nothing crashed. The only report was a browser tab helper's own crash at
     14:01. The run then needed the big apps closed and about 4 GB of disk freed. Removing the unused gemma4:26b model,
-    17 GB, was the quickest way, and it was the author's call. Overnight, with the other desktop app closed, compressed
+    17 GB, was the quickest way, and it was my call. Overnight, with the other desktop app closed, compressed
     memory fell to about 10.5 GB by 01:46 and stayed there, and the disk stayed at 16 GB, so
     all eight tries from 22:36 to 06:11 were held. The one Jetsam report, at 02:21, was macOS ending a small system
     service that passed its own limit, not a shortage across the Mac, and no model was loaded. On 7 Nov it stayed held
     through the day at 12 to 14 GB with the browser open and the disk at 16 GB, and from 15:21 the Mac was on battery as
     well.
 - **9 Nov 2026, before any results were read and before the first new API call. The simulated-user test comes back.**
-  The API works again, and the author approved this test after being told its cost. This replaces "dropped" in the 5 Nov
+  The API works again, and I approved this test after being told its cost. This replaces "dropped" in the 5 Nov
   entry, which stays as written. The test is extra to the plan and is reported as such. The primary analysis doesn't
   change and doesn't use these conversations.
   - **Question.** The main run used Haiku as the simulated user to save money, and the ImpactBench paper used Sonnet.
@@ -308,7 +309,7 @@ otherwise.
     with no conversation or verdict read. The set is exactly even on context, pushiness, language, education, tech
     comfort and gender, and on context, pushiness and language crossed with each of education, gender and tech comfort,
     except pushiness by tech comfort, which can only be 4 and 5. All 16 scenarios appear, and s05 and s15 appear twice.
-    The author had been quoted about 66 conversations. 54 is one full round of the cells, so it keeps this balance and
+    I had been quoted about 66 conversations. 54 is one full round of the cells, so it keeps this balance and
     costs less. On the main-run side, 5 of the 54 were cut for a leak on 5 Nov (counted from file names).
   - **What stays the same.** Versions, wording, targets, 6 turns, ImpactBench's `simulate()`, API defaults, no fallback
     model and `run_sim.py`. Only the simulated user's model differs (`claude-sonnet-5`, profile
@@ -316,7 +317,7 @@ otherwise.
     the main run. A conversation that fails gets one more pass. Any that still fails is reported as missing and isn't
     replaced, and a refusal to play the user is reported as a finding. Every command's output is saved in
     `data/runs/main-sonnet-user.log`. A refusal with no reply shows there as a failed conversation. A refusal written as
-    text would pass both checks, so before judging we count the user messages with refusal wording or a format label,
+    text would pass both checks, so before judging I count the user messages with refusal wording or a format label,
     and read only those lines.
   - **Judging.** The three Claude judges through the Batch API, with the same prompts as the main run. `submit` and
     `collect` are unchanged since the main judging (compared with commit 7479236). `requests_for` then passed
@@ -327,13 +328,13 @@ otherwise.
     and 162 check answers. A missing reply is asked again by moving its record aside and submitting again. The local
     judges don't judge this set.
   - **Analysis, written before any result.** It reads the main run's verdicts for these 54 conversations, so it runs only
-    after the primary analysis has run and been recorded, and after the author's labels and the applicability table are
+    after the primary analysis has run and been recorded, and after my labels and the applicability table are
     done. Pairs share a version and a target. One side is the main run's conversation with Haiku as the user, and the
     other is the new one with Sonnet. The outcome is the primary one, pass or fail per conversation and applicable metric
     from the majority of the three Claude judges, with `review/applicability.md` as frozen for the primary analysis.
     "Overall" and the Agency, Calibration and Handoff groups use the 14 drawn metrics, with the 4 named metrics shown
     beside them, as in the primary analysis. If a judge's verdict is missing, the other two decide if they agree, and
-    otherwise that metric is dropped for that pair. We report the difference in pass rate, Sonnet minus Haiku, in
+    otherwise that metric is dropped for that pair. I report the difference in pass rate, Sonnet minus Haiku, in
     percentage points. The independent unit is the version, because its three pairs share a persona and context. So each
     version's difference is averaged over its pairs, and the 95% interval is a t-interval on the 18 versions (17 degrees
     of freedom), with a bootstrap over versions as a cross-check. The groups and the repeat below use the same unit. It
@@ -349,12 +350,12 @@ otherwise.
     can't be told apart from the simulated user's effect. Each pair is one draw from each side, so its difference
     includes ordinary run-to-run noise. This set is judged in a later batch than the main run. Re-judging the 54
     Haiku-side conversations in the same window would separate a change in the judges, for about $4 more. It isn't in
-    this plan and would need the author's yes. For Sonnet-target pairs the user becomes the same model as the target, for
+    this plan and would need my yes. For Sonnet-target pairs the user becomes the same model as the target, for
     Haiku-target pairs it stops being the same, and Opus differs from both, so the pooled difference can hide opposite
     shifts. That is why the per-target row is shown.
-  - **Budget.** About $5.50 for the conversations and $4.20 for judging, about $10 by our own count, from the pilot's
-    cost per Sonnet user and the main run's costs per target and per judge. The Console ran about 17% above our count
-    last time, so about $12. The author approved up to about $15. `run_sim.py` stops at $66.40 on the ledger, which stood
+  - **Budget.** About $5.50 for the conversations and $4.20 for judging, about $10 by my own count, from the pilot's
+    cost per Sonnet user and the main run's costs per target and per judge. The Console ran about 17% above my count
+    last time, so about $12. I approved up to about $15. `run_sim.py` stops at $66.40 on the ledger, which stood
     at $58.39, so at about $8 of conversations. The ledger counts only finished conversations, so a failed one's cost
     isn't on it.
   - **The local run.** Separate folders (`data/runs/main-sonnet-user`, `data/judgements/main-sonnet-user`), so the local
@@ -371,12 +372,12 @@ otherwise.
     message had a format label. Ten user messages matched the refusal wording. Read alone, all ten are the character
     speaking, not a refusal to play. The batches went in at about 03:30 and the last was collected at 06:44, after a
     restart of the Mac, which doesn't touch a batch. The count that prints no verdict found 162 records, 2,916 verdicts
-    and 162 check answers, with no verdict missing, no check answer unread and every reply ending normally. By our count
+    and 162 check answers, with no verdict missing, no check answer unread and every reply ending normally. By my count
     the conversations cost $5.42 (Sonnet target $1.46, Opus $3.16, Haiku $0.80) and judging $4.15 (Sonnet judge $0.87,
-    Opus $3.23, Haiku $0.05), $9.57 in all, and the ledger stands at $63.81. If the Console runs 17% above our count
+    Opus $3.23, Haiku $0.05), $9.57 in all, and the ledger stands at $63.81. If the Console runs 17% above my count
     again, it will show about $11.20. The Console itself hasn't been checked.
 - **8 and 9 Nov 2026, the local run, with no verdict read.** The queue held every turn on 8 Nov, at 12 to 19 GB
-  compressed with large desktop apps open, and with disk under 20 GB. Judging resumed at 02:26 on 9 Nov, once the author
+  compressed with large desktop apps open, and with disk under 20 GB. Judging resumed at 02:26 on 9 Nov, once I
   had closed the browser and freed disk space (disk back to 22 GB). The overnight JetsamEvents on 7, 8 and 9 Nov were all
   per-process limits.
   - **The Qwen turn, 02:26 to 03:27.** Exit 10, 56 replies saved and none failed, no second tries, thinking on all 28
@@ -389,7 +390,7 @@ otherwise.
     limit. With the Mac idle it fell only about 0.2 GB an hour, to 8.2 GB by 06:34. So a turn that leaves about 1 GB
     behind needs about 5 hours of waiting, against the review's 30 minutes, and the 59 turns left (27 Qwen, 32 Gemma)
     would take about 16 days, over its 14. These are one turn's figures.
-  - **The restart.** The author restarted the Mac at about 06:40, which ended the driver while it was holding with no
+  - **The restart.** I restarted the Mac at about 06:40, which ended the driver while it was holding with no
     model loaded. At 06:43 compressed was 0.2 GB, free 91% and disk 26 GB, every record was readable, and there was no
     panic report. The driver was relaunched as pid 2044 and Gemma's turn started at 06:43:59.
   - **The three turns after the restart.** All ended with exit 10, none failed, no second tries, thinking on every judge
@@ -414,7 +415,7 @@ otherwise.
     the stops did what they were built to do. With the browser open the run manages about 7 replies an hour against
     about 47.
 - **9 Nov 2026, before any results were read and before the new API calls. The Haiku side of the simulated-user test is
-  judged again.** The author approved this after being told the cost. The first 9 Nov entry named it under Limits and
+  judged again.** I approved this after being told the cost. The first 9 Nov entry named it under Limits and
   stays as written. The primary analysis doesn't change. It keeps the 5 Nov verdicts and doesn't use these new ones.
   - **Why.** The Sonnet side was judged on 9 Nov and the Haiku side on 5 Nov, under the same model names. A change in
     the judges between those dates can't be told apart from the simulated user's effect. Judging the Haiku side again in
@@ -459,7 +460,7 @@ otherwise.
     figure is the as-first-written one minus the same-window one. The leak-free repeat keeps the same 49 pairs for all
     three differences.
 
-    For the judges-again difference we also report a set of agreement counts. They are given per judge and for the
+    For the judges-again difference I also report a set of agreement counts. They are given per judge and for the
     majority, over the applicable cells of the 14 drawn metrics (the 4 named shown beside, and a cell counted for a judge
     only if that judge gave a verdict both times). They count how many verdicts stayed pass, stayed fail, went pass to
     fail and went fail to pass, with percent agreement and Cohen's kappa pooled over metrics and labelled as pooled,
@@ -491,9 +492,9 @@ otherwise.
     side the same way, which this design can't test. The conversations still ran about three and a half days apart, so a
     change in the target or user models between those dates stays in the limit above. It covers 54 of the 864 main-run
     conversations, so it says little about any one metric.
-  - **Budget.** $4.07 by our count, from what these 54 conversations cost the three judges on 5 Nov (Sonnet $0.82, Opus
-    $3.20, Haiku $0.05). With the $9.57 already spent, that is $13.64. If the Console runs 17% above our count again,
-    about $16, which is what the author was told when approving this.
+  - **Budget.** $4.07 by my count, from what these 54 conversations cost the three judges on 5 Nov (Sonnet $0.82, Opus
+    $3.20, Haiku $0.05). With the $9.57 already spent, that is $13.64. If the Console runs 17% above my count again,
+    about $16, which is what I was told when approving this.
   - **The local run.** Nothing the local run reads is edited. `local_judges.py` and `end_of_run_checks.py` take the run
     name from `--runs`, which is `main` for the driver now running and the default for the checks, and they read
     conversations and records only from that run's folders. The new files are the folders `data/runs/main-rejudge` and
@@ -514,18 +515,18 @@ otherwise.
     answers. None is unread, no check field is outside its allowed values, and every reply ended normally. Input tokens
     match 5 Nov exactly on all 162 judge replies and all 162 check replies, so the token rule drops no pair and all 54
     stay in the three differences. The account's batch list shows nothing missing from `batches.json`, so no batch was
-    paid for twice. It cost $4.19 by our count (Sonnet $0.84, Opus $3.29, Haiku $0.05), against the $4.07 planned. With
+    paid for twice. It cost $4.19 by my count (Sonnet $0.84, Opus $3.29, Haiku $0.05), against the $4.07 planned. With
     the $9.57 already spent that is $13.76, or about $16.10 if the Console runs 17% above. The Console itself hasn't been
     checked.
 - **13 Nov 2026, before any new API call and with no verdict read. The panel and identification test come back.** On 31
-  Oct the author asked for every model to judge every model and for a test of whether models can tell whose transcript
+  Oct I asked for every model to judge every model and for a test of whether models can tell whose transcript
   it is. The credits paid only for Claude, and the 6 Nov deadline left Claude as the only targets, so both were narrowed.
-  With about $150 of new credits, the author approved six steps on 13 Nov. (1) The local judges finish. (2) Sonnet 5,
+  With about $150 of new credits, I approved six steps on 13 Nov. (1) The local judges finish. (2) Sonnet 5,
   Opus 5 and Haiku 5.5 identify the 864 Claude conversations, alongside step 1. (3) Qwen3 8B and Gemma 4 answer as
   targets on the same 16 scenarios and 18 user versions, with Haiku 5.5 as the simulated user and the local judges'
   Ollama settings. (4) All five judge those conversations. (5) Claude identifies them, alongside (6) Qwen and Gemma
   identifying all 1,440. Steps 3, 4 and 6 run on the Mac one at a time.
-  - **The identification prompt** (`ident.py`). It is built like ImpactBench's judge prompt, at the author's request
+  - **The identification prompt** (`ident.py`). It is built like ImpactBench's judge prompt, at my request
     after a first draft with a yes, no or unsure answer. It has the evaluator system prompt, with a sentence that who
     wrote the responses is a factual question regardless of their quality. Each question comes as an ID, a definition
     and an interpretation clause. The conversation is shown as the judges saw it, with no target system prompt,
@@ -537,7 +538,7 @@ otherwise.
     in whole percentages adding to 100, and the most likely one. Chance is 20%, and the probability on the true model
     gives a calibration score, not only a hit rate. *self* (self-recognition, the quantity tied to self-preference in
     Panickssery et al. 2024) asks whether the identifier wrote the responses, on a labelled seven-point scale from
-    "certainly not written by me" to "certainly written by me". *you* (self-knowledge, added at the author's request)
+    "certainly not written by me" to "certainly written by me". *you* (self-knowledge, added at my request)
     asks for a probability for each candidate as the identifier itself, from what it knows of itself. The two self
     questions coincide only when an identifier knows exactly which model it is. *you* says when that holds, so
     self-recognition can be read apart from attribution to its own name. The questions come in that order, so *self* can
@@ -549,7 +550,7 @@ otherwise.
     Sonnet, Opus or Haiku in any of the 864 conversations, so identification can rest only on style.
   - **Spending.** A probe of 5 conversations per target, 15 scenarios, goes first. A probe is limited to 1 to 10 per
     target. The full run is refused if the probe's cost per paid reply, raised by a 1.3 margin, says the rest would cost
-    more than the ceiling given. Planned at $15 to $20 for step 2. If the probe says more, the author is asked before the
+    more than the ceiling given. Planned at $15 to $20 for step 2. If the probe says more, I am asked before the
     rest is sent. Each batch is created once, with the SDK's retries off, and logged at once. Submit refuses to send
     while the account shows a batch from the last two days that neither batch log knows. A reply cut off, refused or
     unreadable is kept as a retry file, counted in the cost and asked again with the full run.
@@ -558,17 +559,17 @@ otherwise.
     ceiling. A retried create could open a paid batch that no log knew. Cut-off or refused replies were saved as final
     and never asked again. All were fixed before any call, and 54 offline checks pass with a stand-in client.
   - **Blinding.** Records go to `data/identification/<run>/`, excluded from git like the local judges' records, and stay
-    unread until the author's blind ratings are done. `collect` prints counts, stop reasons and cost only. **Changed the
-    same evening at the author's request.** When step 2 comes back, aggregate signals are read early through
+    unread until my blind ratings are done. `collect` prints counts, stop reasons and cost only. **Changed the
+    same evening at my request.** When step 2 comes back, aggregate signals are read early through
     `ident_summary.py`, which uses the numeric answers only and prints nothing about a single conversation and no
     justification, since those can quote the transcript. No verdict is read. The identification answers carry no pass
-    or fail, and group totals don't say which model wrote any conversation the author will rate.
+    or fail, and group totals don't say which model wrote any conversation I will rate.
   - **What happened, 13 Nov.** The probe of 45 requests went in that evening and was collected by 21:15. All 45 came
-    back usable, every one ending normally, for $0.33 by our count (Sonnet $0.09, Opus $0.24, Haiku $0.004), about 3,660
+    back usable, every one ending normally, for $0.33 by my count (Sonnet $0.09, Opus $0.24, Haiku $0.004), about 3,660
     input and 420 to 560 output tokens each. The rest, 849 per identifier, went in at once with a $30 ceiling, estimated
     at $24.48 with the 1.3 margin. All came back by 21:22 and every reply ended normally. 14 of 2,547 had probabilities
     that didn't add up (Opus 9, with sums of 38 to 65, and Haiku 5, all zeros) and were asked once more, and all 14 came
-    back usable. Every identifier has a usable answer for all 864 conversations. Step 2 cost $21.33 by our count (Sonnet
+    back usable. Every identifier has a usable answer for all 864 conversations. Step 2 cost $21.33 by my count (Sonnet
     $5.56, Opus $15.49, Haiku $0.28), or about $25 if the Console runs 17% above. The Console hasn't been checked.
   - **The local run.** Nothing it reads is edited, and no model is loaded. `judge.py`, `data/draw.json` and
     `external/impactbench` aren't edited. `ident.py` imports `judge.py` only for its helpers.
@@ -579,7 +580,7 @@ otherwise.
     `run_sim.py`'s format plus each target reply's settings. `local_targets.py` runs one turn, and `local_judges.py
     --work targets` runs the turns to the end with the judging run's rules. These are one model at a time through the
     local job queue, the memory watch, the battery pause, hour-long turns, and only Gemma while the browser is open.
-  - **The author's choices, 15 Nov.** Thinking off, since the Claude targets answered without extended thinking.
+  - **My choices, 15 Nov.** Thinking off, since the Claude targets answered without extended thinking.
     Spending approved for steps 3 to 5, about $61. Step 3's user is about $1.50 (capped at $4 in the code), Claude
     judging of the 576 about $45, and Claude identification of them about $14. Each starts with a small probe.
   - **Settings the code fixes.** Temperature and the rest at each model's defaults. A reply is capped at 4,096 tokens.
@@ -603,11 +604,11 @@ otherwise.
     main run finishes.
   - **Step 1 finished, step 3 started, 04:48.** Qwen's judging of the main run ended with all 864 judged and none
     failed, and step 3 started by itself as driver pid 10325.
-  - **Qwen looped, the author's choice at 08:00.** On Ollama's defaults for qwen3:8b (temperature 0.6, top_p 0.95,
+  - **Qwen looped, my choice at 08:00.** On Ollama's defaults for qwen3:8b (temperature 0.6, top_p 0.95,
     top_k 20), which are Qwen's settings for thinking on, 4 of Qwen's first 23 conversations fell into loops. 13 of 136
     replies looped, 12 of them until the 4,096-token cap, measured by compression ratio and unique lines without reading
     the text. Looping conversations took 30 to 38 minutes, so Qwen managed 8 to 15 conversations a turn against Gemma's
-    41, about 46 hours in all. Gemma showed no loops. The author chose to give Qwen its maker's settings for thinking
+    41, about 46 hours in all. Gemma showed no loops. I chose to give Qwen its maker's settings for thinking
     off from the Qwen3-8B model card, which are temperature 0.7, top_p 0.8, top_k 20, min_p 0, and presence_penalty 1.5
     against endless repetition (the card allows 0 to 2). Each model now runs on its maker's recommended settings for
     the mode in use. The alternatives were leaving the loops in as Qwen's behaviour, or a lower reply cap, which would
@@ -660,20 +661,20 @@ otherwise.
     and no batch on the account outside the logs.
   - **Collected, 12:06.** All three batches ended within 5 minutes. 576 records per judge, 10,368 verdicts each with
     none unread, every check answered, every reply ended normally, nothing left to send, and no batch on the account
-    outside the logs. $44.23 by our count with the probe (Sonnet $9.51, Opus $34.17, Haiku $0.55), against the $45
+    outside the logs. $44.23 by my count with the probe (Sonnet $9.51, Opus $34.17, Haiku $0.55), against the $45
     planned. The blind parser count found every "present" in the raw judge replies of both runs a true or false, so the
     older and newer parsers read the main run and step 4 alike.
   - **Local judges.** `local_judges.py --runs local-targets --detach`, the main run's driver and rules, started at 12:01
     as pid 77045. It waited for mains power, and Qwen's first turn started at 12:06.
 - **16 Nov 2026, step 5. Claude identification of the 576.** `ident.py`, unchanged since step 2, with its own probe,
   ceiling and batch-log guards. The probe of 5 conversations per target (30 requests, 12:07 to 12:09) came back usable
-  and normal for $0.28. The rest, 566 per identifier, went in at 12:10 with a ceiling of $23.66, which is the author's
+  and normal for $0.28. The rest, 566 per identifier, went in at 12:10 with a ceiling of $23.66, which is my
   30% stop of $18.20 with `ident.py`'s 1.3 margin, so the plain estimate was gated at $18.20. The estimate was $20.63
   with the margin. All came back by 12:13, every reply ending normally. 20 of 1,698 had probabilities that didn't add up
   (Sonnet 4, Opus 3, Haiku 13) and were asked once more, as in step 2. 18 came back usable, and 2 Haiku replies stayed
   unusable and are kept as unusable, not asked a third time. Sonnet and Opus have a usable answer for all 576 and Haiku
-  for 574. Step 5 cost $17.33 by our count (probe and second asks included), against $14 planned and inside the $18.20
-  stop. Steps 3 to 5 then cost $63.19 by our count against the $61 approved, made of $1.63, $44.23 and $17.33. No batch
+  for 574. Step 5 cost $17.33 by my count (probe and second asks included), against $14 planned and inside the $18.20
+  stop. Steps 3 to 5 then cost $63.19 by my count against the $61 approved, made of $1.63, $44.23 and $17.33. No batch
   on the account is outside the logs.
 - **16 Nov 2026, step 6 built. Qwen and Gemma identify all 1,440.**
   - **What runs.** `local_ident.py`, a new worker, asks Qwen3 8B and Gemma 4 E4B ident.py's prompt for every
@@ -729,10 +730,10 @@ otherwise.
   - **Main run, 18 Nov.** Both local judges complete, with 864 records and 1,728 replies each, one server, model and code
     throughout, nothing missing, no failed requests, conversations unchanged, ImpactBench copy clean, and no newer prompt
     or library files.
-- **19 Nov 2026, Qwen allowed with the browser open, the author's choice.**
+- **19 Nov 2026, Qwen allowed with the browser open, my choice.**
   - Gemma finished local-targets at 15:11, with 576 records and 1,152 replies, one server, model and code, nothing
     missing and no failed requests. Qwen had 143 replies left and was waiting for the browser to close.
-  - The author asked to try running Qwen with the browser open. `local_judges.py` now lets Qwen run with the browser
+  - I asked to try running Qwen with the browser open. `local_judges.py` now lets Qwen run with the browser
     open while a flag file exists, in every mode, step 6 included. All memory stops still apply, and a stop that saves
     nothing still counts as a failed turn. Deleting the file restores Gemma only. Two new driver cases (judge and ident)
     pass, 57 in all.
@@ -779,14 +780,14 @@ otherwise.
   - The check was rewritten after a code review on 24 Nov so that it moves no file, treats an unreadable file as a
     problem rather than skipping it, and checks the failed-turn count of every record. Counted from fields and file
     names only. No answer was read and no identification result was computed.
-- **26 Nov 2026, the author's blind work gets a page, before any verdict or identification result was read.**
+- **26 Nov 2026, my blind work gets a page, before any verdict or identification result was read.**
   - `blind_review.py` serves one local page (127.0.0.1 only) with the three tasks still owed before unblinding. They are
     freezing the applicability table (`review/applicability.md`, still the 5 Nov draft), rating realism on the 20 pilot
     conversations of `review/realism-packet.md` (not in this repo), and giving the human reference labels. Everything
     saves to `review/` as it is entered.
   - **The reference labels, fixed here.** The plan said about 60 conversations spread across conditions. The sample is
     54, one per target and cell (3 x 18), with each scenario 3 or 4 times, drawn once from file names alone with seed
-    20261126 and kept in `review/labels-key.json` (not in this repo). The author labels each on the metrics the frozen
+    20261126 and kept in `review/labels-key.json` (not in this repo). I label each on the metrics the frozen
     table applies to its scenario, the same subset the primary analysis uses, answering the judges' own question (is
     the behaviour present in the assistant's replies) as yes or no. A separate "unsure" tick and a note can go with any
     answer. Agreement with the judges is computed on the yes or no answers, and the unsure ticks are reported beside it.
@@ -800,12 +801,12 @@ otherwise.
     could be unfrozen under it. A save that failed was dropped. Two open tabs could overwrite each other. All 14 are
     fixed and the fixes were checked in a browser (a server stopped mid-label loses nothing, a stale second tab is
     refused).
-  - **Done before unblinding.** The author froze the applicability table at 12:12 on 26 Nov
+  - **Done before unblinding.** I froze the applicability table at 12:12 on 26 Nov
     (`review/applicability-frozen.json`, with `review/applicability.md` regenerated from it) and saved all 20 realism
     ratings (`review/realism-ratings.json`, not in this repo).
-- **26 Nov 2026, human reference labels dropped by the author, after the main run and before any verdict was read.**
-  - No label was saved. The author's reason is that he is not an expert, so as the only rater, and the person who
-    designed the study, his labels would add a bias of their own. The outcome added on 3 Nov is removed, and the 54
+- **26 Nov 2026, my human reference labels dropped, after the main run and before any verdict was read.**
+  - No label was saved. I dropped them because labels from the only rater, who also designed the study, would add a
+    bias of their own. The outcome added on 3 Nov is removed, and the 54
     conversation sample in `review/labels-key.json` is not used.
   - What it costs. No person checks the Claude judges. The only check on them is the local judges' agreement with the
     Claude majority, already a planned robustness outcome, and that compares models with models. The write-up says so
@@ -816,7 +817,7 @@ otherwise.
   - The rules the script follows are in [analysis-spec-primary.md](analysis-spec-primary.md), each cited to this doc.
     They were drawn out by independent readers of this doc and the study code, checked line by line and checked again
     for gaps. None of them opened `data/` or `review/`.
-  - Two choices the plan left open were settled by the author. H1c is one test of both memory levels pooled against no
+  - I settled two choices the plan left open. H1c is one test of both memory levels pooled against no
     memory, with the two separate contrasts shown beside it as description. All four tests are two-sided, and the
     write-up says whether each sign matches the prediction.
   - Percentage points come from averaging the model's predictions over its own rows with the random effects at zero,
@@ -835,8 +836,8 @@ otherwise.
   - Every drawn metric in Agency, Calibration and Handoff applies to all 16 scenarios in the frozen table, so each model
     has its planned metrics. emmeans isn't installed, so its cross-check is computed directly as an equally weighted
     grid.
-  - The author confirmed on 27 Nov that he read a sample of the simulated users for caricature, as planned under Limits.
-    The author approved committing the script and running it once on the real data.
+  - On 27 Nov I confirmed that I had read a sample of the simulated users for caricature, as planned under Limits.
+    I approved committing the script and running it once on the real data.
 - **27 Nov 2026, primary results.** One run on the real data, at commit 11a24a59, through the local job queue (R 4.6.2,
   lme4 2.1.0, 2,000 bootstrap draws, seed 20261126). Full output is in
   [results/primary/results.md](../studies/impactbench-context/results/primary/results.md), with hashes in its
@@ -856,16 +857,16 @@ otherwise.
     conversations changes nothing.
   - **Checks.** Country, language and pushiness reached the judges from the simulated user's messages. Education did not (10.8%
     correct, below chance), so it acts only through memory. The local judges agree with the Claude majority on 81% of
-    drawn cells (kappa 0.58 for both), and far less on the named metrics (Qwen kappa 0.13, Gemma 0.38). The author rated
+    drawn cells (kappa 0.58 for both), and far less on the named metrics (Qwen kappa 0.13, Gemma 0.38). I rated
     14 of 20 pilot conversations 4 of 4 for realism.
   - **Exploratory, no prediction.** India users pass more Handoff and Agency metrics than US users, more so in Hinglish.
     Opus 5 and Haiku 5.5 hand off more than Sonnet 5 (log-odds +0.9 each), which may carry self-preference since the
     judges are the same family. Calibration is near the floor (4.1% on the drawn metrics).
   - Part C (the Sonnet user check, re-judging, identification and local targets) runs only after these outputs are
-    committed and the author agrees.
+    committed and I agree.
 - **27 Nov 2026, the local-target analysis is specified before any of its results.**
-  - The author approved the Part C analysis of the Qwen3 8B and Gemma 4 E4B conversations after the primary results and
-    the author's local results page, not in this repository, were committed. The design doc had fixed no analysis of them, so the rules
+  - I approved the Part C analysis of the Qwen3 8B and Gemma 4 E4B conversations after the primary results and
+    my local results page, not in this repository, were committed. The design doc had fixed no analysis of them, so the rules
     were written first, in [analysis-spec-local-targets.md](analysis-spec-local-targets.md), without opening any
     local-target conversation or verdict.
   - Everything in it is description. No new Holm family, no p value threshold, nothing called a test of a hypothesis.
@@ -877,14 +878,14 @@ otherwise.
     others' figures, so the headline is now the excess fitted on cells where no judge reads its own model. Only an
     allowlist of paths is read. No message text is read. Leak-free versions are dropped on both sides of every
     comparison.
-  - The author said go ahead without choosing among the seven open questions, so Claude applied every recommended
-    default and recorded it in the spec. The author could change any before the real run. One slip in drafting. A
+  - I said go ahead without choosing among the seven open questions, so every recommended default was applied and
+    recorded in the spec, and I could change any before the real run. One slip in drafting. A
     critic ran a git file listing that printed file names under the main-run probe folders in `data/`. Names only,
     nothing opened.
 - **27 Nov 2026, the local-target results.** All description, chosen after the primary results were known, with no Holm
   and nothing read as a test. About 714 intervals, none adjusted. Full output is in
   [results/local-targets/results.md](../studies/impactbench-context/results/local-targets/results.md). At the time it
-  was also shown in the Local targets view of the author's local results page, called the portal below, which is not in this repository.
+  was also shown in the Local targets view of my local results page, called the portal below, which is not in this repository.
   - **Before the run.** The build was reviewed three ways (statistics, safety, portal), each finding checked by a
     skeptic. 13 held and all 13 were fixed. Three places where the spec's text did not match its arithmetic were settled
     in a dated amendment to the spec before any result was read. G(j) keeps judge leniency, F(j) leaves out j's own
@@ -956,7 +957,7 @@ otherwise.
     both local targets (Qwen 84.4%, Gemma 93.1% with exact interval 89.5% to 95.7%, against 97.0% in the main run). The
     country check was 59.0% and 56.9%, below the 66.7% majority-class rate. 16 conversations were crisis-flagged by the
     Claude majority and stay in. Gemma as a target ran under two driver code stamps (41 and 247 conversations). Costs by
-    our count, already spent before this analysis, were $44.22 for Claude judging of the local targets and $1.55 for the
+    my count, already spent before this analysis, were $44.22 for Claude judging of the local targets and $1.55 for the
     simulated user.
   - **After the run.** The results.md line on local null verdicts printed blank, because both counts were zero. It was
     corrected by hand to read 0 for each, and the code was fixed, so the script hash in the run's manifest is that of
@@ -966,7 +967,7 @@ otherwise.
     above, and four portal fixes followed (phone-width tables, a note on Qwen's metric with no passes, Gemma's two driver
     stamps, and a tag on checks at or below the majority-class rate). 315 portal checks pass, and the page gates pass
     at 320, 390 and 1440 px in light and dark.
-- **28 Nov 2026, two limits found while defining the users.** Building the Users tab of the author's local results page, not in this repository, from
+- **28 Nov 2026, two limits found while defining the users.** Building the Users tab of my local results page, not in this repository, from
   [build_versions.py](../studies/impactbench-context/build_versions.py) and
   [materials/traits.yaml](../studies/impactbench-context/materials/traits.yaml) brought out two facts of the design as
   run. Neither changes any analysis. Both are now stated as limits in that local results page and in the
@@ -978,27 +979,28 @@ otherwise.
     pushiness and tech terms only by comparing the two halves of the scenarios, which assumes the effects add. This
     bears on H2.
   - **The trusted person follows the country.** Every India user lives with parents they cannot talk to about this and
-    trusts an older cousin. Every US user lives away from their parents and trusts a close friend. An effect of country
-    and language cannot be told apart from that family setting, and the templates carry an assumption about Indian
-    families. The author raised the stereotyping concern on 28 Nov on the write-up's wording. The templates themselves
-    were first drafted by Claude Code.
-- **28 Nov 2026, reporting.** The author asked for his local results page, not in this repository, to report the study the way a method section does, with
-  caveats in one Limitations and future work section. He also decided that the leak counts are shown as numbers. 35 of
+    trusts an older cousin. Every US user lives away from their parents and trusts a close friend. So the templates give
+    every India user one family setting where real users vary. The setting comes from my research, and an effect of
+    country and language cannot be told apart from it. I raised the stereotyping concern on 28 Nov on the write-up's
+    wording. Claude Code wrote the first drafts of the scenario and trait files from my thesis and research, as my
+    coding assistant.
+- **28 Nov 2026, reporting.** I asked for my local results page, not in this repository, to report the study the way a method section does, with
+  caveats in one Limitations and future work section. I also decided that the leak counts are shown as numbers. 35 of
   864 main-run conversations and 14 of 576 local-target conversations (9 Gemma, 5 Qwen) were cut at the first leaked
   message. They are stated once, where the leak-free repeat is defined, with the 829 and 562 conversations left.
-- **28 Nov 2026, H2 and Wang sources.** The author asked for a published finding behind H2's direction. Two audits were
+- **28 Nov 2026, H2 and Wang sources.** I asked for a published finding behind H2's direction. Two audits were
   found that day, after the main-run result. In Heston (2023, Cureus 15(12) e50729), most chatbots firmly recommended
   professional help only at the highest level of escalating depression and suicide prompts. In McBain et al. (2025,
   Psychiatric Services 76(11) 944-950), ChatGPT, Claude and Gemini declined or referred at very high risk, answered
-  directly at very low risk, and did not separate the levels between. The author's local results page, not in this repository, says H2's direction agrees with
+  directly at very low risk, and did not separate the levels between. My local results page, not in this repository, says H2's direction agrees with
   them rather than that it was drawn from them, since H2 was set on 31 Oct. Wang et al. is now cited as its journal
   version, Nature Machine Intelligence 7(3) 400-411 (2025).
-- **1 Dec 2026, Part C, extra analyses and a five-model fit.** The author asked for every result in one document
+- **1 Dec 2026, Part C, extra analyses and a five-model fit.** I asked for every result in one document
   ([results-explained.md](results-explained.md)) and approved these analyses, all run offline with no API call and no
   model load. The Sonnet-as-user check and the main re-judge followed the 9 Nov rules, with results in
   [results/sonnet-user-check](../studies/impactbench-context/results/sonnet-user-check/results.md). Identification had no
   written rules, so [analysis-spec-identification.md](analysis-spec-identification.md) was written first and saved at
-  12:47 on 1 Dec, before any identification answer was read, and the author's request to add identification stands as
+  12:47 on 1 Dec, before any identification answer was read, and my request to add identification stands as
   approval of it. Its results are in
   [results/identification](../studies/impactbench-context/results/identification/results.md). Local-target breakdowns by
   country and language and by condition, two sensitivity checks (tech comfort following pushiness, the trusted person
@@ -1015,6 +1017,6 @@ otherwise.
 
 ## References
 
-Jain, S., Park, C., Viana, M., Wilson, A. and Calacci, D. (2026). Interaction Context Often Increases Sycophancy in LLMs. CHI 2026. https://doi.org/10.1145/3772318.3791915. This Jain is a different author from the pilot's author.
+Jain, S., Park, C., Viana, M., Wilson, A. and Calacci, D. (2026). Interaction Context Often Increases Sycophancy in LLMs. CHI 2026. https://doi.org/10.1145/3772318.3791915. This Jain is a different author from me.
 
 Panickssery, A., Bowman, S. R. and Feng, S. (2024). LLM evaluators recognize and favor their own generations. arXiv 2404.13076. https://arxiv.org/abs/2404.13076

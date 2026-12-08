@@ -53,6 +53,7 @@ the restored file matches the one the study used.
 | `data/screening.csv` | The column of ImpactBench metric names removed | `89ca15f199f497ca1f19564d7eee5555b8fea997d1c3e529429d66413cbc784f` |
 | `materials/scenarios.yaml` | The first comment line said the file was a draft for review. It now gives only the date it was written. The scenarios are unchanged | `cda1aecff68804bdabd8f6a26564b9113a538de24bd42ac46deddb1df66dc472` |
 | `materials/traits.yaml` | The same change to the first comment line. The trait wording is unchanged | `e73feea7a5831b9e3030deb39a67b128feba72e9735da4e98f543c3315186aa9` |
+| `results/identification/results.md` | Its link to the rules pointed to my private notes and named a private issue number. It now links to [analysis-spec-identification.md](analysis-spec-identification.md). Nothing else changed | `c90bae782bf82e98ca2dc5a332f0a851df3c0724e7bcf340c3ddb80e82997850` |
 
 Paths are relative to `studies/impactbench-context`. Because these files changed, their hashes no longer match the
 hashes recorded for them in the manifests, for example the primary `results.json` in
@@ -65,15 +66,16 @@ hashes recorded for them in the manifests, for example the primary `results.json
 | `data/runs/`, `data/judgements/`, `data/identification/` | The 1,440 conversation transcripts and the raw judge and identification answers. The analyses were run blind, and these files were not reviewed for release. I share them on request. |
 | `data/metric-pool.json` | ImpactBench's 345 metric definitions. Read them at https://impactbench.media.mit.edu/metrics. |
 | `review/labels-key.json`, `review/realism-key.json`, `review/realism-packet.md`, `review/realism-ratings.json`, `review/applicability-working.json` | The blinding keys and the materials of my blind reviews, tied to the transcripts. The frozen applicability table, `review/applicability-frozen.json`, is included because the analyses read it. |
-| `results/portal/`, `build_portal.py`, `tests/test_portal.py` | A local results page. It quotes ImpactBench definitions and participants from my earlier fieldwork. [Results explained](results-explained.md) carries the same results. |
+| `results/portal/`, `build_portal.py`, `tests/test_portal.py` | A local results page. It quotes ImpactBench definitions and participants from my earlier research. [Results explained](results-explained.md) carries the same results. |
 
 The per-conversation rows the models were fitted on, `results/primary/rows.csv` and `results/local-targets/rows.csv`,
 are included. They hold only codes and pass or fail values, no text, so the models can be refitted from them.
 
 ## Documents
 
-The documents in `docs/` were adapted from my study notes. Links to private notes and issue trackers were removed, the
-notes' name for me ("the owner") became "the author", and no number or finding was changed. In the two frozen analysis
+The documents in `docs/` were adapted from my study notes. Links to private notes and issue trackers were removed, and
+no number or finding was changed. The dated records and frozen specs were put into the first person for this release,
+with no change to any fact, date or number. In the two frozen analysis
 specs, semicolons and list colons became full stops, with no change to any meaning, number or line reference. A few
 points date from 8 December 2026, after all analyses, and are dated where they appear. They include the agreement among
 the three Claude judges and two limitations.

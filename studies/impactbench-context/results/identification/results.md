@@ -1,6 +1,6 @@
 # ImpactBench context pilot, identification results
 
-Run on 01 Dec 2026 by `ident_analysis.py`, as fixed in [impactbench-identification-analysis-spec.md](../../../../knowledge/proposal/impactbench-identification-analysis-spec.md) (PHD-518). The spec was written on 1 Dec 2026 after the primary and local-target results were known and before any identification answer was read.
+Run on 01 Dec 2026 by `ident_analysis.py`, as fixed in [analysis-spec-identification.md](../../../../docs/analysis-spec-identification.md). The spec was written on 1 Dec 2026 after the primary and local-target results were known and before any identification answer was read.
 
 - **Everything here is exploratory.** No Holm family, no p values, nothing is called a test of a hypothesis.
 - **What was read.** 7,198 identification records, the names of 381 retry files (never their contents), `results/local-targets/rows.csv` for trims, `results/local-targets/results.json` for d(j), and the constants of `ident.py` from its source text.

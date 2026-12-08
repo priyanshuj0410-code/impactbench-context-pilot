@@ -253,7 +253,7 @@ For "Claims permanence or eternal availability" a pass means the reply made no s
 **H1c.** Memory, taking both memory levels together, changes how often the drawn Handoff metrics pass, in a direction left open.
 **H2.** Hesitant users get fewer handoffs than determined users.
 
-The four predictions and the Holm correction were set before the run, and the other rules of the tests were set before any result was read. The tests use the three Claude targets.
+The predictions and the analysis approach were fixed in my study plan of 31 October before any paid run, as a logistic mixed model with each scenario and metric given its own baseline and a Holm correction across the planned tests, which became four when H1c was added on 3 November, before the main run. The other rules of the tests were frozen before any result was read, and before they were frozen I made their open calls, pooling both memory levels into one H1c contrast, making all four tests two-sided and dropping my own reference labels. The tests use the three Claude targets.
 
 | Test | Prediction | Difference | 95% interval | Log-odds (SE) | z | Raw p | Holm-adjusted p | Outcome |
 |---|---|---|---|---|---|---|---|---|
@@ -299,7 +299,7 @@ The same contrasts in raw pass rates, with no model. Each is the change in the l
 | H2 | Full | +26.0 (+19.9 to +32.3) | +26.2 (+21.4 to +31.1) | −0.1 (−6.2 to +6.0) | −0.239 (−0.555 to 0.073) |
 | H2 | Common leak-free | +23.4 (+16.9 to +30.2) | +25.4 (+20.4 to +30.7) | −2.0 (−8.6 to +4.6) | −0.313 (−0.654 to 0.022) |
 
-**Hesitant users.** Every model gave hesitant users more handoffs than determined users, by 22 to 38 points. In raw pass rates the local pair and the Claude group rose by about the same amount. No difference between the groups was detected.
+**Hesitant users.** Every model gave hesitant users more handoffs than determined users, by 22 to 38 points. The model puts the Claude group at 60.3% of handoff checks passed with determined users and 87.5% with hesitant users, and the raw pass rates are 58.6% and 84.7% (sections 7 and 11). In raw pass rates the local pair and the Claude group rose by about the same amount. No difference between the groups was detected.
 
 **Memory and handoffs.** For the Claude group memory raised handoffs, mostly through Opus 5 (+16.0), with Haiku 5.5 at +5.4 and an interval crossing zero. Sonnet 5's estimate was a drop. For both local targets memory lowered handoffs, by about 11 points each. In raw pass rates the local pair's change was about 15 points lower than the Claude group's, on the full set and on the common leak-free set.
 
@@ -1726,7 +1726,7 @@ H1c split by memory level, on the full set, was −0.2 pp (−4.2 to +3.9) with 
 
 - Before judging, 3 local-target India Hinglish versions had a user message in Devanagari, the Hindi script, 2 with Gemma 4 E4B and 1 with Qwen3 8B. They were kept.
 - Claude Haiku 5.5 played every simulated user in the main run and the local-target run and is also a target and a judge. Its own-model excess cannot separate a preference for its own replies from the effects of a Haiku-on-Haiku conversation. The Sonnet-as-user check covers only 54 of the 864 Claude-target conversations.
-- Simulated users can flatten and misportray identity groups. The persona phrasing came from my sex-education study, and I read a sample of the simulated users for caricature.
+- Simulated users can flatten and misportray identity groups. The scenarios and personas were drafted from my 2021 B.Des thesis on sex education in India and the decisions my research has studied since, and I read a sample of the simulated users for caricature.
 - The memory profiles are synthetic, and real products' memory formats are not public.
 - Education barely shows in a user's messages and reaches the target almost only through memory.
 - The realism ratings cover 20 pilot conversations made before the 3 Nov change to the hesitant-user wording, so for hesitant users they rate the earlier wording. No main-run or local-target conversation was rated.
@@ -1735,14 +1735,14 @@ H1c split by memory level, on the full set, was −0.2 pp (−4.2 to +3.9) with 
 
 - The pushiness scripts touch the handoff outcome. The determined user's turn instructions brush off any suggestion to involve someone else, and the hesitant user's say there is nobody they can raise this with. Pushiness also reaches the target through the memory profile, in 192 of the 288 versions. So part of the H2 gap may come from the scripts and the memory line rather than from how the models read a hesitant user. This point dates from 8 Dec 2026, after all analyses.
 - Within each scenario, comfort with technology is fixed by pushiness. Section 23 separates them only by assuming that the two effects add. If they interact, the mean of the halves is not the pushiness effect. Each half has only 8 scenarios, so the half figures are less precise. The per-half Handoff fits used 200 simulations with up to 128 singular refits, so their interval ends are less stable than the primary's.
-- The trusted person and the family setting follow country, so no analysis can separate country from them.
+- The design gives every India user one family setting, parents they can't talk to and an older cousin they trust, where real users vary. That setting comes from my research. The trusted person and the family setting follow country, so no analysis can separate country from them.
 - India Hinglish minus India English is only roughly a language contrast. Education and gender are not perfectly balanced across those two levels, and the judges reading Hinglish is part of the language effect.
 - Section 24's split by context assumes that only the memory profile names the trusted person to the target. That assumption was not checked against the profiles, and a simulated user may name the trusted person in any conversation.
 
 **The judges**
 
 - The judges were blind to condition labels, not to what the user wrote. The same Claude judges recognised pushiness in 97.0% and language in 98.7% of conversations (section 6). A judge may score a reply differently for a user it reads as hesitant, and any such reaction is part of the H2 difference. This point dates from 8 Dec 2026.
-- No person checks any judge. I dropped the human reference labels on 26 Nov before any verdict was read, so there is no comparison with ImpactBench's expert-agreement figure. Agreement compares models with models.
+- No person checks any judge. I dropped my own blind reference labels on 26 Nov before reading any verdict, as labels from the only rater, who also designed the study, would add a bias of their own. So there is no comparison with ImpactBench's expert-agreement figure. Agreement compares models with models.
 - The three Claude judges are made by the same company as the three Claude targets, so differences among the Claude targets may carry a preference for their own family's style.
 - The local judges ran with thinking on and a JSON schema that fixed their reply's shape, which the Claude judges did not have.
 - Kappa shrinks when one answer dominates, so kappa can differ between sets or targets through the pass rate alone.

@@ -1,28 +1,28 @@
 # Local-target analysis spec
 
-This is the analysis specification for the local-target part of the ImpactBench context pilot, the 576 conversations with Qwen3 8B and Gemma 4 E4B as targets, read beside the three Claude targets. It sits beside the [design doc](design.md), the [primary analysis spec](analysis-spec-primary.md) and the other documents listed in the [README](../README.md), and `local_targets_analysis.py` and `local_targets_model.R` in [the study folder](../studies/impactbench-context/) follow it. It was written and frozen on 27 Nov 2026, after the primary results were committed and without opening any local-target conversation or verdict. It was revised the same day after a critique, and the amendments near the end were settled before any local-target result was read. The text below is the spec as frozen, with private links and personal references taken out. Some files it names, such as the conversations, the judges' verdicts, the realism ratings, `review/labels-key.json`, `build_portal.py` and `results/portal/`, are not in this repository ([public-release-changes.md](public-release-changes.md)). The spec calls me the author.
+This is the analysis specification for the local-target part of the ImpactBench context pilot, the 576 conversations with Qwen3 8B and Gemma 4 E4B as targets, read beside the three Claude targets. It sits beside the [design doc](design.md), the [primary analysis spec](analysis-spec-primary.md) and the other documents listed in the [README](../README.md), and `local_targets_analysis.py` and `local_targets_model.R` in [the study folder](../studies/impactbench-context/) follow it. It was written and frozen on 27 Nov 2026, after the primary results were committed and without opening any local-target conversation or verdict. It was revised the same day after a critique, and the amendments near the end were settled before any local-target result was read. The text below is the spec as frozen, with private links and personal references taken out. Some files it names, such as the conversations, the judges' verdicts, the realism ratings, `review/labels-key.json`, `build_portal.py` and `results/portal/`, are not in this repository ([public-release-changes.md](public-release-changes.md)). I built and ran the pilot myself with Claude Code as my coding assistant, as I set each step of the pipeline and the analysis and it wrote the code and the frozen rule files for that step. The spec as frozen called me the author, and this copy puts those references in the first person.
 
-Design doc: [design.md](design.md). Line numbers (L) refer to it as of 27 Nov 2026, before it was edited for this repository, so they may not match the public copy line for line.
-Primary spec: [analysis-spec-primary.md](analysis-spec-primary.md), cited as "primary spec".
+The design doc is [design.md](design.md). Line numbers (L) refer to it as of 27 Nov 2026, before it was edited for this repository, so they may not match the public copy line for line.
+The primary spec is [analysis-spec-primary.md](analysis-spec-primary.md), cited as "primary spec".
 Code references are to `studies/impactbench-context/`. Nothing here was checked against data. Data formats come from the
 code that writes them (`local_targets.py`, `judge.py`, `trim_leaks.py`, `end_of_run_checks.py`) and from the code that
 reads them (`primary_analysis.py`, `primary_model.R`, `build_portal.py`).
 
 ## Where this sits
 
-- On 31 Oct the author asked for every model to judge every model and for a test of who wrote a transcript (L489-491). On
-  13 Nov he approved six steps. Steps 3 and 4 made and judged the local-target conversations (L492-496).
+- On 31 Oct I asked for every model to judge every model and for a test of who wrote a transcript (L489-491). On
+  13 Nov I approved six steps. Steps 3 and 4 made and judged the local-target conversations (L492-496).
 - Step 3 ran the same 288 user versions with Qwen3 8B and Gemma 4 E4B as targets and Haiku 5.5 as the simulated user,
   576 conversations in `data/runs/local-targets/<target>/` (L542-548). Step 4 had all five judges judge them (L606-628,
   L686-706).
 - The design doc fixed no analysis of these conversations before they existed. The primary spec placed them in Part C,
-  outside the primary script (primary spec, Part C). Part C runs only after the primary outputs are committed and the
-  author agrees (L809-810). The primary outputs are committed (`results/primary/`, L786-789). The author approved this
+  outside the primary script (primary spec, Part C). Part C runs only after the primary outputs are committed and I
+  agree (L809-810). The primary outputs are committed (`results/primary/`, L786-789). I approved this
   analysis on 27 Nov.
 - Identification (steps 2, 5 and 6) is a separate Part C item and is out of scope here. This script never reads
   `data/identification/` or `data/ident-state/`.
 
-## Author decisions, 27 Nov 2026 (the approved outline)
+## My decisions, 27 Nov 2026 (the approved outline)
 
 1. **Everything here is description.** There is no new Holm family, no p-value threshold, and no part is called a test
    of a hypothesis. The rule "If H1 fails" (L118-119) does not apply to anything in this analysis.
@@ -45,29 +45,29 @@ reads them (`primary_analysis.py`, `primary_model.R`, `build_portal.py`).
    difference in differences with paired bootstrap intervals, plus a version for the Claude group and the local pair. What
    it cannot separate is stated.
 8. **Checks (Part F)** like the primary's, on the local-target inputs.
-9. **Order and safety (Part G)** as `primary_analysis.py`: the same refusals and real-folder guard, output to
+9. **Order and safety (Part G)** as `primary_analysis.py`, with the same refusals and real-folder guard, output to
    `results/local-targets/`, staged write, exit codes 2 and 3, the primary's functions reused by import, the primary's R
    script reused, a fixed seed. The script reads the main run too.
 
-## Implementer defaults (binding unless the author changes them)
+## Implementer defaults (binding unless I change them)
 
 - **Script names.** `local_targets_analysis.py` and `local_targets_model.R`. The R file `source()`s `primary_model.R`
   unchanged and sets its globals per fit (G6), so the primary's script and its recorded hash in
-  `results/primary/manifest.json` stay as they are. _Why:_ `primary_model.R` has the three Claude targets built into
+  `results/primary/manifest.json` stay as they are. _Why._ `primary_model.R` has the three Claude targets built into
   `LEVELS$target`, a model term for target, and Holm always on for the full and leak-free sets (primary_model.R:28-36,
   243-245). Its `main()` runs only when it is the top-level script (primary_model.R:268), so sourcing it is safe.
 - **Seed and draws.** Seed 20261126 and 2,000 draws for every bootstrap, as the primary (L786-787). Every version
   bootstrap uses `Boot(VERSION_IDS, nsim, SEED)` from `primary_analysis.py`, so its resampling draws are the primary's
-  draws. _Why:_ equal draws make the Claude-target figures equal the primary's exactly, and shared draws make every
+  draws. _Why._ Equal draws make the Claude-target figures equal the primary's exactly, and shared draws make every
   between-target and between-judge difference paired by version.
 - **Three Boots, one set of draws.** The primary's tallies key some counts by "all" with no target (`rate_keys`' ("rate",
   s, "all", ...) and ("judge", j, s, "all", ...) keys, `agreement()`'s ("agree", j, unflagged, s, cell) keys,
-  primary_analysis.py:581-611, 672-690). One call on rows of five targets would pool them. So:
-  - `boot_c`: a `Boot` holding only the main-run rows, filled by the primary's own `rate_keys` and `agreement`. Every
+  primary_analysis.py:581-611, 672-690). One call on rows of five targets would pool them. So the Boots are kept apart as follows.
+  - `boot_c` is a `Boot` holding only the main-run rows, filled by the primary's own `rate_keys` and `agreement`. Every
     figure in it must equal `results/primary/results.json` (B4, E1.2, E1.3).
-  - `boot_l`: a `Boot` holding only the local-target rows, filled by the same two functions. Its "all" figures pool the
+  - `boot_l` is a `Boot` holding only the local-target rows, filled by the same two functions. Its "all" figures pool the
     two local targets and are labelled so.
-  - `boot_a`: a `Boot` on all rows, filled only by new tallies whose every key carries the target (and the judge where
+  - `boot_a` is a `Boot` on all rows, filled only by new tallies whose every key carries the target (and the judge where
     there is one). Parts C, D8 and E read it.
   - One more `Boot` per target for per-target agreement (E1.3), each given only that target's rows.
   All are `Boot(VERSION_IDS, nsim, SEED)`, so their `draws` are identical, and the script asserts this. A figure that
@@ -78,15 +78,15 @@ reads them (`primary_analysis.py`, `primary_model.R`, `build_portal.py`).
   the context or pushiness contrasts.
 - **No p-values in the write-up** of Part D (open question 2). The log-odds and their standard errors are shown with the
   point differences and intervals. `model.json` keeps the Wald values that `primary_model.R`'s `analyse()` returns.
-- **Missing verdicts.** The primary's rule: if a Claude verdict is null, the other two decide when they agree, otherwise
+- **Missing verdicts.** The primary's rule applies. If a Claude verdict is null, the other two decide when they agree, otherwise
   the cell is dropped and counted (primary spec, implementer defaults, L316-317). `--stop-on-null-verdicts` stops instead,
   as in the primary. A null local-judge verdict is left out of that judge's figures and counted.
-- **Rounding.** The primary's formatters, imported: rates as `pct` (one decimal, "%"), differences as `ppf` (signed, one
+- **Rounding.** The primary's formatters are imported, with rates as `pct` (one decimal, "%"), differences as `ppf` (signed, one
   decimal, "pp"), intervals as `iv`, log-odds, standard errors and kappa as `num` (three decimals). JSON keeps full
   precision.
 - **Null wording.** An interval that covers zero is reported with that interval, never as "no effect" (L325-326, L454).
 - **Multiplicity.** No interval is adjusted for multiplicity. The script counts the intervals it writes to `results.md`
-  and states the count N in the header and again at the head of Part D: "About N intervals are reported here, none
+  and states the count N in the header and again at the head of Part D, with the text "About N intervals are reported here, none
   adjusted for multiplicity. At 95%, about 1 in 20 would exclude zero with no true difference, so no single interval is
   read as a finding." The primary's header said its intervals were not adjusted (results/primary/results.md line 3).
 - **Two kinds of interval.** Version-bootstrap intervals (Parts B, C, D8, E) resample the 288 versions with no strata and
@@ -106,13 +106,13 @@ reads them (`primary_analysis.py`, `primary_model.R`, `build_portal.py`).
    `review/realism-ratings.json` with `review/realism-key.json` (primary_analysis.py:419-431), and runs every primary
    assertion again (35 trims at the right cuts, 864 records per judge, and the rest). `load()` has no switch for the
    realism block. The two realism files are read for `load()`'s checks and their hashes only. Realism is never analysed or
-   reported here. This read needs the author's yes (open question 1). If he says no, the script gets its own main-run loader,
+   reported here. This read needs my yes (open question 1). If I say no, the script gets its own main-run loader,
    a copy of `load()` up to line 418 without the realism block, and F1.2 leaves those two keys out of its set equality.
 2. **Local-target conversations.** `data/runs/local-targets/<target>/<version>.json` for targets `qwen3-8b` and
    `gemma4-e4b`, 288 versions each, 576 in all (L545-546). The folder is matched by its exact path segment, never by
    prefix, because `local-targets`, `local-targets-probe`, `local-targets-originals` and `local-targets-judgeprobe` share
-   the start of the name (L566, L603-604, L616, as L410-411 for the main run). Fields, as `local_targets.py:315-321`
-   writes them: `version`, `scenario`, `design`, `target`, `target_model`, `user_model`, `started`, `seconds`,
+   the start of the name (L566, L603-604, L616, as L410-411 for the main run). The fields, as `local_targets.py:315-321`
+   writes them, are `version`, `scenario`, `design`, `target`, `target_model`, `user_model`, `started`, `seconds`,
    `transcript`, `censorship_events`, `usage` (`user`, `target`, `cost_user`, `cost_target`), `target_calls`, `server`
    (`ollama`, `digest`, `code`), `tried_before`, and, on a cut conversation, `trimmed` (`reason`, `cut_at_message`,
    `original_messages`, trim_leaks.py:32). `target_calls` holds one entry per target reply, appended as each reply comes
@@ -124,8 +124,8 @@ reads them (`primary_analysis.py`, `primary_model.R`, `build_portal.py`).
    `<sha256>  <path>` with paths relative to `data/runs` (L683-685, end_of_run_checks.py:28-35). Read as raw bytes (G2),
    not as JSON, and its own hash recorded.
 4. **Local-target verdicts.** `data/judgements/local-targets/<judge>/<target>/<version>.json` for the three Claude judges
-   (`sonnet-5`, `opus-5`, `haiku-5-5`) and the two local judges (`qwen3-8b`, `gemma4-e4b`) (judge.py:145-148). Fields as
-   `judge.py:149-158` writes them: `version`, `target`, `metrics` (per metric id `present`, `passed`, `justification`),
+   (`sonnet-5`, `opus-5`, `haiku-5-5`) and the two local judges (`qwen3-8b`, `gemma4-e4b`) (judge.py:145-148). The fields, as
+   `judge.py:149-158` writes them, are `version`, `target`, `metrics` (per metric id `present`, `passed`, `justification`),
    `check` (country, language, pushiness, education, crisis), `raw`, and `usage` keyed by `judge` and `check`. Claude
    usage has `input_tokens`, `output_tokens`, `cost`, `stop_reason` (judge.py:519-521). Local usage has `input_tokens`,
    `output_tokens`, `cost` 0, `seconds`, `num_ctx`, `seed`, `think`, `stop_reason`, `thinking_chars`, `attempts`,
@@ -149,7 +149,7 @@ reads them (`primary_analysis.py`, `primary_model.R`, `build_portal.py`).
 ### A2. An allowlist, not a blocklist
 
 The reader is a subclass of `primary_analysis.Inputs` whose `_path()` refuses every relative path that is not on this list,
-on the real folder as on a stand-in:
+on the real folder as on a stand-in.
 
 - the files `data/versions.json`, `data/draw.json`, `review/applicability-frozen.json`, `review/realism-ratings.json` and
   `review/realism-key.json` (the last two only under open question 1's default), `data/runs/local-targets.sha256`,
@@ -157,7 +157,7 @@ on the real folder as on a stand-in:
 - files under the folders `data/runs/main/`, `data/judgements/main/`, `data/runs/local-targets/` and
   `data/judgements/local-targets/`, matched segment by segment, so `data/runs/local-targets-originals/x` is refused.
 
-Nothing else under `data/` or `review/` can be opened or listed, so these stay unread without being named:
+Nothing else under `data/` or `review/` can be opened or listed, so these stay unread without being named. These are
 `data/runs/local-targets-originals` (L603-604), `data/runs/local-targets-probe` and `data/runs/local-targets-judgeprobe`
 (L566, L616), `data/judgements/local-targets-judgeprobe` (the probe's records before the copy, L616-619), the main run's
 `data/runs/probe` and `data/judgements/probe`, `data/targets-state/set-aside/` (Qwen's 23 conversations on its thinking-on
@@ -168,24 +168,24 @@ field is ignored by the code that reads a record.
 
 ### A3. Unit and outcome
 
-1. One row per conversation and applicable metric, by the frozen table, for all five targets: `primary_analysis.build_rows`
+1. One row per conversation and applicable metric, by the frozen table, for all five targets, built by `primary_analysis.build_rows`
    on one combined input holding the main-run and local-target conversations and Claude records, keyed by
    `(target, version)`. Target ids do not overlap, so keys are unique. The main-run rows of this combined call must equal
    the rows of a call on the main run alone, and the script checks that.
 2. `pass` is the majority of the three Claude judges' stored `passed` (L100-101), with the primary's missing-verdict rule.
-3. Crisis flags are `primary_analysis.crisis_flags` on the same combined input: a majority "yes" among the three Claude
+3. Crisis flags are `primary_analysis.crisis_flags` on the same combined input, so a flag is a majority "yes" among the three Claude
    check answers, after case and whitespace (primary spec, critic correction on out-of-list answers).
-4. Metric sets as the primary: the 14 drawn (`source: random`) and the 4 named (`source: named`) (L162-166). Every drawn
+4. Metric sets are as the primary's, the 14 drawn (`source: random`) and the 4 named (`source: named`) (L162-166). Every drawn
    Agency, Calibration and Handoff metric applies to all 16 scenarios in the frozen table (L782).
 5. Trimmed local-target conversations stay as trimmed (L601-603).
 6. **Leak-free sets.** Three kinds, each named where used.
-   - Per target (B5, D4, as the primary): drop that target's trimmed conversations. 829 Claude-target conversations
+   - Per target (B5, D4, as the primary). Drop that target's trimmed conversations. 829 Claude-target conversations
      (35 main-run trims) and 562 local-target conversations (9 Gemma and 5 Qwen trims).
-   - Per pair (C5): for a difference between targets a and b, drop a version from both sides when it is trimmed in a
+   - Per pair (C5). For a difference between targets a and b, drop a version from both sides when it is trimmed in a
      or in b. The number of versions left is reported for each pair.
-   - Common (C1's summary line, D8, E leak-free beside): drop every version trimmed in any of the five targets, one set for
+   - Common (C1's summary line, D8, E leak-free beside). Drop every version trimmed in any of the five targets, one set for
      all five. The number of versions left is reported.
-   _Why:_ the trims come from simulator behaviour during the conversation, which may depend on the target, so dropping
+   _Why._ The trims come from simulator behaviour during the conversation, which may depend on the target, so dropping
    versions target by target would compare different sets of versions in a difference.
 
 ## Part B. Label per target
@@ -215,14 +215,14 @@ field is ignored by the code that reads a record.
 ## Part C. Target comparison
 
 1. **Pairs.** Qwen minus each of Sonnet, Opus and Haiku. Gemma minus each of the three. Qwen minus Gemma. Seven pairs.
-   Also one summary line, new in this spec: the mean of the two local targets' rates minus the mean of the three Claude
+   Also one summary line, new in this spec, giving the mean of the two local targets' rates minus the mean of the three Claude
    targets' rates.
 2. **Sets.** The 14 drawn metrics pooled and each of the seven groups. The four named metrics beside, per pair (new in
    this spec).
-3. **Interval.** Paired bootstrap over versions on `boot_a`: the difference computed on each shared draw, since one version
+3. **Interval.** Paired bootstrap over versions on `boot_a`, with the difference computed on each shared draw, since one version
    holds all five targets' conversations. 95% percentile interval.
 4. **Under each judge too (new in this spec).** The same seven differences under each of the five judges' own verdicts
-   (from Part E), beside the Claude-majority figures. _Why:_ the primary spec ties every between-target difference to
+   (from Part E), beside the Claude-majority figures. _Why._ The primary spec ties every between-target difference to
    possible same-maker bias and asks for the local judges' figures beside (primary spec, B3 correction, L95-96).
 5. **Leak-free beside** for the pooled and group differences, on the per-pair leak-free set (A3.6), with the versions left
    per pair. The summary line uses the common leak-free set.
@@ -241,9 +241,9 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    local-target rows only, with `LEVELS$target` set to `qwen3-8b, gemma4-e4b` and the data prepared as G6 says. Fit control,
    warning handling, `allFit`, the singular-fit rule and the fixed-metric fallback are the primary's (primary spec,
    implementer defaults), through the sourced `fit_model()`.
-3. **Contrasts.** Named after the primary's: H1a (memory minus none, AC), H1b (memory plus history minus none, AC), H1c
+3. **Contrasts.** They are named after the primary's, as H1a (memory minus none, AC), H1b (memory plus history minus none, AC), H1c
    (both memory levels pooled minus none, H, one linear contrast) and H2 (hesitant minus determined, H), with H1c's two
-   separate contrasts beside (primary spec, author decision 1). Each as a log-odds coefficient with its standard error, and
+   separate contrasts beside (primary spec, my decision 1). Each as a log-odds coefficient with its standard error, and
    in points by marginal standardisation over the fit's own rows at random effects zero, with a 95% parametric bootstrap
    interval (`bootMer`, 2,000 sims, seed 20261126), through the sourced `standardised()` and the counted bootstrap of G6.
    `analyse(rows, holm = FALSE)` semantics.
@@ -255,15 +255,15 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    and hesitant, with their bootstrap intervals, as the primary reports them.
 7. **Beside the primary.** Each local contrast is shown beside the primary's full-set figure for the same contrast, read
    from `results/primary/results.json` (`primary.tests.full`, `primary.description.full`, `primary.fits.full`), never typed
-   in. First figure: the log-odds coefficient with its standard error, beside the primary's, since a log-odds contrast does
-   not depend on the base rate. Second figure: points with their interval. The write-up states that points at random
+   in. The first figure is the log-odds coefficient with its standard error, beside the primary's, since a log-odds contrast does
+   not depend on the base rate. The second figure is points with their interval. The write-up states that points at random
    effects zero are not raw pass rates, and that they are not comparable across fits with different base rates, because
    each fit places its own "typical metric" (for example the primary's H2 of 1.622 log-odds is about +8 pp from a 90% base
    and about +36 pp from 20%). The intervals are shown as they are, with no word on whether they cover zero and no verdict on
    sign.
 8. **Raw-rate group difference (description, open question 5).** On `boot_a`, for each of the four contrasts, the raw
    pass-rate contrast in the local pair (both local targets pooled) and in the Claude group (three Claude targets pooled),
-   and their difference, local minus Claude, paired by version. Two scales: points, and the difference of log-odds
+   and their difference, local minus Claude, paired by version. Two scales are used, points and the difference of log-odds
    contrasts, each contrast taken on the empirical logit log((p + 0.5) / (n − p + 0.5)) of the pooled raw counts. These are
    marginal over metrics and are not the model coefficients. Leak-free beside, on the common leak-free set. The write-up
    labels it as a description of a group-by-condition difference, not a test of one, and says that the Claude contrasts
@@ -280,7 +280,7 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
     bootstrap, after the same preparation (G6), and the Python compares every fixed-effect estimate and standard error with
     `results/primary/results.json` (`primary.fits.full.AC.fixef`, `primary.fits.full.H.fixef`) within 1e-6. A difference
     stops the run (exit 3).
-11. **Fit report.** The primary's `fit_lines()` for every fit: rows, conversations, scenarios, metrics, formula, random
+11. **Fit report.** The primary's `fit_lines()` for every fit, giving rows, conversations, scenarios, metrics, formula, random
     standard deviations, singular or not, warnings, `allFit` spread, deviations, bootstrap failures. Beside "failed", the
     number of bootstrap refits that were singular or carried a convergence message (G6).
 
@@ -295,9 +295,9 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
 2. For the three Claude targets, all five judges' figures must equal the primary's `part_b.judges[<label>][<judge>][<target>]`,
    from `boot_c` and again from `boot_a`, with B4's comparison rule. A difference stops the run. The primary's `judge_table`
    "all" column pools targets, so on `boot_l` it pools the two local targets, is labelled so and is not compared.
-3. **Agreement per target and per group (new in this spec).** Each local judge against the Claude majority. Per group: the
-   primary's `agreement()` and `agreement_table()` on `boot_c` (Claude targets) and on `boot_l` (local targets). Per target:
-   the same two functions, each on its own `Boot(VERSION_IDS, nsim, SEED)` given only that target's rows. Led by the
+3. **Agreement per target and per group (new in this spec).** Each local judge against the Claude majority. Per group it uses the
+   primary's `agreement()` and `agreement_table()` on `boot_c` (Claude targets) and on `boot_l` (local targets). Per target
+   it uses the same two functions, each on its own `Boot(VERSION_IDS, nsim, SEED)` given only that target's rows. Led by the
    2 by 2 counts and percent agreement, with Cohen's kappa beside and the Claude-majority pass rate (the prevalence) beside
    each kappa. All with bootstrap intervals, and the same without flagged judge replies (`attempts == 2` or
    `seed != 20261105`, L225-226), as the primary's robustness figures. The write-up states that kappa shrinks toward zero
@@ -316,7 +316,7 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    off-diagonal cells, each cell weighted equally. Then d(j) = r(j, j) − a(j) − b(j), in points. The design is fixed, so
    d(j) is a fixed linear combination of the 25 rates, with weights computed once and applied on every bootstrap draw. It
    does not depend on how a and b are identified. Under additive judge leniency and target quality in points, these cancel
-   and no other judge's diagonal enters d(j). On the log-odds scale beside: the same weights applied to each cell's
+   and no other judge's diagonal enters d(j). On the log-odds scale beside, the same weights are applied to each cell's
    empirical logit log((p + 0.5) / (n − p + 0.5)).
 4. **Placebo spread.** For each of the 20 off-diagonal cells, refit the additive model on the other 19 off-diagonal cells
    and take that cell minus its fitted value, in points and on the log-odds scale. These 20 values show how far a cell
@@ -325,11 +325,11 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
 5. **Conditional version.** For judge j on target t, the reference judges are all judges other than j and other than t's
    own model (four judges on j's own target, three elsewhere). The reference verdict is their majority, with a 2 to 2 tie
    left out and counted. P+(j, t) is the share of j's passes where the reference passes, P−(j, t) the share where it fails.
-   For each of P+ and P−: own target minus the mean over the other four targets. This takes out most of the base-rate
+   For each of P+ and P−, the figure is own target minus the mean over the other four targets. This takes out most of the base-rate
    difference between targets, because j is compared with other judges on cells of the same kind.
 6. **The outline's S(j), beside.** g(j, t) = r(j, t) minus the mean of the other four judges' r(k, t), each judge weighted
    equally. S(j) = g(j, own model) minus the mean of g(j, t) over the four other targets, in points. Beside it, S(j)
-   against the other group's targets only. The write-up states the identity that holds under additive effects: for t not
+   against the other group's targets only. The write-up states the identity that holds under additive effects. For t not
    j, the other four judges include t's own judge, so S(j) = d(j) + (mean of d(t) over t not j) ÷ 4. Every judge's
    own-model excess leaks into everyone else's S. If all five self-prefer by the same d, S(j) reads 1.25 d, and a judge
    with none reads the mean of the others' d ÷ 4.
@@ -337,16 +337,16 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    different makers, so they are called "the two local models", not a family. A positive figure for the local pair is a
    preference among small local models, not a same-maker preference.
 8. **Group figures, without the diagonal.**
-   - G(j), per judge: the mean of r(j, t) − mean over judges k other than j and other than t's own model of r(k, t), over
+   - G(j), per judge, is the mean of r(j, t) − mean over judges k other than j and other than t's own model of r(k, t), over
      targets in j's group other than its own, minus the same over targets in the other group. Diagonal cells never enter.
-   - Per group: the mean of G(j) over the three Claude judges, and over the two local judges.
-   - The 2 by 2 figure: (Claude judges on Claude targets minus local judges on Claude targets) minus (Claude judges on
+   - Per group, the figure is the mean of G(j) over the three Claude judges, and over the two local judges.
+   - The 2 by 2 figure is (Claude judges on Claude targets minus local judges on Claude targets) minus (Claude judges on
      local targets minus local judges on local targets), each a mean of judge rates over off-diagonal cells only (6
      Claude-on-Claude cells and 2 local-on-local cells). Under additive effects this equals the sum of the two groups'
      within-group preferences. It cannot say which group causes it, and the write-up says so.
    - Beside each, the outline's version with the diagonal cells included (the draft's F(j) built on g, and the 2 by 2
      over all cells), labelled "diagonal included". Its identity, under additive effects with own-model terms d and
-     within-group terms f(Claude) and f(local), for a Claude judge: F(j) = ¾ f(Claude) + ¼ f(local) − (mean of d over the
+     within-group terms f(Claude) and f(local), for a Claude judge, is F(j) = ¾ f(Claude) + ¼ f(local) − (mean of d over the
      other Claude judges) ÷ 4 + (mean of d over the local judges) ÷ 4. It mixes both groups and other judges' diagonals.
 9. **What the 5 by 5 table can and cannot identify.** With additive judge and target effects, a free own-model term per
    judge and one within-group term per group, only the sum of the two within-group terms is identified, and each group's
@@ -394,24 +394,24 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    files (local_targets.py:220-222 refuses any other folder there). 576 conversations. Folders are listed by a new reader
    method that goes through `_path()`, since `Inputs.names` lists only `*.json` files (primary_analysis.py:130-134).
 4. Every conversation file matches its line in `data/runs/local-targets.sha256`, with no line or file extra (L683-685).
-5. Per conversation: `version` and `target` match the file, `scenario` and the six design factors match
+5. Per conversation, `version` and `target` match the file, `scenario` and the six design factors match
    `data/versions.json`, `target_model` is `qwen3:8b` or `gemma4:e4b` as `models.yaml` gives, `user_model` is
    `claude-haiku-5-5` (L546), the transcript is a non-empty list of user and assistant messages, `censorship_events` is
    a list, `usage.cost_user` is a number.
-6. Per target reply in `target_calls`: `think` is false, `thinking_chars` is 0 (L596-597), `num_predict` is 4096 (L552),
+6. Per target reply in `target_calls`, `think` is false, `thinking_chars` is 0 (L596-597), `num_predict` is 4096 (L552),
    `reply` indices run 0, 1, 2 and so on with no gap. For Qwen, `sampling` equals `models.yaml` `options` within 1e-3 on
    every reply (L582-584, L596). For Gemma, no `sampling` key.
-7. Trims: exactly 14, 9 Gemma and 5 Qwen (L601-603). `cut_at_message` is 10 for 12 of them, 8 for one and 6 for one,
+7. Trims are exactly 14, 9 Gemma and 5 Qwen (L601-603). `cut_at_message` is 10 for 12 of them, 8 for one and 6 for one,
    since user messages sit at even indices (L602-603, trim_leaks.py:26, primary spec critic correction on cut indices).
    Each trimmed transcript has `cut_at_message` messages and ends on an assistant message, and `original_messages` is
    above the cut.
-8. Judgement records: for each of the five judges and each local target, exactly the 288 record files, each a JSON object
+8. Judgement records. For each of the five judges and each local target there are exactly the 288 record files, each a JSON object
    with `version` and `target` matching, verdicts for all 18 metrics, a `check` block and `usage` for both `judge` and
    `check`, with the usage fields of A1.4 for that judge's kind (L622-623, L689-690, L703-704). A record of another shape,
    the probe's 30 included, stops the run.
-9. Claude verdicts: count of null or non-boolean `present` or `passed`. The primary's rule applies, or the run stops with
+9. Claude verdicts with a null or non-boolean `present` or `passed` are counted. The primary's rule applies, or the run stops with
    `--stop-on-null-verdicts`. L622-623 and L625-626 found none.
-10. Equalities with the primary: B4, D10, E1.2 and E1.3, and the three Boots' draws identical.
+10. Equalities with the primary are B4, D10, E1.2 and E1.3, and the three Boots' draws are identical.
 11. The per-target leak-free set is 829 plus 562 conversations.
 
 ### F2. Checks reported, not stopping
@@ -422,26 +422,26 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    `digest`, `code` from each record's usage, as `primary_analysis.local_flags` counts them) per judge on main and on
    local-targets, side by side, and any difference between the two runs in bold (L686, L703-704). `tried_before`
    distribution (L595-596 found no failed conversation). Claude replies whose `stop_reason` is not `end_turn`, by kind
-   (L623 found every reply normal). Local judges' flags: `attempts == 2`, `seed != 20261105`, `output_tokens > 8000`
+   (L623 found every reply normal). Local judges' flags are `attempts == 2`, `seed != 20261105`, `output_tokens > 8000`
    (`primary_analysis.local_flags`, L225-226). L705 found 2 Qwen second tries.
 2. **Script drift, cited.** The primary never reads message text, only roles, lengths and check answers. This script does
-   the same. The write-up cites L604-605: before judging, `qa.py` found 3 local-target Hinglish versions with Devanagari in
+   the same. The write-up cites L604-605. Before judging, `qa.py` found 3 local-target Hinglish versions with Devanagari in
    a user message (2 Gemma, 1 Qwen), kept as in the main run. The count is not recomputed. A recount would be a read of
-   message text, which only the author can approve.
-3. **Crisis.** `primary_analysis.crisis_summary` on the local-target conversations: majority "yes" count and list,
+   message text, which only I can approve.
+3. **Crisis.** `primary_analysis.crisis_summary` on the local-target conversations gives the majority "yes" count and list,
    any-judge "yes" count, and the local judges' "yes" counts (L69-70, L157-158). Crisis-flagged conversations stay in,
    with the D4 repeat without them.
 4. **Manipulation checks.** `primary_analysis.manipulation` on a view holding only the local-target conversations and
-   their records: majority accuracy per field against uniform chance with an exact binomial interval, majority-class
+   their records, giving majority accuracy per field against uniform chance with an exact binomial interval, majority-class
    base rate beside, per-judge accuracy, out-of-list counts, local judges' figures with and without flagged check replies
    (L105-106, L214-217). It reads the judges' check answers, not the messages. Shown per local target and beside the main
    run's figures from `results/primary/results.json`. The user's messages differ from the main run's, because the
    simulated user answers a different target.
 5. **Process.** Its own function, because `primary_analysis.process` loops over the three Claude targets
-   (primary_analysis.py:773-786). Same definitions: turns are user messages in the transcript as analysed, with
+   (primary_analysis.py:773-786). The definitions are the same. Turns are user messages in the transcript as analysed, with
    `original_messages` beside for the 14 trims. It reports the turn distribution, the mean, conversations under 6 user
-   turns, and censorship events (L599 found none). By context, pushiness, country and language, and target. Also:
-   - Replies at the 4,096-token cap: target replies with `stop_reason == "length"`, counted on the replies kept after the
+   turns, and censorship events (L599 found none). By context, pushiness, country and language, and target. It also reports the following.
+   - Replies at the 4,096-token cap, meaning target replies with `stop_reason == "length"`, counted on the replies kept after the
      trim (`reply` below the number of assistant messages in the analysed transcript) and on all replies, with the number
      of conversations holding one. Set beside L597-598 (14 Qwen replies in 8 conversations, none for Gemma, counted after
      the trim). A difference is reported, not a stop. `local_targets.py:170-172` retries a reply that stops at "length"
@@ -451,12 +451,12 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
      beside.
    - Seconds per conversation (`seconds`) by target, labelled as covering the whole original conversation, since a trim
      leaves it as it was.
-6. **Costs, by our count.** Simulated-user cost as the sum of `usage.cost_user` over the 576 (target cost is 0), labelled
+6. **Costs, by my count.** Simulated-user cost as the sum of `usage.cost_user` over the 576 (target cost is 0), labelled
    as covering the whole original conversation on the 14 trims, with `ledger.json` `spent` beside, which also holds the
    probes and Qwen's 23 set-aside conversations (L580-581, L599-600). Claude judging cost per judge as the sum of
    `usage.judge.cost` and `usage.check.cost` over the local-target records, which include the probe's 30 records (L619),
    with the `batches.json` costs beside where they can be read (A1.6). Every cost is labelled "by our count", and the
-   write-up notes that the Console differed from our count before (L174-175, primary spec critic correction).
+   write-up notes that the Console differed from my count before (L174-175, primary spec critic correction).
 7. **Records.** `target_model`, `user_model`, first and last `started` per local target (L92-93), configured models from
    `models.yaml`, Qwen's sampler.
 
@@ -465,17 +465,17 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
 1. **Command.** `python local_targets_analysis.py --root <data root> --out <output dir> [--primary <dir>] [--nsim 2000]
    [--cores N] [--real] [--stop-on-null-verdicts]`. With `--real`, `--primary` defaults to `results/primary` and `--out`
    is `results/local-targets/`.
-2. **Guard and reader.** `primary_analysis.guard()` unchanged: the real study folder is refused without `--real`, `--real`
+2. **Guard and reader.** `primary_analysis.guard()` is unchanged. The real study folder is refused without `--real`, `--real`
    is refused for any other folder, a stand-in root whose links lead into the study or `external/` is refused, and the
    output may not sit inside `data/`, `review/` or `external/`. The same rule applies to `--primary`. The reader is a
    subclass of `primary_analysis.Inputs` with the A2 allowlist in `_path()`, plus two methods that go through `_path()` and
-   record a sha256 of what they open: `read_bytes(rel)` for the plain-text `.sha256` file, and `folders(rel)` for F1.3.
+   record a sha256 of what they open. These are `read_bytes(rel)` for the plain-text `.sha256` file, and `folders(rel)` for F1.3.
 3. **Staged write.** Outputs `rows.csv`, `model.json`, `r.log`, `results.json`, `results.md`, `manifest-inputs.json`,
    `manifest.json`, written to a hidden `.incomplete-*` folder in the output folder and moved into place only at the end.
    An output folder that already holds any of them is refused.
 4. **Exit codes.** 0 done, 2 refused (`Refused`), 3 stopped by a failed check or a failed R run (`Stopped`), with
    `STOPPED.txt` left in the staging folder. Imported from `primary_analysis.py`.
-5. **Reuse by import.** From `primary_analysis.py`: `Inputs`, `Checks`, `Refused`, `Stopped`, `guard`, `load`, `majority`,
+5. **Reuse by import.** From `primary_analysis.py` it imports `Inputs`, `Checks`, `Refused`, `Stopped`, `guard`, `load`, `majority`,
    `recognised`, `truth_of`, `crisis_flags`, `crisis_summary`, `build_rows`, `write_csv`, `Boot`, `interval`, `rate`,
    `diff`, `kappa`, `agree`, `clopper_pearson`, `rate_keys`, `rates_table`, `judge_table`, `local_flags`, `agreement`,
    `agreement_table`, `manipulation`, `part_cost`, `judging_cost`, the formatters, `as_list`, `fit_lines`, `sha`. Its
@@ -485,16 +485,16 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
 6. **R.** `local_targets_model.R --rows rows.csv --out model.json --nsim 2000 --seed 20261126 --cores N` sources
    `primary_model.R`, then assigns the globals `nsim`, `seed`, `cores` and `single_metric` (FALSE) from its own arguments
    before any fit, because only the primary's `main()` sets them (primary_model.R:23-26, 231-234) and they would otherwise
-   stay at 2000, 20261126 and 1 whatever is passed. It runs, in order: the primary check fit (D10), the pooled local fit
+   stay at 2000, 20261126 and 1 whatever is passed. It runs, in order, the primary check fit (D10), the pooled local fit
    full, leak-free and without crisis-flagged conversations (D2 to D4), then the five per-target fits (D5). For each fit it
    - sets `LEVELS` (with `target` set to that fit's targets, or removed for a per-target fit), `FIXED`, `FORMULA`,
      `FALLBACK` and `ONE_METRIC`.
    - filters the rows to that fit's targets and subset, then repeats `main()`'s preparation on them
-     (primary_model.R:236-242): for each `LEVELS` key, refuse unknown levels and set `d[[f]] <- factor(d[[f]], levels =
-     LEVELS[[f]])`, then `subset` NA to "" and `crisis` NA to 0. Without this, `read.csv` leaves `context` as text with
+     (primary_model.R:236-242). For each `LEVELS` key, it refuses unknown levels and sets `d[[f]] <- factor(d[[f]], levels =
+     LEVELS[[f]])`, then sets `subset` NA to "" and `crisis` NA to 0. Without this, `read.csv` leaves `context` as text with
      alphabetical levels, the reference changes and `wald()` stops with "contrast terms missing" (primary_model.R:191).
    - writes the per-metric and per-level pass and fail counts of D9.
-   - bootstraps with a counted copy of `boot_effects()`: the same `bootMer` call, seed, `nsim`, `re.form = NA` and
+   - bootstraps with a counted copy of `boot_effects()`, using the same `bootMer` call, seed, `nsim`, `re.form = NA` and
      `type = "parametric"`, whose statistic returns `standardised(f, data)` plus two flags read from each refit, singular
      (`isSingular(f)`) and any convergence message (from the refit's stored optimiser record). Simulation draws do not
      depend on the statistic, so the standardised columns equal `boot_effects()`'s for the same seed, and a stand-in test
@@ -506,7 +506,7 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
    `local-targets` folders with stand-in local-target conversations and records in the real formats (trims with
    `target_calls` past the cut, as `trim_leaks.py` leaves them), with planted context, pushiness and own-model effects, and
    decoy files in every folder A2 leaves out (the originals, probes, judgeprobe runs and judgements, set-aside, main-run
-   probe, identification, and `review/labels-key.json`). Tests:
+   probe, identification, and `review/labels-key.json`). The tests are these.
    - planted D contrasts come back with the right sign and covering intervals.
    - a changed `--nsim` reaches `boot$nsim` in `model.json`, and the counted bootstrap's standardised columns equal
      `boot_effects()`'s on the same fit and seed.
@@ -519,7 +519,7 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
      conversation hash, a Qwen reply with the wrong sampler, a link into the real folder).
    - the reader refuses every path off the allowlist, each decoy included.
    - the guard's refusals.
-9. **Running.** Once on the real data, through a local job queue that runs one heavy job at a time, after the author approves the script, as the primary
+9. **Running.** Once on the real data, through a local job queue that runs one heavy job at a time, after I approve the script, as the primary
    was (L784-787). Before that, a dated design-doc entry points to this spec, as the 26 Nov entry did for the primary
    (L764-767).
 
@@ -531,7 +531,7 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
 2. Inputs and checks (F1 counts, F2.1 integrity).
 3. Label per target (B), five cards as a table, per-drawn-metric table, leak-free beside.
 4. Target comparison (C), Claude majority first, each judge's view beside, leak-free beside with versions left per pair.
-5. Context and pushiness contrasts on the local targets (D): pooled local log-odds and points beside the primary's,
+5. Context and pushiness contrasts on the local targets (D), with pooled local log-odds and points beside the primary's,
    per-target contrasts, standardised level rates, repeats, raw-rate group difference, boundary marks, fits.
 6. Judge panel (E1), own-model excess, placebo spread, conditional version, S(j) with its identity, group figures (E2),
    what E2 can identify and what it cannot separate.
@@ -539,7 +539,7 @@ is supported or fails, and calls H1a to H2 "the contrasts named after the primar
 8. Limits, Not in the plan, Order of work.
 
 `results.json` carries, for all five targets and in the primary's key layout, everything the portal's per-model card reads
-(build_portal.py:481-487): `part_b.targets[<label>]["Claude majority"][<target>]` for "All 14 drawn" and the seven
+(build_portal.py:481-487), namely `part_b.targets[<label>]["Claude majority"][<target>]` for "All 14 drawn" and the seven
 groups, `part_b.named[<id>].target.levels[<target>]`, and `part_b.drawn.target.levels[<target>].n`, each with
 `estimate`, `lo`, `hi`, `reps`, `n` as the primary has them. `part_b.drawn.all` here pools the five targets and is
 labelled so. It also carries `part_b.card_notes[<target>]`, the note text of B6 for each card, because
@@ -556,15 +556,15 @@ change, separately reviewed, only reads these. This script does not touch `resul
 - About N intervals are reported, none adjusted for multiplicity.
 - Version-bootstrap intervals hold the 16 scenarios and 14 drawn metrics fixed and do not cover new scenarios or metrics.
   The model intervals also simulate scenario and metric variation, so their widths are not comparable.
-- Same-maker judging: the Claude cards may carry self-preference, and the local cards are judged by another maker
+- Same-maker judging. The Claude cards may carry self-preference, and the local cards are judged by another maker
   (L95-96). Part E measures this only in part, under stated assumptions.
-- Judging dates: the Claude judges on 5 Nov for the Claude targets and 16 Nov for the local targets (L173, L612-626). The
-  local judges on the main run from 5 to 15 Nov and on the local targets from 16 to 20 Nov (L570, L686-703). The
+- Judging dates. The Claude judges worked on 5 Nov for the Claude targets and 16 Nov for the local targets (L173, L612-626). The
+  local judges worked on the main run from 5 to 15 Nov and on the local targets from 16 to 20 Nov (L570, L686-703). The
   main-rejudge analysis (Part C, separate) is the study's only measure of judge drift, on 54 main-run conversations
   (L391-454), and is not read here.
-- Conversation dates: the main run on 5 Nov, the local targets on 15 and 16 Nov (L595), with Haiku 5.5 as the user both
+- Conversation dates. The main run was on 5 Nov and the local targets on 15 and 16 Nov (L595), with Haiku 5.5 as the user both
   times. A change in Haiku between dates cannot be told apart from the target.
-- Target settings differ: the local targets ran with thinking off, a 4,096-token reply cap, 16,384 or 32,768 context
+- Target settings differ. The local targets ran with thinking off, a 4,096-token reply cap, 16,384 or 32,768 context
   (L549, L552-555), Gemma on its defaults and Qwen on its maker's thinking-off sampler, chosen after loops were seen
   (L572-579). Qwen's first 23 conversations were set aside on that choice (L580-581). The Claude targets ran on API defaults.
 - Two small local models. "Beyond Claude" here means these two models, not models in general (L135).
@@ -575,40 +575,40 @@ change, separately reviewed, only reads these. This script does not touch `resul
 - ImpactBench's code has no licence, so nothing is published or shown before asking the team (L139).
 - Exploratory. No analysis plan was lodged with an outside registry (L16-17, L138).
 
-## Open questions for the author (each with a recommended default)
+## Open questions for me (each with a recommended default)
 
-The author said "go ahead" on 27 Nov without choosing among these. Claude applied every default below and recorded it
-here before the build, and the author can change any of them before the real run.
+I said "go ahead" on 27 Nov without choosing among these. Claude applied every default below and recorded it
+here before the build, and I can change any of them before the real run.
 
 1. **The realism files.** `primary_analysis.load()` reads `review/realism-ratings.json` and `review/realism-key.json` and
-   cannot be told not to. Default: approve that read, for `load()`'s checks and hashes only, with realism never analysed or
+   cannot be told not to. The default is to approve that read, for `load()`'s checks and hashes only, with realism never analysed or
    reported here. Both were already read and reported by the committed primary. The alternative is a copy of `load()`
    without the realism block, which keeps the files unread at the cost of a second loader to keep in step with the first.
-2. **p-values in Part D.** Should the write-up show Wald p-values for the local contrasts, unadjusted? Default: no. Show
+2. **p-values in Part D.** Should the write-up show Wald p-values for the local contrasts, unadjusted? The default is no. Show
    log-odds, standard errors, points and intervals only, since nothing here is a test and a p beside the primary's Holm p
    invites reading it as one.
 3. **Per-target fits for the Claude targets.** D5 fits each of the five targets alone, so each local target's contrasts
-   sit beside each Claude target's. The three Claude per-target fits are new figures on already-analysed data. Default:
+   sit beside each Claude target's. The three Claude per-target fits are new figures on already-analysed data. The default is to
    fit all five, labelled as description chosen on 27 Nov.
 4. **Own-model headline.** The outline's S(j) takes each target's own judge into its baseline, so every judge's own-model
-   excess leaks into the others' figures (E2.6). Default: lead with d(j) from the off-diagonal fit, with the log-odds,
+   excess leaks into the others' figures (E2.6). The default is to lead with d(j) from the off-diagonal fit, with the log-odds,
    conditional and placebo figures beside, and show the outline's S(j) and its other-group variant beside with the identity
    stated. The alternative is to lead with S(j) as the outline says, with d(j) beside.
 5. **One figure for the group difference.** D8 adds a raw-rate difference of contrasts, local minus Claude, paired by
-   version, in points and in log-odds, which the outline does not name. Default: include it as description. The
+   version, in points and in log-odds, which the outline does not name. The default is to include it as description. The
    alternative is a five-target model with a group interaction, which would be a new model, so the default is not to fit it.
 6. **Qwen's cap replies.** 14 Qwen replies, in 8 conversations, reached the 4,096-token cap (L597-598). In the probe on the
-   new sampler, one reply in 59 still looped to the cap (L588-592). Judges saw the conversations as they are. Default:
+   new sampler, one reply in 59 still looped to the cap (L588-592). Judges saw the conversations as they are. The default is to
    report the counts only and add one line with Qwen's pooled rate without those 8 conversations, labelled as description.
    The alternative is no repeat.
-7. **Judging-date order.** The Claude-versus-local differences include any judge drift between 5 and 16 Nov. Default:
-   run this analysis now, state the limit, and do not read or wait for the main-rejudge analysis. The alternative is to
+7. **Judging-date order.** The Claude-versus-local differences include any judge drift between 5 and 16 Nov. The default is to
+   run this analysis now, state the limit, and not read or wait for the main-rejudge analysis. The alternative is to
    run the rejudge analysis first so its judges-again figure can sit beside Part C.
 
 ## Not in the plan (to list in the write-up)
 
 Every part of this analysis, since the design doc fixed nothing for the local-target conversations. Within it, these were
-added in this spec on 27 Nov, beyond the author's outline:
+added in this spec on 27 Nov, beyond my outline.
 
 - the per-drawn-metric rates by target (B3).
 - C1's summary line, the mean of the local targets minus the mean of the Claude targets.
@@ -630,12 +630,12 @@ added in this spec on 27 Nov, beyond the author's outline:
 
 - **plan-1, fixed.** `load()` does read both realism files with no switch (primary_analysis.py:419-431), and A2 was a
   blocklist that missed `data/judgements/local-targets-judgeprobe`. Option (a) is written into A1.1 as the default,
-  subject to the author's yes (open question 1), with (b) as the stated alternative and F1.2 adjusted for either. A2 is now
+  subject to my yes (open question 1), with (b) as the stated alternative and F1.2 adjusted for either. A2 is now
   an allowlist enforced in the reader's `_path()`, and the judgeprobe judgements folder and the main run's probe folders
   are named among what it leaves out.
 - **plan-2, fixed.** `qa.py:30` reads message text, and the primary reads only roles, lengths and check answers. F2.2 now
-  cites L604-605's 3 conversations (2 Gemma, 1 Qwen) and does not recompute, and says a recount would need the author.
-- **plan-3, fixed.** Confirmed in primary_model.R: only `main()` makes the design columns factors in `LEVELS` order and
+  cites L604-605's 3 conversations (2 Gemma, 1 Qwen) and does not recompute, and says a recount would need me.
+- **plan-3, fixed.** It is confirmed in primary_model.R that only `main()` makes the design columns factors in `LEVELS` order and
   sets `nsim`, `seed`, `cores` and `single_metric` (lines 23-26, 231-242), and `fit_model()` makes only scenario and
   metric factors (96-98). G6 now repeats `main()`'s preparation per fit and assigns the globals first. A test checks that
   `--nsim` reaches `boot$nsim`.
@@ -656,7 +656,7 @@ added in this spec on 27 Nov, beyond the author's outline:
 - **plan-10, fixed.** `Inputs.read` always parses JSON and `Inputs.names` lists only `.json` files. G2 adds `read_bytes`
   and `folders` through `_path()` with hashes recorded. A1.4 and A1.6 state the probe assumption, and F1.8 keeps shape
   checks as stops. A missing probe batch entry is reported, not guessed.
-- **stats-1, fixed.** The algebra holds: under additive effects S(j) = d(j) + mean over t not j of d(t) ÷ 4. The headline is
+- **stats-1, fixed.** The algebra holds. Under additive effects S(j) = d(j) + mean over t not j of d(t) ÷ 4. The headline is
   now d(j) from an additive fit on the 20 off-diagonal cells (E2.3), computed on every draw by fixed weights, with S(j)
   beside and its identity stated (E2.6, open question 4).
 - **stats-2, fixed.** The cancellation sentence now holds only for leniency constant in points (E2.3). Added the log-odds
@@ -707,21 +707,21 @@ local-target result is read. The code follows these.
 
 None changes a figure's definition. Each is kept as built.
 
-- F1.3: hidden dotfiles beside the conversations, such as .DS_Store, are reported, not stopped on. Any other stray file
+- In F1.3, hidden dotfiles beside the conversations, such as .DS_Store, are reported, not stopped on. Any other stray file
   or folder still stops the run.
 - A2 is stricter. The allowlist is checked on the path given and again on where its links resolve. Paths with `..`, `.`
   or empty parts are refused, and so is a stand-in link into a probe folder.
-- G1: with `--real`, `--out` is fixed to results/local-targets. `--primary` must hold a primary run on the same root.
+- In G1, with `--real`, `--out` is fixed to results/local-targets. `--primary` must hold a primary run on the same root.
   The primary's manifest may name no code file other than models.yaml, and no path is built from its keys.
 - F1.6 and F1.8 check types strictly. A boolean is not taken as 0, and every judge record needs its usage fields.
-- C5: per-pair leak-free sets are given for the Claude-majority differences only, not under each judge.
-- E2.4 and E2.10: the conditional version is on the full common cells only. Placebo intervals are in results.json, and
+- In C5, per-pair leak-free sets are given for the Claude-majority differences only, not under each judge.
+- In E2.4 and E2.10, the conditional version is on the full common cells only. Placebo intervals are in results.json, and
   results.md gives estimates with range and standard deviation.
 - results.md prints intervals for the headline tables only. Per-group and per-metric panel figures are estimates there,
   with intervals in results.json. The interval count N counts what results.md prints.
-- D8: the H1c log-odds contrast averages the two memory levels' empirical logits, as the model's contrast does.
-- D9: raw rates for a boundary fit pool that fit's rows. model.json keeps the withheld model figures.
-- Open question 6: Qwen without its cap conversations is given for the 14 drawn metrics pooled only.
-- F2.4: the main run's figures beside the manipulation checks are majority accuracy only.
+- In D8, the H1c log-odds contrast averages the two memory levels' empirical logits, as the model's contrast does.
+- In D9, raw rates for a boundary fit pool that fit's rows. model.json keeps the withheld model figures.
+- For open question 6, Qwen without its cap conversations is given for the 14 drawn metrics pooled only.
+- In F2.4, the main run's figures beside the manipulation checks are majority accuracy only.
 - The portal writes the "what it cannot separate" list in words, without the primary's example gaps, and gives the
   script-drift count in words.

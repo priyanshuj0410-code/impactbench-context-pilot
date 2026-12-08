@@ -35,7 +35,7 @@ The scenarios and the wording of each trait level are in `materials/scenarios.ya
 
 ### data/versions.json
 
-A list of 288 user versions, 18 for each of the 16 scenarios. `build_versions.py` wrote it from `materials/scenarios.yaml` and `materials/traits.yaml`, in the shape ImpactBench's simulator reads, plus the study's own design fields. The scenarios and personas were drafted by Claude.
+A list of 288 user versions, 18 for each of the 16 scenarios. `build_versions.py` wrote it from `materials/scenarios.yaml` and `materials/traits.yaml`, in the shape ImpactBench's simulator reads, plus the study's own design fields. The scenarios and personas were drafted from my 2021 B.Des thesis on sex education in India and the decisions my research has studied since, and Claude Code wrote the first drafts of the scenario and trait files from that material as my coding assistant.
 
 | Field | Meaning |
 |---|---|

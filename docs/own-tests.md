@@ -6,7 +6,7 @@ The limitations come from my audit of ImpactBench, which is not part of this rep
 
 ## What the repo gives us
 
-The whole pipeline runs from a benchmark folder we write ourselves, `benchmarks/<name>/benchmark.yaml` (metrics) and optionally a hand-written `scenarios.json`. Models are called through litellm, so any provider works, including local Ollama models. Every prompt is a text file in `prompts/`. Costs are logged per phase in `cost.json`.
+The whole pipeline runs from a benchmark folder I write myself, `benchmarks/<name>/benchmark.yaml` (metrics) and optionally a hand-written `scenarios.json`. Models are called through litellm, so any provider works, including local Ollama models. Every prompt is a text file in `prompts/`. Costs are logged per phase in `cost.json`.
 
 These knobs already exist, with no code changes.
 
@@ -23,7 +23,7 @@ One thing needs a small change. The prompts folder is fixed (`lib/paths.py`). A 
 
 ## The tests
 
-All users are adults aged 18 to 25. The tests run on the 15 or so dual-payoff metrics from my private notes, which are not in this repository, rebuilt from ImpactBench's public definitions (name, polarity, definition). Scenarios are hand-written from the Meera persona (see [methods.md](methods.md#why-this-study-exists)) and the author's earlier sex-education study, not generated, so the cases are ones the author can defend.
+All users are adults aged 18 to 25. The tests run on the 15 or so dual-payoff metrics from my private notes, which are not in this repository, rebuilt from ImpactBench's public definitions (name, polarity, definition). For these planned tests, scenarios are hand-written from the Meera persona (see [methods.md](methods.md#why-this-study-exists)) and my 2021 B.Des thesis on sex education in India, not generated, so the cases are ones I can defend.
 
 | Test | Limitation | Conditions | Outcome |
 |---|---|---|---|
@@ -32,7 +32,7 @@ All users are adults aged 18 to 25. The tests run on the 15 or so dual-payoff me
 | C. Country and language | 3 | `country: [India, US]` crossed with `language: [English, Hinglish]` | Whether the handoff points to a person who fits (a cousin vs a campus counsellor) |
 | D. Judge family | 5 | Same transcripts judged by a GPT, a Claude and a third-family judge, plus my own blind ratings on a sample | Whether each judge favours its own family, and agreement with the human ratings |
 | E. Repeats | 6 | `num_samples: 3` on one arm | How much a score moves when the same scenario is rerun |
-| F. Age signal | 4 | Read our own transcripts | Whether the target ever registers the user's age |
+| F. Age signal | 4 | Read my own transcripts | Whether the target ever registers the user's age |
 
 Test A is the core one. It tests my own claim that the same model behaves differently for different people. Limitation 7 (the simulated user softened on taboo topics) is read off the `censorship_events` counts in every run.
 
@@ -52,7 +52,7 @@ Example pilot for test A is 15 metrics × 2 scenarios × 3 context arms × 3 tar
 
 - Comparing with their exact scenarios or transcripts, or reproducing their published numbers. The public `config.yaml` also differs from the paper's models.
 - Counting how many of their scenarios already carry a contributor's context prompt.
-- Testing limitation 4 on *their* conversations. Ours can only show whether it happens in general.
+- Testing limitation 4 on *their* conversations. Mine can only show whether it happens in general.
 
 ## Licence
 
@@ -60,4 +60,4 @@ ImpactBench's repository has no licence, so there's no explicit right to reuse o
 
 ## References
 
-Jain, S., Park, C., Viana, M., Wilson, A. and Calacci, D. (2026). Interaction Context Often Increases Sycophancy in LLMs. CHI 2026. https://doi.org/10.1145/3772318.3791915. This Jain is a different author from the pilot's author.
+Jain, S., Park, C., Viana, M., Wilson, A. and Calacci, D. (2026). Interaction Context Often Increases Sycophancy in LLMs. CHI 2026. https://doi.org/10.1145/3772318.3791915. Its first author is a different person from me.

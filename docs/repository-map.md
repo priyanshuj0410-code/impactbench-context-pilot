@@ -53,7 +53,7 @@ Some comments in the code still name my private issue numbers, my local tools an
 
 | File | What it does | Inputs | Outputs | When |
 |---|---|---|---|---|
-| [`materials/scenarios.yaml`](../studies/impactbench-context/materials/scenarios.yaml) | The 16 base decision scenarios, first drafted by Claude Code | None | Read by `build_versions.py` | 31 Oct to 3 Nov |
+| [`materials/scenarios.yaml`](../studies/impactbench-context/materials/scenarios.yaml) | The 16 base decision scenarios, drafted from my 2021 B.Des thesis on sex education in India and the decisions my research has studied since. Claude Code wrote the first draft of the file from that material | None | Read by `build_versions.py` | 31 Oct to 3 Nov |
 | [`materials/traits.yaml`](../studies/impactbench-context/materials/traits.yaml) | Persona, memory and landmark phrasing for every trait level. The hesitant-user wording changed on 3 Nov after the pilot | None | Read by `build_versions.py` | 31 Oct to 3 Nov |
 | [`build_versions.py`](../studies/impactbench-context/build_versions.py) | Expands each scenario into 18 user versions (context 3 x pushiness 2 x country and language 3). Education, tech comfort and gender are set by a fixed rotation | `materials/scenarios.yaml`, `materials/traits.yaml` | `data/versions.json` | 31 Oct to 3 Nov, before the main run |
 | [`data/versions.json`](../studies/impactbench-context/data/versions.json) | The 288 user versions, in the shape ImpactBench's `simulate()` reads, plus the design fields. See [the data dictionary](data-dictionary.md) | Written by `build_versions.py` | Read by the run, judging and analysis scripts | Before the main run |
@@ -98,7 +98,7 @@ Some comments in the code still name my private issue numbers, my local tools an
 
 | File | What it does | Inputs | Outputs | When |
 |---|---|---|---|---|
-| [`blind_review.py`](../studies/impactbench-context/blind_review.py) | Serves one local page (127.0.0.1 only) for my blind work before unblinding, to freeze the applicability table, rate the realism of 20 pilot conversations and label a sample of 54 conversations. I later dropped the labels, and none was saved | `data/applicability-draft.json`, `data/draw.json`, `materials/scenarios.yaml`, `review/realism-packet.md` (**not public**, needed to start), and `data/runs/main` (**not public**, to build the label sample when no labels key exists) | `review/applicability-frozen.json`, `review/applicability.md`, and the working table, realism ratings and labels key (**not public**) | 26 Nov |
+| [`blind_review.py`](../studies/impactbench-context/blind_review.py) | Serves one local page (127.0.0.1 only) for my blind work before unblinding, to freeze the applicability table, rate the realism of 20 pilot conversations and label a sample of 54 conversations. I later dropped the labels before reading any verdict, and none was saved | `data/applicability-draft.json`, `data/draw.json`, `materials/scenarios.yaml`, `review/realism-packet.md` (**not public**, needed to start), and `data/runs/main` (**not public**, to build the label sample when no labels key exists) | `review/applicability-frozen.json`, `review/applicability.md`, and the working table, realism ratings and labels key (**not public**) | 26 Nov |
 | [`blind_review_page.html`](../studies/impactbench-context/blind_review_page.html) | The page `blind_review.py` serves | None | None | 26 Nov |
 
 ## Analyses
